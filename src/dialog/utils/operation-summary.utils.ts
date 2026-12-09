@@ -328,6 +328,25 @@ const RENOWN_LOOKS: Record<string, string> = {
   'crystal-lime': 'dialog_op_game_look_lime',
   'lanterns-violet': 'dialog_op_game_look_violet',
   'lanterns-ember': 'dialog_op_game_look_ember',
+  // Season 2's own, sold until the season ends, from block 2,763,424 (the game's `shop.ts`).
+  'flowers-snowdrop': 'dialog_op_game_look_snowdrop',
+  'crystal-orchid': 'dialog_op_game_look_orchid',
+  'lanterns-firefly': 'dialog_op_game_look_firefly',
+};
+// What Renown buys for a player's avatar, from block 2,763,424 (`AVATAR_GOODS` in the game's `shop.ts`): a backdrop of
+// its own, a frame round the face and a colour for the name. Worn through Pixtopia, never on the chain.
+const AVATAR_EXTRAS: Record<string, string> = {
+  'avatar-scene-snowfall': 'dialog_op_game_avatar_snowfall',
+  'avatar-scene-aurora': 'dialog_op_game_avatar_aurora',
+  'avatar-frame-gold': 'dialog_op_game_avatar_frame_gold',
+  'avatar-frame-frost': 'dialog_op_game_avatar_frame_frost',
+  'avatar-frame-ember': 'dialog_op_game_avatar_frame_ember',
+  'avatar-frame-prism': 'dialog_op_game_avatar_frame_prism',
+  'avatar-ink-gold': 'dialog_op_game_avatar_ink_gold',
+  'avatar-ink-frost': 'dialog_op_game_avatar_ink_frost',
+  'avatar-ink-rose': 'dialog_op_game_avatar_ink_rose',
+  'avatar-ink-jade': 'dialog_op_game_avatar_ink_jade',
+  'avatar-ink-violet': 'dialog_op_game_avatar_ink_violet',
 };
 // The game's lookOf checks catalogue membership as well as the slot, including earned and bought looks.
 const GARAGES: Record<string, string> = {
@@ -393,6 +412,11 @@ const WEARABLES: Record<string, { slot: string; renown: boolean; name: string }>
   'wear-backpack': { slot: 'back', renown: true, name: 'dialog_op_game_wear_backpack' },
   'wear-cape': { slot: 'back', renown: true, name: 'dialog_op_game_wear_cape' },
   'wear-wings': { slot: 'back', renown: false, name: 'dialog_op_game_wear_wings' },
+  // Season 2's own, sold until the season ends, from block 2,763,424 (the game's `shop.ts`).
+  'wear-holly': { slot: 'head', renown: true, name: 'dialog_op_game_wear_holly' },
+  'wear-monocle': { slot: 'face', renown: true, name: 'dialog_op_game_wear_monocle' },
+  'wear-snowcape': { slot: 'back', renown: true, name: 'dialog_op_game_wear_snowcape' },
+  'wear-nightcape': { slot: 'back', renown: true, name: 'dialog_op_game_wear_nightcape' },
 };
 // A sprite's own name, as the game takes it (`SPRITE_NAME` in its `folk.ts`), after trimming.
 const SPRITE_NAME = /^[A-Za-z][A-Za-z '-]{0,10}[A-Za-z]$/;
@@ -792,10 +816,17 @@ const GAME_ACTIONS: Record<string, (params: unknown, actor: string) => Step> = {
   },
   'plant.remove': onIsland('dialog_op_game_plant_remove'),
   'plant.pick': onIsland('dialog_op_game_plant_pick'),
-  // What Renown alone buys: the sky garden a size bigger, something for sprites to wear, or a look.
+  // What Renown alone buys: the sky garden a size bigger, something for sprites to wear, something for the avatar, or a
+  // look.
   'renown.buy': (params) => {
     const { item } = exactly(params, ['item']);
     if (item === 'garden') return { says: say('dialog_op_game_renown_garden') };
+    if (typeof item === 'string' && hasOwn(AVATAR_EXTRAS, item)) {
+      return {
+        says: say('dialog_op_game_renown_avatar'),
+        rows: [row('dialog_op_game_item', say(AVATAR_EXTRAS[item]))],
+      };
+    }
     if (typeof item === 'string' && hasOwn(WEARABLES, item)) {
       if (!WEARABLES[item].renown) throw new Unreadable();
       return {

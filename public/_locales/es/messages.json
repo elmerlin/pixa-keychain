@@ -3202,6 +3202,9 @@
   "dialog_op_game_renown_look": {
     "message": "Comprar un aspecto con Renombre"
   },
+  "dialog_op_game_renown_avatar": {
+    "message": "Comprar algo para tu avatar con Renombre"
+  },
   "dialog_op_game_raid": {
     "message": "Enviar una incursión contra $1"
   },

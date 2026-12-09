@@ -3202,6 +3202,9 @@
   "dialog_op_game_renown_look": {
     "message": "Einen Look mit Ruhm kaufen"
   },
+  "dialog_op_game_renown_avatar": {
+    "message": "Etwas für deinen Avatar mit Ruhm kaufen"
+  },
   "dialog_op_game_raid": {
     "message": "Einen Überfall auf $1 starten"
   },

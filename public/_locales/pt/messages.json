@@ -3190,6 +3190,9 @@
   "dialog_op_game_renown_look": {
     "message": "Comprar um visual com Renome"
   },
+  "dialog_op_game_renown_avatar": {
+    "message": "Comprar algo para o seu avatar com Renome"
+  },
   "dialog_op_game_raid": {
     "message": "Enviar um ataque a $1"
   },

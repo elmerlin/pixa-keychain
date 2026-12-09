@@ -3202,6 +3202,9 @@
   "dialog_op_game_renown_look": {
     "message": "Beli tampilan dengan Renown"
   },
+  "dialog_op_game_renown_avatar": {
+    "message": "Beli sesuatu untuk avatarmu dengan Renown"
+  },
   "dialog_op_game_raid": {
     "message": "Kirim serbuan ke $1"
   },

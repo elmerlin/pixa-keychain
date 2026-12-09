@@ -2241,6 +2241,9 @@
   "dialog_op_game_renown_look": {
     "message": "用声望购买外观"
   },
+  "dialog_op_game_renown_avatar": {
+    "message": "用声望为你的头像购买物品"
+  },
   "dialog_op_game_raid": {
     "message": "派遣突袭队前往 $1"
   },

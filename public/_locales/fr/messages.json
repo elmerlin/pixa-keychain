@@ -2253,6 +2253,9 @@
   "dialog_op_game_renown_look": {
     "message": "Acheter une apparence avec du Renom"
   },
+  "dialog_op_game_renown_avatar": {
+    "message": "Acheter quelque chose pour ton avatar avec du Renom"
+  },
   "dialog_op_game_raid": {
     "message": "Lancer un raid sur $1"
   },

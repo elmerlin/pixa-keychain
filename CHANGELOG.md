@@ -6,6 +6,8 @@
   sending ships to stand watch at a harbour of the world map or to take one at the next tide used to show a warning and
   ask every time, even after "Don't ask again". Each now says what it is: the mission and how many go, who's the guard
   or the medic, which part is handed in and how long it was played, and which harbour, named as the map names it.
+- **Season 2's Renown shop is read.** Buying Snowdrop flowers, the Orchid crystal or Firefly glow, a Holly crown, Monocle,
+  Snow cape or Night cape, or a backdrop, frame or name colour for your avatar, and wearing any of them, says what it is.
 - **The lodge's last five camps are read.** Raiding or scouting Gale Narrows, Hollow Tor, Bellwether Cay, Ironclad Reach
   and Reaver Bastion no longer asks every time.
 - **The rest of Pixholm's newer moves are read too.** Renaming a crew, the Storm Front's raids and what its sky shards

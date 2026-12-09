@@ -3726,6 +3726,63 @@
   "dialog_op_game_renown_look": {
     "message": "Buy a look with Renown"
   },
+  "dialog_op_game_renown_avatar": {
+    "message": "Buy something for your avatar with Renown"
+  },
+  "dialog_op_game_look_snowdrop": {
+    "message": "Snowdrop flowers"
+  },
+  "dialog_op_game_look_orchid": {
+    "message": "Orchid crystal"
+  },
+  "dialog_op_game_look_firefly": {
+    "message": "Firefly lantern glow"
+  },
+  "dialog_op_game_wear_holly": {
+    "message": "Holly crown"
+  },
+  "dialog_op_game_wear_monocle": {
+    "message": "Monocle"
+  },
+  "dialog_op_game_wear_snowcape": {
+    "message": "Snow cape"
+  },
+  "dialog_op_game_wear_nightcape": {
+    "message": "Night cape"
+  },
+  "dialog_op_game_avatar_snowfall": {
+    "message": "Snowfall backdrop"
+  },
+  "dialog_op_game_avatar_aurora": {
+    "message": "Aurora backdrop"
+  },
+  "dialog_op_game_avatar_frame_gold": {
+    "message": "Gold frame"
+  },
+  "dialog_op_game_avatar_frame_frost": {
+    "message": "Frost frame"
+  },
+  "dialog_op_game_avatar_frame_ember": {
+    "message": "Ember frame"
+  },
+  "dialog_op_game_avatar_frame_prism": {
+    "message": "Prism frame"
+  },
+  "dialog_op_game_avatar_ink_gold": {
+    "message": "Gold name colour"
+  },
+  "dialog_op_game_avatar_ink_frost": {
+    "message": "Frost name colour"
+  },
+  "dialog_op_game_avatar_ink_rose": {
+    "message": "Rose name colour"
+  },
+  "dialog_op_game_avatar_ink_jade": {
+    "message": "Jade name colour"
+  },
+  "dialog_op_game_avatar_ink_violet": {
+    "message": "Violet name colour"
+  },
   "dialog_op_game_item": {
     "message": "Item"
   },

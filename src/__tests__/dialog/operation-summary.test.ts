@@ -460,6 +460,56 @@ describe('describing what gets signed', () => {
       expect(describeOne(move([['mission.hand', { phase: 1, ticks: 0, orders: 'a'.repeat(4800) }]])).understood).toBe(true);
     });
 
+    it('Season 2’s Renown shop: its looks, what sprites wear and the avatar’s extras', () => {
+      for (const [item, name] of [
+        ['flowers-snowdrop', 'Snowdrop flowers'],
+        ['crystal-orchid', 'Orchid crystal'],
+        ['lanterns-firefly', 'Firefly lantern glow'],
+      ]) {
+        const bought = describeOne(move([['renown.buy', { item }]]));
+        expect(bought.title).toBe('Buy a look with Renown');
+        expect(value(bought, 'Look')).toBe(name);
+        const slot = item.split('-')[0];
+        expect(describeOne(move([['look', { slot, id: item }]])).title).toBe('Change how your island looks');
+        expect(describeOne(move([['look', { slot, id: item, thing: 4 }]])).title).toBe('Change how one thing on your island looks');
+      }
+      for (const [item, slot, name] of [
+        ['wear-holly', 'head', 'Holly crown'],
+        ['wear-monocle', 'face', 'Monocle'],
+        ['wear-snowcape', 'back', 'Snow cape'],
+        ['wear-nightcape', 'back', 'Night cape'],
+      ]) {
+        const bought = describeOne(move([['renown.buy', { item }]]));
+        expect(bought.title).toBe('Buy something for sprites to wear with Renown');
+        expect(value(bought, 'Item')).toBe(name);
+        const dressed = describeOne(move([['sprite.dress', { id: 3, [slot]: item }]]));
+        expect(dressed.title).toBe('Dress a sprite');
+        expect(dressed.rows.map((one) => one.value)).toContain(name);
+      }
+      expectNotUnderstood(describeOne(move([['sprite.dress', { id: 3, head: 'wear-monocle' }]])));
+      for (const [item, name] of [
+        ['avatar-scene-snowfall', 'Snowfall backdrop'],
+        ['avatar-scene-aurora', 'Aurora backdrop'],
+        ['avatar-frame-gold', 'Gold frame'],
+        ['avatar-frame-frost', 'Frost frame'],
+        ['avatar-frame-ember', 'Ember frame'],
+        ['avatar-frame-prism', 'Prism frame'],
+        ['avatar-ink-gold', 'Gold name colour'],
+        ['avatar-ink-frost', 'Frost name colour'],
+        ['avatar-ink-rose', 'Rose name colour'],
+        ['avatar-ink-jade', 'Jade name colour'],
+        ['avatar-ink-violet', 'Violet name colour'],
+      ]) {
+        const bought = describeOne(move([['renown.buy', { item }]]));
+        expect(bought.understood).toBe(true);
+        expect(bought.title).toBe('Buy something for your avatar with Renown');
+        expect(value(bought, 'Item')).toBe(name);
+      }
+      for (const item of ['avatar-frame-moon', 'avatar-scene-', 'avatar-ink-toString', 'flowers-orchid']) {
+        expectNotUnderstood(describeOne(move([['renown.buy', { item }]])));
+      }
+    });
+
     it('reads Season 2 emblems and banners and the beasts’ earned marks', () => {
       for (const mark of [30, 33, 34, 45]) {
         expect(describeOne(move([['emblem', { field: 11, pattern: 11, second: 0, mark, ink: 11, coats: 1 }]])).title).toBe('Change your emblem');
