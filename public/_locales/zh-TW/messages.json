@@ -2127,6 +2127,21 @@
   "dialog_op_game_camp_corsair": {
     "message": "Corsair Citadel"
   },
+  "dialog_op_game_camp_gale": {
+    "message": "Gale Narrows"
+  },
+  "dialog_op_game_camp_tor": {
+    "message": "Hollow Tor"
+  },
+  "dialog_op_game_camp_bellwether": {
+    "message": "Bellwether Cay"
+  },
+  "dialog_op_game_camp_ironclad": {
+    "message": "Ironclad Reach"
+  },
+  "dialog_op_game_camp_reaver": {
+    "message": "Reaver Bastion"
+  },
   "dialog_op_game_cancel": {
     "message": "停止島上的工作"
   },
@@ -2147,6 +2162,54 @@
   },
   "dialog_op_game_crew_name": {
     "message": "更改船隊名稱"
+  },
+  "dialog_op_game_lighthouse": {
+    "message": "$1（中央燈塔）"
+  },
+  "dialog_op_game_keep_watch": {
+    "message": "派船前往 $1 駐守"
+  },
+  "dialog_op_game_keep_raid": {
+    "message": "派船在下次潮汐時攻取 $1"
+  },
+  "dialog_op_game_mission_start": {
+    "message": "派小隊執行任務"
+  },
+  "dialog_op_game_mission": {
+    "message": "任務"
+  },
+  "dialog_op_game_mission_meadow": {
+    "message": "地精營地"
+  },
+  "dialog_op_game_mission_bramble": {
+    "message": "荊棘谷"
+  },
+  "dialog_op_game_squad": {
+    "message": "小隊"
+  },
+  "dialog_op_game_sprites_one": {
+    "message": "1 個精靈"
+  },
+  "dialog_op_game_sprites": {
+    "message": "$1 個精靈"
+  },
+  "dialog_op_game_roles": {
+    "message": "職責"
+  },
+  "dialog_op_game_role_guard": {
+    "message": "護衛"
+  },
+  "dialog_op_game_role_medic": {
+    "message": "醫護"
+  },
+  "dialog_op_game_mission_hand": {
+    "message": "提交小隊任務的第 $1 段"
+  },
+  "dialog_op_game_mission_end": {
+    "message": "提交第 $1 段並結束小隊任務"
+  },
+  "dialog_op_game_played": {
+    "message": "用時"
   },
   "dialog_op_game_front": {
     "message": "派遣突襲隊前往風暴前線第 $1 層"

@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.2.0
+
+- **Season 2's Pixholm moves can be approved once.** Sending a squad on a mission, handing in each part of it, and
+  sending ships to stand watch at a harbour of the world map or to take one at the next tide used to show a warning and
+  ask every time, even after "Don't ask again". Each now says what it is: the mission and how many go, who's the guard
+  or the medic, which part is handed in and how long it was played, and which harbour, named as the map names it.
+- **The lodge's last five camps are read.** Raiding or scouting Gale Narrows, Hollow Tor, Bellwether Cay, Ironclad Reach
+  and Reaver Bastion no longer asks every time.
+- **The rest of Pixholm's newer moves are read too.** Renaming a crew, the Storm Front's raids and what its sky shards
+  buy (the storm crown among them), a spar, lighting your Beacon against the Eclipse leviathan and striking it, and its
+  trail and emblem mark.
+
+## 0.1.9
+
+- **Pixholm's new buildings and Season 2's looks are read.** The observatory, the explorers' lodge and the glasshouse,
+  rearranging your island, a second study, the lodge's first five camps, and Season 2's emblems, banners and garages
+  each say what they are, and "Don't ask again" covers them. So do Pixtopia's World map pins.
+
 ## 0.1.8
 
 - **Pixholm's newest moves can be approved once.** Fishing, picking up a lost thing, watering a neighbour's flowers, opening

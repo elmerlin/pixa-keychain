@@ -3076,6 +3076,21 @@
   "dialog_op_game_camp_corsair": {
     "message": "Corsair Citadel"
   },
+  "dialog_op_game_camp_gale": {
+    "message": "Gale Narrows"
+  },
+  "dialog_op_game_camp_tor": {
+    "message": "Hollow Tor"
+  },
+  "dialog_op_game_camp_bellwether": {
+    "message": "Bellwether Cay"
+  },
+  "dialog_op_game_camp_ironclad": {
+    "message": "Ironclad Reach"
+  },
+  "dialog_op_game_camp_reaver": {
+    "message": "Reaver Bastion"
+  },
   "dialog_op_game_cancel": {
     "message": "Parar um trabalho na sua ilha"
   },
@@ -3096,6 +3111,54 @@
   },
   "dialog_op_game_crew_name": {
     "message": "Mudar o nome da sua tripulação"
+  },
+  "dialog_op_game_lighthouse": {
+    "message": "$1 (o Grande Farol)"
+  },
+  "dialog_op_game_keep_watch": {
+    "message": "Enviar naves para montar guarda em $1"
+  },
+  "dialog_op_game_keep_raid": {
+    "message": "Enviar naves para tomar $1 na próxima maré"
+  },
+  "dialog_op_game_mission_start": {
+    "message": "Enviar um esquadrão numa missão"
+  },
+  "dialog_op_game_mission": {
+    "message": "Missão"
+  },
+  "dialog_op_game_mission_meadow": {
+    "message": "O acampamento dos gnomos"
+  },
+  "dialog_op_game_mission_bramble": {
+    "message": "A ravina dos espinheiros"
+  },
+  "dialog_op_game_squad": {
+    "message": "Esquadrão"
+  },
+  "dialog_op_game_sprites_one": {
+    "message": "Um duende"
+  },
+  "dialog_op_game_sprites": {
+    "message": "$1 duendes"
+  },
+  "dialog_op_game_roles": {
+    "message": "Funções"
+  },
+  "dialog_op_game_role_guard": {
+    "message": "Guarda"
+  },
+  "dialog_op_game_role_medic": {
+    "message": "Médico"
+  },
+  "dialog_op_game_mission_hand": {
+    "message": "Entregar a parte $1 da missão do seu esquadrão"
+  },
+  "dialog_op_game_mission_end": {
+    "message": "Entregar a parte $1 e encerrar a missão do seu esquadrão"
+  },
+  "dialog_op_game_played": {
+    "message": "Jogado"
   },
   "dialog_op_game_front": {
     "message": "Enviar um ataque à Frente de Tempestade, andar $1"

@@ -2139,6 +2139,21 @@
   "dialog_op_game_camp_corsair": {
     "message": "Corsair Citadel"
   },
+  "dialog_op_game_camp_gale": {
+    "message": "Gale Narrows"
+  },
+  "dialog_op_game_camp_tor": {
+    "message": "Hollow Tor"
+  },
+  "dialog_op_game_camp_bellwether": {
+    "message": "Bellwether Cay"
+  },
+  "dialog_op_game_camp_ironclad": {
+    "message": "Ironclad Reach"
+  },
+  "dialog_op_game_camp_reaver": {
+    "message": "Reaver Bastion"
+  },
   "dialog_op_game_cancel": {
     "message": "Arrêter un travail sur ton île"
   },
@@ -2159,6 +2174,54 @@
   },
   "dialog_op_game_crew_name": {
     "message": "Changer le nom de ton équipage"
+  },
+  "dialog_op_game_lighthouse": {
+    "message": "$1 (le grand phare)"
+  },
+  "dialog_op_game_keep_watch": {
+    "message": "Envoyer des navires monter la garde à $1"
+  },
+  "dialog_op_game_keep_raid": {
+    "message": "Envoyer des navires prendre $1 à la prochaine marée"
+  },
+  "dialog_op_game_mission_start": {
+    "message": "Envoyer une escouade en mission"
+  },
+  "dialog_op_game_mission": {
+    "message": "Mission"
+  },
+  "dialog_op_game_mission_meadow": {
+    "message": "Le camp des gnomes"
+  },
+  "dialog_op_game_mission_bramble": {
+    "message": "Le creux des ronces"
+  },
+  "dialog_op_game_squad": {
+    "message": "Escouade"
+  },
+  "dialog_op_game_sprites_one": {
+    "message": "Un lutin"
+  },
+  "dialog_op_game_sprites": {
+    "message": "$1 lutins"
+  },
+  "dialog_op_game_roles": {
+    "message": "Rôles"
+  },
+  "dialog_op_game_role_guard": {
+    "message": "Garde"
+  },
+  "dialog_op_game_role_medic": {
+    "message": "Soigneur"
+  },
+  "dialog_op_game_mission_hand": {
+    "message": "Rendre la partie $1 de la mission de ton escouade"
+  },
+  "dialog_op_game_mission_end": {
+    "message": "Rendre la partie $1 et terminer la mission de ton escouade"
+  },
+  "dialog_op_game_played": {
+    "message": "Joué"
   },
   "dialog_op_game_front": {
     "message": "Lancer un raid sur le Front d’orage, étage $1"

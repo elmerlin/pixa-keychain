@@ -3088,6 +3088,21 @@
   "dialog_op_game_camp_corsair": {
     "message": "Corsair Citadel"
   },
+  "dialog_op_game_camp_gale": {
+    "message": "Gale Narrows"
+  },
+  "dialog_op_game_camp_tor": {
+    "message": "Hollow Tor"
+  },
+  "dialog_op_game_camp_bellwether": {
+    "message": "Bellwether Cay"
+  },
+  "dialog_op_game_camp_ironclad": {
+    "message": "Ironclad Reach"
+  },
+  "dialog_op_game_camp_reaver": {
+    "message": "Reaver Bastion"
+  },
   "dialog_op_game_cancel": {
     "message": "Eine Arbeit auf deiner Insel abbrechen"
   },
@@ -3108,6 +3123,54 @@
   },
   "dialog_op_game_crew_name": {
     "message": "Den Namen deiner Crew ändern"
+  },
+  "dialog_op_game_lighthouse": {
+    "message": "$1 (der Leuchtturm)"
+  },
+  "dialog_op_game_keep_watch": {
+    "message": "Schiffe zur Wache nach $1 schicken"
+  },
+  "dialog_op_game_keep_raid": {
+    "message": "Schiffe schicken, um $1 mit der nächsten Flut einzunehmen"
+  },
+  "dialog_op_game_mission_start": {
+    "message": "Einen Trupp auf eine Mission schicken"
+  },
+  "dialog_op_game_mission": {
+    "message": "Mission"
+  },
+  "dialog_op_game_mission_meadow": {
+    "message": "Das Gnomenlager"
+  },
+  "dialog_op_game_mission_bramble": {
+    "message": "Die Dornenmulde"
+  },
+  "dialog_op_game_squad": {
+    "message": "Trupp"
+  },
+  "dialog_op_game_sprites_one": {
+    "message": "Ein Wicht"
+  },
+  "dialog_op_game_sprites": {
+    "message": "$1 Wichte"
+  },
+  "dialog_op_game_roles": {
+    "message": "Rollen"
+  },
+  "dialog_op_game_role_guard": {
+    "message": "Wache"
+  },
+  "dialog_op_game_role_medic": {
+    "message": "Sanitäter"
+  },
+  "dialog_op_game_mission_hand": {
+    "message": "Teil $1 der Mission deines Trupps abgeben"
+  },
+  "dialog_op_game_mission_end": {
+    "message": "Teil $1 abgeben und die Mission deines Trupps beenden"
+  },
+  "dialog_op_game_played": {
+    "message": "Gespielt"
   },
   "dialog_op_game_front": {
     "message": "Einen Überfall auf die Sturmfront starten, Etage $1"

@@ -480,7 +480,39 @@ const CAMPS = [
   'dialog_op_game_camp_wreck',
   'dialog_op_game_camp_row',
   'dialog_op_game_camp_corsair',
+  // The lodge's levels 6 to 10, from block 2,388,970 where Beacon levels 16 to 20 open (`WILD_KINDS` in the game's
+  // `raids.ts`): five more, the last a third keep.
+  'dialog_op_game_camp_gale',
+  'dialog_op_game_camp_tor',
+  'dialog_op_game_camp_bellwether',
+  'dialog_op_game_camp_ironclad',
+  'dialog_op_game_camp_reaver',
 ];
+// The world map's harbours, from the second season (block 2,691,424): the Lighthouse in the middle and six round it, by
+// the sectors' own names (`HARBOURS` in the game's `keepers.ts`, `sectorName` in Pixtopia's `atlas.ts`), which aren't
+// translated anywhere. Harbour 0 is the Lighthouse.
+const HARBOUR_NAMES = ['Lantern Reach', 'Orchard Drift', 'Bellwater', 'Gull Sound', 'Windmill Banks', 'Pearl Shoals', 'Moonwake'];
+const harbour = (value: unknown) => {
+  const id = whole(value, 0, HARBOUR_NAMES.length - 1);
+  return id === 0 ? say('dialog_op_game_lighthouse', HARBOUR_NAMES[0]) : HARBOUR_NAMES[id];
+};
+// Missions on foot, from the second season (the game's `missions.ts`, Pixtopia's `src/lib/missions/data.ts`): a squad of
+// one to four of the island's own sprites by number, each with a role from the engine's fourth version (s a shooter, g
+// the guard, m from the fifth the medic, one of each at most), and each part handed in as the ticks it ran (ten a second)
+// and its orders as text in the engine's own letters.
+const MISSIONS: Record<string, string> = {
+  'meadow-camp': 'dialog_op_game_mission_meadow',
+  'bramble-hollow': 'dialog_op_game_mission_bramble',
+};
+const MOST_SQUAD = 4;
+const MISSION_PARTS = 3;
+const MISSION_TICKS = 10;
+// The longest part is 160 seconds (1,600 ticks), which a hand-in never claims more than; this leaves room for a longer one.
+const MOST_MISSION_TICKS = 3000;
+const MOST_ORDER_TEXT = 4800;
+const ORDER_TEXT = /^[0-9a-zMGHBSW]*$/;
+const PRINT = /^[0-9a-f]{16}$/;
+const ROLES: Record<string, string> = { g: 'dialog_op_game_role_guard', m: 'dialog_op_game_role_medic' };
 
 type Step = { says: string; rows?: SummaryRow[] };
 const tile = (value: unknown) => whole(value, 0, ISLAND_SIDE - 1);
@@ -921,6 +953,52 @@ const GAME_ACTIONS: Record<string, (params: unknown, actor: string) => Step> = {
   recall: (params) => {
     whole(exactly(params, ['trip']).trip);
     return { says: say('dialog_op_game_recall') };
+  },
+  // Ships sent to a harbour of the world map: to stand watch there, or with `raid: 1` to go in with the next tide. Who goes,
+  // and which crews, as a raid has them (a kind none are sent of has no row).
+  keep: (params) => {
+    const v = fields(params);
+    const rows = [...raidersIn(v, ['harbour', 'raid', 'pick']), ...pickRows(v.pick)];
+    const place = harbour(v.harbour);
+    const raid = v.raid === undefined ? 0 : whole(v.raid, 1, 1);
+    return { says: say(raid ? 'dialog_op_game_keep_raid' : 'dialog_op_game_keep_watch', place), rows };
+  },
+  'mission.start': (params) => {
+    const v = exactly(params, ['mission', 'squad'], ['roles']);
+    const mission = say(oneOf(MISSIONS, v.mission));
+    const squad = list(v.squad);
+    if (!squad.length || squad.length > MOST_SQUAD) throw new Unreadable();
+    const ids = squad.map((id) => whole(id, 1));
+    if (new Set(ids).size !== ids.length) throw new Unreadable();
+    const rows = [
+      row('dialog_op_game_mission', mission),
+      row('dialog_op_game_squad', say(ids.length === 1 ? 'dialog_op_game_sprites_one' : 'dialog_op_game_sprites', String(ids.length))),
+    ];
+    if (v.roles !== undefined) {
+      const roles = string(v.roles);
+      if (roles.length !== ids.length || !/^[sgm]+$/.test(roles)) throw new Unreadable();
+      const taken = Object.keys(ROLES).filter((letter) => roles.includes(letter));
+      if (taken.some((letter) => roles.indexOf(letter) !== roles.lastIndexOf(letter))) throw new Unreadable();
+      if (taken.length) rows.push(row('dialog_op_game_roles', taken.map((letter) => say(ROLES[letter])).join(', ')));
+    }
+    return { says: say('dialog_op_game_mission_start'), rows };
+  },
+  // A part of the mission under way handed in: the game plays its orders again from the block's seed and keeps what that
+  // comes to. With `stop: 1` the mission ends there.
+  'mission.hand': (params) => {
+    const v = exactly(params, ['phase', 'ticks', 'orders'], ['print', 'stop']);
+    const part = String(whole(v.phase, 0, MISSION_PARTS - 1) + 1);
+    const ticks = whole(v.ticks, 0, MOST_MISSION_TICKS);
+    const orders = string(v.orders);
+    if (orders.length > MOST_ORDER_TEXT || !ORDER_TEXT.test(orders)) throw new Unreadable();
+    if (v.print !== undefined) matching(PRINT, v.print);
+    const stop = v.stop === undefined ? 0 : whole(v.stop, 1, 1);
+    const seconds = Math.floor(ticks / MISSION_TICKS);
+    const played = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+    return {
+      says: say(stop ? 'dialog_op_game_mission_end' : 'dialog_op_game_mission_hand', part),
+      rows: [row('dialog_op_game_played', played)],
+    };
   },
   'crew.found': (params) => ({
     says: say('dialog_op_game_crew_found'),

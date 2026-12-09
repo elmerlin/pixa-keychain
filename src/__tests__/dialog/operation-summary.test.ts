@@ -405,12 +405,59 @@ describe('describing what gets signed', () => {
       else expectNotUnderstood(purchase);
     });
 
-    it.each(['Mistral Shoals', 'Bramble Heights', 'Beacon Wreck', 'Cannon Row', 'Corsair Citadel']
-      .map((camp, i) => [camp, 5 + i] as const))('scouts and raids %s', (camp, target) => {
+    it.each([
+      'Mistral Shoals', 'Bramble Heights', 'Beacon Wreck', 'Cannon Row', 'Corsair Citadel',
+      'Gale Narrows', 'Hollow Tor', 'Bellwether Cay', 'Ironclad Reach', 'Reaver Bastion',
+    ].map((camp, i) => [camp, 5 + i] as const))('scouts and raids %s', (camp, target) => {
       expect(describeOne(move([['scout', { target, pick: 'old' }]])).title).toBe(`Send a paper crane to scout ${camp}`);
       const raid = describeOne(move([['raid', { target, kite: 2, balloon: 0 }]]));
       expect(raid.title).toBe(`Send a raid on ${camp}`);
       expect(raid.rows.map(({ label }) => label)).toEqual(['Game', 'Kites']);
+    });
+
+    it('ships sent to a harbour name it as the world map does, and say who goes', () => {
+      const watch = describeOne(move([['keep', { harbour: 5, crane: 0, kite: 10, airship: 4, glider: 0 }]]));
+      expect(watch.understood).toBe(true);
+      expect(watch.title).toBe('Send ships to stand watch at Pearl Shoals');
+      expect(watch.rows).toEqual([
+        { label: 'Game', value: 'Pixholm' },
+        { label: 'Kites', value: '10' },
+        { label: 'Airships', value: '4' },
+      ]);
+      const raid = describeOne(move([['keep', { harbour: 0, raid: 1, glider: 15, airship: 6, pick: 'new' }]]));
+      expect(raid.title).toBe('Send ships to take Lantern Reach (the Lighthouse) at the next tide');
+      expect(value(raid, 'Crews')).toBe('Least experienced first');
+      expect(describeOne(move([['keep', { harbour: 6, raid: 1, kite: 1 }]])).title).toBe('Send ships to take Moonwake at the next tide');
+    });
+
+    it('a squad sent on a mission says which, how many and who has a role', () => {
+      const sent = describeOne(move([['mission.start', { mission: 'meadow-camp', squad: [1, 2, 3, 4] }]]));
+      expect(sent.understood).toBe(true);
+      expect(sent.title).toBe('Send a squad on a mission');
+      expect(sent.rows).toEqual([
+        { label: 'Game', value: 'Pixholm' },
+        { label: 'Mission', value: 'The gnome camp' },
+        { label: 'Squad', value: '4 sprites' },
+      ]);
+      const roles = describeOne(move([['mission.start', { mission: 'bramble-hollow', squad: [7, 2, 9], roles: 'msg' }]]));
+      expect(value(roles, 'Mission')).toBe('The bramble hollow');
+      expect(value(roles, 'Squad')).toBe('3 sprites');
+      expect(value(roles, 'Roles')).toBe('Guard, Medic');
+      const alone = describeOne(move([['mission.start', { mission: 'meadow-camp', squad: [5], roles: 's' }]]));
+      expect(value(alone, 'Squad')).toBe('One sprite');
+      expect(value(alone, 'Roles')).toBeUndefined();
+    });
+
+    it('a part of a mission handed in says which part and how long it was played', () => {
+      const orders = 'sM16121rM2118gG01xG059G059G052H12H12W3M250o2';
+      const part = describeOne(move([['mission.hand', { phase: 0, ticks: 1000, orders, print: '33a2ef2dc8eaacbf' }]]));
+      expect(part.understood).toBe(true);
+      expect(part.title).toBe("Hand in part 1 of your squad's mission");
+      expect(value(part, 'Played')).toBe('1:40');
+      const last = describeOne(move([['mission.hand', { phase: 2, ticks: 346, orders: '', stop: 1 }]]));
+      expect(last.title).toBe("Hand in part 3 and end your squad's mission");
+      expect(value(last, 'Played')).toBe('0:34');
+      expect(describeOne(move([['mission.hand', { phase: 1, ticks: 0, orders: 'a'.repeat(4800) }]])).understood).toBe(true);
     });
 
     it('reads Season 2 emblems and banners and the beasts’ earned marks', () => {
@@ -546,7 +593,30 @@ describe('describing what gets signed', () => {
       ['with a fractional emblem mark', move([['emblem', { field: 0, pattern: 0, second: 0, mark: 34.5, ink: 0, coats: 0 }]])],
       ['with an unknown scout pick', move([['scout', { target: 1, pick: 'all' }]])],
       ['with an unknown help pick', move([['help', { target: 'bobby', kite: 2, pick: null }]])],
-      ['with an eleventh camp to scout', move([['scout', { target: 10 }]])],
+      ['with a sixteenth camp to scout', move([['scout', { target: 15 }]])],
+      ['ships to an eighth harbour', move([['keep', { harbour: 7, kite: 4 }]])],
+      ['ships to a harbour some other way', move([['keep', { harbour: 2, raid: 2, kite: 4 }]])],
+      ['ships to a harbour with nobody aboard', move([['keep', { harbour: 2, kite: 0 }]])],
+      ['ships to a harbour without saying which', move([['keep', { kite: 4 }]])],
+      ['ships to a harbour with something extra', move([['keep', { harbour: 2, kite: 4, sector: 2 }]])],
+      ['a mission nobody knows', move([['mission.start', { mission: 'moon-base', squad: [1] }]])],
+      ['a mission with nobody in the squad', move([['mission.start', { mission: 'meadow-camp', squad: [] }]])],
+      ['a mission with five in the squad', move([['mission.start', { mission: 'meadow-camp', squad: [1, 2, 3, 4, 5] }]])],
+      ['a mission with a sprite twice', move([['mission.start', { mission: 'meadow-camp', squad: [1, 1] }]])],
+      ['a mission with sprite 0', move([['mission.start', { mission: 'meadow-camp', squad: [0, 1] }]])],
+      ['a mission with roles for another squad', move([['mission.start', { mission: 'meadow-camp', squad: [1, 2], roles: 'gss' }]])],
+      ['a mission with a role nobody knows', move([['mission.start', { mission: 'meadow-camp', squad: [1, 2], roles: 'gx' }]])],
+      ['a mission with two guards', move([['mission.start', { mission: 'meadow-camp', squad: [1, 2, 3], roles: 'ggs' }]])],
+      ['a mission with two medics', move([['mission.start', { mission: 'meadow-camp', squad: [1, 2, 3], roles: 'mms' }]])],
+      ['a hand-in for a fourth part', move([['mission.hand', { phase: 3, ticks: 400, orders: '' }]])],
+      ['a hand-in with no ticks said', move([['mission.hand', { phase: 0, orders: '' }]])],
+      ['a hand-in played backwards', move([['mission.hand', { phase: 0, ticks: -1, orders: '' }]])],
+      ['a hand-in longer than any part', move([['mission.hand', { phase: 0, ticks: 3001, orders: '' }]])],
+      ['a hand-in with orders the game never writes', move([['mission.hand', { phase: 0, ticks: 400, orders: 'M1 2' }]])],
+      ['a hand-in with too many orders', move([['mission.hand', { phase: 0, ticks: 400, orders: 'a'.repeat(4801) }]])],
+      ['a hand-in with a print the game never makes', move([['mission.hand', { phase: 0, ticks: 400, orders: '', print: 'xyz' }]])],
+      ['a hand-in ending some other way', move([['mission.hand', { phase: 0, ticks: 400, orders: '', stop: 2 }]])],
+      ['a hand-in with something extra', move([['mission.hand', { phase: 0, ticks: 400, orders: '', seed: 'abc' }]])],
       ['with a negative raider count', move([['raid', { target: 1, kite: 2, crane: -1 }]])],
       ['aiming a mender', move([['fight', { trip: 3, aim: [['mender', 0]] }]])],
       ['sending a crane all out', move([['fight', { trip: 3, ace: ['crane'] }]])],
@@ -585,7 +655,7 @@ describe('describing what gets signed', () => {
       ['a raid with nobody in it', move([['raid', { target: 0 }]])],
       ['a raid with nobody of a kind', move([['raid', { target: 0, kite: 0 }]])],
       ['a raid with a kind nobody knows', move([['raid', { target: 0, dragon: 2 }]])],
-      ['a raid on a camp that isn’t there', move([['raid', { target: 10, kite: 1 }]])],
+      ['a raid on a camp that isn’t there', move([['raid', { target: 15, kite: 1 }]])],
       ['a raid on something that isn’t an account', move([['raid', { target: 'Bob Smith', kite: 1 }]])],
       ['a raid from a side nobody knows', move([['raid', { target: 0, kite: 1, from: 'up' }]])],
       ['a raid in a fourth wave', move([['raid', { target: 0, kite: 1, waves: { kite: 4 } }]])],

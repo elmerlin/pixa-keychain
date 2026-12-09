@@ -1224,6 +1224,16 @@ const run = async () => {
       extensions: [],
     })}, '${key}', () => {})`;
 
+  const gameMove = (action) => [
+    'custom_json',
+    {
+      required_auths: [],
+      required_posting_auths: [ACCOUNT],
+      id: 'pixtopia.game',
+      json: JSON.stringify({ v: 1, do: [action] }),
+    },
+  ];
+
   // Requests that would broadcast are looked at and cancelled.
   for (theme of THEMES) {
     await page.evaluate(
@@ -1248,6 +1258,17 @@ const run = async () => {
       [
         'dialog-custom-json',
         `window.pixa_keychain.requestCustomJson('${ACCOUNT}', 'follow', 'Posting', JSON.stringify(['follow',{follower:'${ACCOUNT}',following:'pixa.team',what:['blog']}]), 'Follow pixa.team', () => {})`,
+      ],
+      // Pixholm's Season 2 moves read, and offer to be approved once, as Pixtopia sends them (a transaction to sign).
+      [
+        'dialog-pixholm-mission',
+        signTx([gameMove(['mission.start', { mission: 'bramble-hollow', squad: [1, 2, 3, 4], roles: 'gsms' }])]),
+        'Send a squad on a mission',
+      ],
+      [
+        'dialog-pixholm-harbour',
+        signTx([gameMove(['keep', { harbour: 0, raid: 1, glider: 15, airship: 6 }])]),
+        'Lantern Reach (the Lighthouse)',
       ],
       [
         'dialog-broadcast',
@@ -1445,6 +1466,11 @@ const run = async () => {
           if (state.allowsSkipping)
             problems.push("an unknown operation shouldn't offer Don't ask again");
         }
+        if (
+          name.startsWith('dialog-pixholm') &&
+          !(await dialog.evaluate(() => document.body.innerText.includes("Don't ask again")))
+        )
+          problems.push(`${name} should offer Don't ask again`);
         if (await dialog.$('.collapsible-title')) {
           for (const title of await dialog.$$('.collapsible-title'))
             await title.click();

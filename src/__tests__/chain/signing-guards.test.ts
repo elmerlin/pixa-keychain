@@ -1207,6 +1207,16 @@ describe('saved approvals', () => {
     expect(isWhitelisted(saved(approval), signTx([self]), 'site.test', rpc)).toBe(false);
     const asBob = ['custom_json', { ...(move[1] as object), required_posting_auths: ['bob'] }];
     expect(approvalFor(signTx([asBob]))).toBeNull();
+    // Season 2's missions on foot and the world map's harbours too: a squad sent, each part handed in, ships to a harbour.
+    for (const action of [
+      ['mission.start', { mission: 'meadow-camp', squad: [1, 2, 3, 4], roles: 'gsms' }],
+      ['mission.hand', { phase: 0, ticks: 1000, orders: 'sM16121rM2118gG01x', print: '33a2ef2dc8eaacbf' }],
+      ['keep', { harbour: 5, raid: 1, kite: 7, airship: 3 }],
+    ]) {
+      const season = ['custom_json', { ...(move[1] as object), json: JSON.stringify({ v: 1, do: [action] }) }];
+      expect(approvalFor(signTx([season]))).toBe('signTx:custom_json/pixtopia.game');
+      expect(isWhitelisted(saved(approval), signTx([season]), 'site.test', rpc)).toBe(true);
+    }
   });
 
   it('keeps one custom_json apart from another', () => {
