@@ -2205,14 +2205,119 @@
   "dialog_op_game_sprites": {
     "message": "$1 lutins"
   },
-  "dialog_op_game_roles": {
-    "message": "Rôles"
+  "dialog_op_game_crew_officer": {
+    "message": "Nommer un membre de ton équipage officier"
   },
-  "dialog_op_game_role_guard": {
-    "message": "Garde"
+  "dialog_op_game_crew_officer_off": {
+    "message": "Retirer le grade d’officier à un membre de ton équipage"
   },
-  "dialog_op_game_role_medic": {
-    "message": "Soigneur"
+  "dialog_op_game_crew_war": {
+    "message": "Déclarer la guerre à un autre équipage"
+  },
+  "dialog_op_game_crew_peace": {
+    "message": "Proposer ou accepter la paix avec l’équipage adverse"
+  },
+  "dialog_op_game_crew_peace_off": {
+    "message": "Retirer l’offre de paix de ton équipage"
+  },
+  "dialog_op_game_crew_fleet": {
+    "message": "Envoyer une flotte à la prochaine bataille de ton équipage"
+  },
+  "dialog_op_game_sprite_knack": {
+    "message": "Donner un talent permanent au lutin $1"
+  },
+  "dialog_op_game_sprite_mend": {
+    "message": "Soigner le lutin $1 avec 30 minutes de sable"
+  },
+  "dialog_op_game_buy_mission": {
+    "message": "Dépenser $1 de Renom à la boutique des missions"
+  },
+  "dialog_op_game_squad_member": {
+    "message": "Lutin $1"
+  },
+  "dialog_op_game_knack": {
+    "message": "Talent"
+  },
+  "dialog_op_game_supplies": {
+    "message": "Provisions"
+  },
+  "dialog_op_game_supply_bomb": {
+    "message": "Bombe à graines"
+  },
+  "dialog_op_game_supply_puff": {
+    "message": "Vesse-de-loup"
+  },
+  "dialog_op_game_supply_sap": {
+    "message": "Pot de sève"
+  },
+  "dialog_op_game_supply_honey": {
+    "message": "Pot de miel"
+  },
+  "dialog_op_game_supply_dew": {
+    "message": "Goutte de rosée"
+  },
+  "dialog_op_game_mission_crags": {
+    "message": "Les hauts rochers"
+  },
+  "dialog_op_game_weapon_pea": {
+    "message": "Sarbacane"
+  },
+  "dialog_op_game_weapon_club": {
+    "message": "Gourdin et bouclier (Garde)"
+  },
+  "dialog_op_game_weapon_flask": {
+    "message": "Fiole de rosée (Soigneur)"
+  },
+  "dialog_op_game_weapon_sling": {
+    "message": "Fronde à chardon"
+  },
+  "dialog_op_game_weapon_pepper": {
+    "message": "Poivrière"
+  },
+  "dialog_op_game_weapon_mortar": {
+    "message": "Mortier à marrons"
+  },
+  "dialog_op_game_weapon_net": {
+    "message": "Filet à bardanes"
+  },
+  "dialog_op_game_no_pack": {
+    "message": "Sans sac"
+  },
+  "dialog_op_game_pack_vest": {
+    "message": "Gilet d’écorce"
+  },
+  "dialog_op_game_pack_boots": {
+    "message": "Bottes de pissenlit"
+  },
+  "dialog_op_game_pack_cloak": {
+    "message": "Cape de feuilles"
+  },
+  "dialog_op_game_pack_satchel": {
+    "message": "Sacoche"
+  },
+  "dialog_op_game_knack_sapper": {
+    "message": "Sapeur"
+  },
+  "dialog_op_game_knack_marksman": {
+    "message": "Tireur d’élite"
+  },
+  "dialog_op_game_knack_fleet": {
+    "message": "Pied léger"
+  },
+  "dialog_op_game_knack_hardy": {
+    "message": "Coriace"
+  },
+  "dialog_op_game_knack_steady": {
+    "message": "Main sûre"
+  },
+  "dialog_op_game_knack_quick": {
+    "message": "Mains vives"
+  },
+  "dialog_op_game_team_a": {
+    "message": "Équipe A"
+  },
+  "dialog_op_game_team_b": {
+    "message": "Équipe B"
   },
   "dialog_op_game_mission_hand": {
     "message": "Rendre la partie $1 de la mission de ton escouade"

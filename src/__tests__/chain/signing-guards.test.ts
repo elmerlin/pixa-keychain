@@ -1210,13 +1210,20 @@ describe('saved approvals', () => {
     // Season 2's missions on foot and the world map's harbours too: a squad sent, each part handed in, ships to a harbour.
     for (const action of [
       ['mission.start', { mission: 'meadow-camp', squad: [1, 2, 3, 4], roles: 'gsms' }],
-      ['mission.hand', { phase: 0, ticks: 1000, orders: 'sM16121rM2118gG01x', print: '33a2ef2dc8eaacbf' }],
+      ['mission.hand', { phase: 0, ticks: 1000, orders: 'sM16121rM2118gG01', print: '33a2ef2dc8eaacbf' }],
       ['keep', { harbour: 5, raid: 1, kite: 7, airship: 3 }],
+      ['crew.war', { crew: 'Sky Larks' }],
+      ['crew.fleet', { glider: 15, cloudship: 5 }],
     ]) {
       const season = ['custom_json', { ...(move[1] as object), json: JSON.stringify({ v: 1, do: [action] }) }];
       expect(approvalFor(signTx([season]))).toBe('signTx:custom_json/pixtopia.game');
       expect(isWhitelisted(saved(approval), signTx([season]), 'site.test', rpc)).toBe(true);
     }
+    const unreadOrders = ['custom_json', { ...(move[1] as object), json: JSON.stringify({ v: 1, do: [
+      ['crew.peace', {}], ['mission.hand', { phase: 0, ticks: 1000, orders: '0W1sD' }],
+    ] }) }];
+    expect(approvalFor(signTx([unreadOrders]))).toBeNull();
+    expect(isWhitelisted(saved(approval), signTx([unreadOrders]), 'site.test', rpc)).toBe(false);
   });
 
   it('keeps one custom_json apart from another', () => {

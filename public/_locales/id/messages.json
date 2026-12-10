@@ -3154,14 +3154,119 @@
   "dialog_op_game_sprites": {
     "message": "$1 sprite"
   },
-  "dialog_op_game_roles": {
-    "message": "Peran"
+  "dialog_op_game_crew_officer": {
+    "message": "Angkat anggota kru menjadi perwira"
   },
-  "dialog_op_game_role_guard": {
-    "message": "Penjaga"
+  "dialog_op_game_crew_officer_off": {
+    "message": "Copot anggota kru dari jabatan perwira"
   },
-  "dialog_op_game_role_medic": {
-    "message": "Petugas medis"
+  "dialog_op_game_crew_war": {
+    "message": "Nyatakan perang terhadap kru lain"
+  },
+  "dialog_op_game_crew_peace": {
+    "message": "Tawarkan atau terima perdamaian dengan kru lawan"
+  },
+  "dialog_op_game_crew_peace_off": {
+    "message": "Tarik kembali tawaran damai krumu"
+  },
+  "dialog_op_game_crew_fleet": {
+    "message": "Kirim armada ke pertempuran krumu berikutnya"
+  },
+  "dialog_op_game_sprite_knack": {
+    "message": "Berikan keahlian permanen kepada sprite $1"
+  },
+  "dialog_op_game_sprite_mend": {
+    "message": "Sembuhkan sprite $1 dengan pasir senilai 30 menit"
+  },
+  "dialog_op_game_buy_mission": {
+    "message": "Belanjakan $1 Renown di toko misi"
+  },
+  "dialog_op_game_squad_member": {
+    "message": "Sprite $1"
+  },
+  "dialog_op_game_knack": {
+    "message": "Keahlian"
+  },
+  "dialog_op_game_supplies": {
+    "message": "Perbekalan"
+  },
+  "dialog_op_game_supply_bomb": {
+    "message": "Bom benih"
+  },
+  "dialog_op_game_supply_puff": {
+    "message": "Jamur kepulan"
+  },
+  "dialog_op_game_supply_sap": {
+    "message": "Pot getah"
+  },
+  "dialog_op_game_supply_honey": {
+    "message": "Pot madu"
+  },
+  "dialog_op_game_supply_dew": {
+    "message": "Tetes embun"
+  },
+  "dialog_op_game_mission_crags": {
+    "message": "Tebing tinggi"
+  },
+  "dialog_op_game_weapon_pea": {
+    "message": "Penembak kacang"
+  },
+  "dialog_op_game_weapon_club": {
+    "message": "Gada dan perisai (Penjaga)"
+  },
+  "dialog_op_game_weapon_flask": {
+    "message": "Labu embun (Petugas medis)"
+  },
+  "dialog_op_game_weapon_sling": {
+    "message": "Umban widuri"
+  },
+  "dialog_op_game_weapon_pepper": {
+    "message": "Pot lada"
+  },
+  "dialog_op_game_weapon_mortar": {
+    "message": "Mortir kastanya"
+  },
+  "dialog_op_game_weapon_net": {
+    "message": "Jaring berduri"
+  },
+  "dialog_op_game_no_pack": {
+    "message": "Tanpa perlengkapan"
+  },
+  "dialog_op_game_pack_vest": {
+    "message": "Rompi kulit kayu"
+  },
+  "dialog_op_game_pack_boots": {
+    "message": "Sepatu bot dandelion"
+  },
+  "dialog_op_game_pack_cloak": {
+    "message": "Jubah daun"
+  },
+  "dialog_op_game_pack_satchel": {
+    "message": "Tas selempang"
+  },
+  "dialog_op_game_knack_sapper": {
+    "message": "Ahli penghancur"
+  },
+  "dialog_op_game_knack_marksman": {
+    "message": "Penembak jitu"
+  },
+  "dialog_op_game_knack_fleet": {
+    "message": "Gesit"
+  },
+  "dialog_op_game_knack_hardy": {
+    "message": "Tangguh"
+  },
+  "dialog_op_game_knack_steady": {
+    "message": "Mantap"
+  },
+  "dialog_op_game_knack_quick": {
+    "message": "Tangan cekatan"
+  },
+  "dialog_op_game_team_a": {
+    "message": "Tim A"
+  },
+  "dialog_op_game_team_b": {
+    "message": "Tim B"
   },
   "dialog_op_game_mission_hand": {
     "message": "Serahkan bagian $1 dari misi regumu"

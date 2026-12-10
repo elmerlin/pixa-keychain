@@ -2193,14 +2193,119 @@
   "dialog_op_game_sprites": {
     "message": "$1 个精灵"
   },
-  "dialog_op_game_roles": {
-    "message": "职责"
+  "dialog_op_game_crew_officer": {
+    "message": "任命一名船队成员为军官"
   },
-  "dialog_op_game_role_guard": {
-    "message": "护卫"
+  "dialog_op_game_crew_officer_off": {
+    "message": "解除一名船队成员的军官职务"
   },
-  "dialog_op_game_role_medic": {
-    "message": "医护"
+  "dialog_op_game_crew_war": {
+    "message": "向另一支船队宣战"
+  },
+  "dialog_op_game_crew_peace": {
+    "message": "向对方船队提出和议或接受其和议"
+  },
+  "dialog_op_game_crew_peace_off": {
+    "message": "撤回船队的和平提议"
+  },
+  "dialog_op_game_crew_fleet": {
+    "message": "派遣舰队参加船队的下一场战斗"
+  },
+  "dialog_op_game_sprite_knack": {
+    "message": "让精灵 $1 永久学会一项专长"
+  },
+  "dialog_op_game_sprite_mend": {
+    "message": "用 30 分钟的沙子治愈精灵 $1"
+  },
+  "dialog_op_game_buy_mission": {
+    "message": "在任务商店花费 $1 声望"
+  },
+  "dialog_op_game_squad_member": {
+    "message": "精灵 $1"
+  },
+  "dialog_op_game_knack": {
+    "message": "专长"
+  },
+  "dialog_op_game_supplies": {
+    "message": "补给"
+  },
+  "dialog_op_game_supply_bomb": {
+    "message": "种子炸弹"
+  },
+  "dialog_op_game_supply_puff": {
+    "message": "马勃"
+  },
+  "dialog_op_game_supply_sap": {
+    "message": "树液罐"
+  },
+  "dialog_op_game_supply_honey": {
+    "message": "蜂蜜罐"
+  },
+  "dialog_op_game_supply_dew": {
+    "message": "露珠"
+  },
+  "dialog_op_game_mission_crags": {
+    "message": "高崖"
+  },
+  "dialog_op_game_weapon_pea": {
+    "message": "豌豆吹管"
+  },
+  "dialog_op_game_weapon_club": {
+    "message": "棍棒与盾 (护卫)"
+  },
+  "dialog_op_game_weapon_flask": {
+    "message": "露水瓶 (医护)"
+  },
+  "dialog_op_game_weapon_sling": {
+    "message": "蓟花弹弓"
+  },
+  "dialog_op_game_weapon_pepper": {
+    "message": "胡椒罐"
+  },
+  "dialog_op_game_weapon_mortar": {
+    "message": "栗子迫击炮"
+  },
+  "dialog_op_game_weapon_net": {
+    "message": "苍耳网"
+  },
+  "dialog_op_game_no_pack": {
+    "message": "不带背包"
+  },
+  "dialog_op_game_pack_vest": {
+    "message": "树皮背心"
+  },
+  "dialog_op_game_pack_boots": {
+    "message": "蒲公英靴"
+  },
+  "dialog_op_game_pack_cloak": {
+    "message": "树叶斗篷"
+  },
+  "dialog_op_game_pack_satchel": {
+    "message": "挎包"
+  },
+  "dialog_op_game_knack_sapper": {
+    "message": "工兵"
+  },
+  "dialog_op_game_knack_marksman": {
+    "message": "神射手"
+  },
+  "dialog_op_game_knack_fleet": {
+    "message": "飞毛腿"
+  },
+  "dialog_op_game_knack_hardy": {
+    "message": "皮实"
+  },
+  "dialog_op_game_knack_steady": {
+    "message": "沉稳"
+  },
+  "dialog_op_game_knack_quick": {
+    "message": "快手"
+  },
+  "dialog_op_game_team_a": {
+    "message": "A 队"
+  },
+  "dialog_op_game_team_b": {
+    "message": "B 队"
   },
   "dialog_op_game_mission_hand": {
     "message": "提交小队任务的第 $1 段"

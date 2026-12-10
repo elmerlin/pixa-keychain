@@ -3612,14 +3612,119 @@
   "dialog_op_game_sprites": {
     "message": "$1 sprites"
   },
-  "dialog_op_game_roles": {
-    "message": "Roles"
+  "dialog_op_game_crew_officer": {
+    "message": "Make a crew member an officer"
   },
-  "dialog_op_game_role_guard": {
-    "message": "Guard"
+  "dialog_op_game_crew_officer_off": {
+    "message": "Remove a crew member from officer duty"
   },
-  "dialog_op_game_role_medic": {
-    "message": "Medic"
+  "dialog_op_game_crew_war": {
+    "message": "Declare war on another crew"
+  },
+  "dialog_op_game_crew_peace": {
+    "message": "Offer or accept peace with the opposing crew"
+  },
+  "dialog_op_game_crew_peace_off": {
+    "message": "Withdraw your crew's peace offer"
+  },
+  "dialog_op_game_crew_fleet": {
+    "message": "Send a fleet to your crew's next war battle"
+  },
+  "dialog_op_game_sprite_knack": {
+    "message": "Give sprite $1 a permanent knack"
+  },
+  "dialog_op_game_sprite_mend": {
+    "message": "Heal sprite $1 with 30 minutes of sand"
+  },
+  "dialog_op_game_buy_mission": {
+    "message": "Spend $1 Renown at the mission shop"
+  },
+  "dialog_op_game_squad_member": {
+    "message": "Sprite $1"
+  },
+  "dialog_op_game_knack": {
+    "message": "Knack"
+  },
+  "dialog_op_game_supplies": {
+    "message": "Supplies"
+  },
+  "dialog_op_game_supply_bomb": {
+    "message": "Seed bomb"
+  },
+  "dialog_op_game_supply_puff": {
+    "message": "Puffball"
+  },
+  "dialog_op_game_supply_sap": {
+    "message": "Pot of sap"
+  },
+  "dialog_op_game_supply_honey": {
+    "message": "Honey pot"
+  },
+  "dialog_op_game_supply_dew": {
+    "message": "Dewdrop"
+  },
+  "dialog_op_game_mission_crags": {
+    "message": "The high crags"
+  },
+  "dialog_op_game_weapon_pea": {
+    "message": "Pea-shooter"
+  },
+  "dialog_op_game_weapon_club": {
+    "message": "Club and shield (Guard)"
+  },
+  "dialog_op_game_weapon_flask": {
+    "message": "Dew flask (Medic)"
+  },
+  "dialog_op_game_weapon_sling": {
+    "message": "Thistle sling"
+  },
+  "dialog_op_game_weapon_pepper": {
+    "message": "Pepper pot"
+  },
+  "dialog_op_game_weapon_mortar": {
+    "message": "Conker mortar"
+  },
+  "dialog_op_game_weapon_net": {
+    "message": "Burr net"
+  },
+  "dialog_op_game_no_pack": {
+    "message": "No pack"
+  },
+  "dialog_op_game_pack_vest": {
+    "message": "Bark vest"
+  },
+  "dialog_op_game_pack_boots": {
+    "message": "Dandelion boots"
+  },
+  "dialog_op_game_pack_cloak": {
+    "message": "Leaf cloak"
+  },
+  "dialog_op_game_pack_satchel": {
+    "message": "Satchel"
+  },
+  "dialog_op_game_knack_sapper": {
+    "message": "Sapper"
+  },
+  "dialog_op_game_knack_marksman": {
+    "message": "Marksman"
+  },
+  "dialog_op_game_knack_fleet": {
+    "message": "Fleet"
+  },
+  "dialog_op_game_knack_hardy": {
+    "message": "Hardy"
+  },
+  "dialog_op_game_knack_steady": {
+    "message": "Steady"
+  },
+  "dialog_op_game_knack_quick": {
+    "message": "Quick hands"
+  },
+  "dialog_op_game_team_a": {
+    "message": "Team A"
+  },
+  "dialog_op_game_team_b": {
+    "message": "Team B"
   },
   "dialog_op_game_mission_hand": {
     "message": "Hand in part $1 of your squad's mission"

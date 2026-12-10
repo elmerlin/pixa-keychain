@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.1
+
+- Pixholm crew reviews now show officer appointments and removals, declarations of war, peace offers and withdrawals,
+  and the ships sent to the next battle.
+- Mission reviews show each sprite’s weapon, pack and team, supplies for the squad, and all three destinations.
+  Squads of up to six and hand-ins from all eight mission engines are read.
+- The wallet names permanent sprite knacks, shows the 30 minutes of sand spent on healing, and gives the price and
+  quantity when buying mission gear or supplies with Renown.
+
 ## 0.2.0
 
 - **Season 2's Pixholm moves can be approved once.** Sending a squad on a mission, handing in each part of it, and

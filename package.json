@@ -1,6 +1,6 @@
 {
   "name": "pixa-keychain",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "PIXA Keychain: a wallet browser extension for the Pixa blockchain",
   "main": "index.js",
   "directories": {

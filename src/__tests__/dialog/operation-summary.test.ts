@@ -430,26 +430,88 @@ describe('describing what gets signed', () => {
       expect(describeOne(move([['keep', { harbour: 6, raid: 1, kite: 1 }]])).title).toBe('Send ships to take Moonwake at the next tide');
     });
 
-    it('a squad sent on a mission says which, how many and who has a role', () => {
-      const sent = describeOne(move([['mission.start', { mission: 'meadow-camp', squad: [1, 2, 3, 4] }]]));
-      expect(sent.understood).toBe(true);
+    it('shows who gains or loses officer duty and which crew a war is against', () => {
+      for (const [params, title] of [
+        [{ account: 'bobby' }, 'Make a crew member an officer'],
+        [{ account: 'bobby', off: 1 }, 'Remove a crew member from officer duty'],
+      ] as const) {
+        const officer = describeOne(move([['crew.officer', params]]));
+        expect(officer.title).toBe(title);
+        expect(value(officer, 'Account')).toBe('@bobby');
+      }
+      const war = describeOne(move([['crew.war', { crew: " Wren's Lot " }]]));
+      expect(war.title).toBe('Declare war on another crew');
+      expect(value(war, 'Crew')).toBe("Wren's Lot");
+      expect(describeOne(move([['crew.peace', {}]])).title).toBe('Offer or accept peace with the opposing crew');
+      expect(describeOne(move([['crew.peace', { off: 1 }]])).title).toBe("Withdraw your crew's peace offer");
+    });
+
+    it('sends a war fleet by berths and calls its trip home', () => {
+      const fleet = describeOne(move([['crew.fleet', { glider: 15, cloudship: 5, kite: 0, pick: 'old' }]]));
+      expect(fleet.title).toBe("Send a fleet to your crew's next war battle");
+      expect(fleet.rows).toEqual([
+        { label: 'Game', value: 'Pixholm' }, { label: 'Gliders', value: '15' },
+        { label: 'Cloudships', value: '5' }, { label: 'Crews', value: 'Most experienced first' },
+      ]);
+      expect(describeOne(move([['crew.fleet', { mender: 10 }]])).understood).toBe(true);
+      expect(describeOne(move([['recall', { trip: 7 }]])).title).toBe('Call raiders home');
+    });
+
+    it('names the permanent knack, the cost of healing and the sprite receiving it', () => {
+      for (const [knack, name] of Object.entries({
+        sapper: 'Sapper', marksman: 'Marksman', fleet: 'Fleet', hardy: 'Hardy', steady: 'Steady', quick: 'Quick hands',
+      })) {
+        const learned = describeOne(move([['sprite.knack', { id: 9, knack }]]));
+        expect(learned.title).toBe('Give sprite 9 a permanent knack');
+        expect(value(learned, 'Knack')).toBe(name);
+      }
+      expect(describeOne(move([['sprite.mend', { id: 9 }]])).title).toBe('Heal sprite 9 with 30 minutes of sand');
+    });
+
+    it('shows each sprite with its weapon, pack and team, and what the squad takes along', () => {
+      const sent = describeOne(move([['mission.start', {
+        mission: 'high-crags', squad: [7, 2, 9, 4, 8, 3], roles: 'gmlfon', packs: '-vbcs-', teams: 'aababb', supplies: 'bpph',
+      }]]));
       expect(sent.title).toBe('Send a squad on a mission');
       expect(sent.rows).toEqual([
         { label: 'Game', value: 'Pixholm' },
-        { label: 'Mission', value: 'The gnome camp' },
-        { label: 'Squad', value: '4 sprites' },
+        { label: 'Mission', value: 'The high crags' },
+        { label: 'Squad', value: '6 sprites' },
+        { label: 'Sprite 7', value: 'Club and shield (Guard), No pack, Team A' },
+        { label: 'Sprite 2', value: 'Dew flask (Medic), Bark vest, Team A' },
+        { label: 'Sprite 9', value: 'Thistle sling, Dandelion boots, Team B' },
+        { label: 'Sprite 4', value: 'Pepper pot, Leaf cloak, Team A' },
+        { label: 'Sprite 8', value: 'Conker mortar, Satchel, Team B' },
+        { label: 'Sprite 3', value: 'Burr net, No pack, Team B' },
+        { label: 'Supplies', value: 'Seed bomb, Puffball, Puffball, Honey pot' },
       ]);
-      const roles = describeOne(move([['mission.start', { mission: 'bramble-hollow', squad: [7, 2, 9], roles: 'msg' }]]));
-      expect(value(roles, 'Mission')).toBe('The bramble hollow');
-      expect(value(roles, 'Squad')).toBe('3 sprites');
-      expect(value(roles, 'Roles')).toBe('Guard, Medic');
-      const alone = describeOne(move([['mission.start', { mission: 'meadow-camp', squad: [5], roles: 's' }]]));
+      const allShooters = describeOne(move([['mission.start', {
+        mission: 'meadow-camp', squad: [1, 2, 3, 4, 5], roles: 'sssss', teams: 'bbbbb', supplies: 'ssdd',
+      }]]));
+      expect(value(allShooters, 'Sprite 5')).toBe('Pea-shooter');
+      expect(value(allShooters, 'Supplies')).toBe('Pot of sap, Pot of sap, Dewdrop, Dewdrop');
+      const alone = describeOne(move([['mission.start', { mission: 'bramble-hollow', squad: [5] }]]));
+      expect(value(alone, 'Mission')).toBe('The bramble hollow');
       expect(value(alone, 'Squad')).toBe('One sprite');
-      expect(value(alone, 'Roles')).toBeUndefined();
+      expect(value(alone, 'Sprite 5')).toBe('Pea-shooter');
+    });
+
+    it('shows the price and quantity of every mission shop purchase', () => {
+      for (const [item, price, name] of [
+        ['kit-weapon-pepper', 40, 'Pepper pot'], ['kit-weapon-net', 60, 'Burr net'],
+        ['kit-weapon-mortar', 100, 'Conker mortar'], ['kit-pack-cloak', 40, 'Leaf cloak'],
+        ['kit-pack-satchel', 50, 'Satchel'], ['supply-bomb', 12, 'Seed bomb × 3'],
+        ['supply-puff', 12, 'Puffball × 3'], ['supply-sap', 9, 'Pot of sap × 3'],
+        ['supply-honey', 15, 'Honey pot × 3'], ['supply-dew', 16, 'Dewdrop × 2'],
+      ]) {
+        const bought = describeOne(move([['renown.buy', { item }]]));
+        expect(bought.title).toBe(`Spend ${price} Renown at the mission shop`);
+        expect(value(bought, 'Item')).toBe(name);
+      }
     });
 
     it('a part of a mission handed in says which part and how long it was played', () => {
-      const orders = 'sM16121rM2118gG01xG059G059G052H12H12W3M250o2';
+      const orders = 'sM16121rM2118gG01xG059G059G052H12H12W3M250o';
       const part = describeOne(move([['mission.hand', { phase: 0, ticks: 1000, orders, print: '33a2ef2dc8eaacbf' }]]));
       expect(part.understood).toBe(true);
       expect(part.title).toBe("Hand in part 1 of your squad's mission");
@@ -457,7 +519,21 @@ describe('describing what gets signed', () => {
       const last = describeOne(move([['mission.hand', { phase: 2, ticks: 346, orders: '', stop: 1 }]]));
       expect(last.title).toBe("Hand in part 3 and end your squad's mission");
       expect(value(last, 'Played')).toBe('0:34');
-      expect(describeOne(move([['mission.hand', { phase: 1, ticks: 0, orders: 'a'.repeat(4800) }]])).understood).toBe(true);
+      const hand = (orders: string) => describeOne(move([['mission.hand', { phase: 1, ticks: 1400, orders }]]));
+      expect(hand('3W2M0a0c5W00P0a0c0W1rA0a0c0L0a0c0D').understood).toBe(true);
+      // 480 orders and 5,280 characters, both engine 8 limits.
+      const longest = '100W01M0000100W02P0000'.repeat(240);
+      expect(longest).toHaveLength(5280);
+      expect(hand(longest).understood).toBe(true);
+      expectNotUnderstood(hand('1' + longest));
+    });
+
+    it.each([
+      '0W0S', '0W00S', '0W1S0W01D', '0WgS', '0W1sS', '0W1', '0W1W2S',
+      'S', '00S', '10000S', '0X', '1M001', '1G0', '1H', '0D0', '0A000X',
+      '2P0aSc', '2L00', '0S\n', 'a'.repeat(4800), '0S'.repeat(481),
+    ])('keeps a malformed mission order stream raw (%#)', (orders) => {
+      expectNotUnderstood(describeOne(move([['mission.hand', { phase: 0, ticks: 1000, orders }]])));
     });
 
     it('Season 2’s Renown shop: its looks, what sprites wear and the avatar’s extras', () => {
@@ -651,17 +727,39 @@ describe('describing what gets signed', () => {
       ['ships to a harbour with something extra', move([['keep', { harbour: 2, kite: 4, sector: 2 }]])],
       ['a mission nobody knows', move([['mission.start', { mission: 'moon-base', squad: [1] }]])],
       ['a mission with nobody in the squad', move([['mission.start', { mission: 'meadow-camp', squad: [] }]])],
-      ['a mission with five in the squad', move([['mission.start', { mission: 'meadow-camp', squad: [1, 2, 3, 4, 5] }]])],
+      ['a mission with seven in the squad', move([['mission.start', { mission: 'meadow-camp', squad: [1, 2, 3, 4, 5, 6, 7] }]])],
       ['a mission with a sprite twice', move([['mission.start', { mission: 'meadow-camp', squad: [1, 1] }]])],
       ['a mission with sprite 0', move([['mission.start', { mission: 'meadow-camp', squad: [0, 1] }]])],
       ['a mission with roles for another squad', move([['mission.start', { mission: 'meadow-camp', squad: [1, 2], roles: 'gss' }]])],
       ['a mission with a role nobody knows', move([['mission.start', { mission: 'meadow-camp', squad: [1, 2], roles: 'gx' }]])],
       ['a mission with two guards', move([['mission.start', { mission: 'meadow-camp', squad: [1, 2, 3], roles: 'ggs' }]])],
       ['a mission with two medics', move([['mission.start', { mission: 'meadow-camp', squad: [1, 2, 3], roles: 'mms' }]])],
+      ...[
+        { roles: 'lll' }, { roles: 'fff' }, { roles: 'ooo' }, { roles: 'nnn' }, { packs: 'v-' },
+        { packs: 'vbX' }, { packs: null }, { teams: 'ab' }, { teams: 'abc' }, { teams: 123 },
+        { supplies: 'bbb' }, { supplies: 'bphds' }, { supplies: 'x' }, { supplies: [] }, { fifth: 1 },
+      ].map((kit) => ['a malformed mission squad', move([['mission.start', { mission: 'high-crags', squad: [1, 2, 3], ...kit }]])]),
+      ...[
+        ['crew.officer', {}], ['crew.officer', { account: 'alice' }], ['crew.officer', { account: '@bob' }],
+        ['crew.officer', { account: 'bob', off: true }], ['crew.officer', { account: 'bob', invite: 1 }],
+        ['crew.war', {}], ['crew.war', { crew: '!' }], ['crew.war', { crew: 123 }], ['crew.war', { crew: 'Rooks', off: 1 }],
+        ['crew.peace', { off: 0 }], ['crew.peace', { off: '1' }], ['crew.peace', { crew: 'Rooks' }],
+        ['crew.fleet', {}], ['crew.fleet', { crane: 0 }], ['crew.fleet', { kite: -1 }],
+        ['crew.fleet', { crane: 0.5 }], ['crew.fleet', { crane: '1' }], ['crew.fleet', { crane: 1, pick: 'any' }],
+        ['recall', { trip: 0 }], ['crew.fleet', { frigate: 1 }], ['crew.fleet', { kite: 1, trip: 4 }],
+        ['crew.fleet', { mender: 11 }], ['crew.fleet', { cloudship: 6 }], ['crew.fleet', { airship: 8 }],
+        ['crew.fleet', { cloudship: 5, glider: 15, crane: 1 }], ['keep', { harbour: 0, cloudship: 6 }],
+        ['sprite.knack', { id: 0, knack: 'fleet' }], ['sprite.knack', { id: 1, knack: 'toString' }],
+        ['sprite.knack', { id: 1, knack: 'swift' }], ['sprite.knack', { id: 1, knack: 'fleet', off: 1 }],
+        ['sprite.mend', {}], ['sprite.mend', { id: '1' }], ['sprite.mend', { id: -1 }], ['sprite.mend', { id: 1, minutes: 1 }],
+        ['renown.buy', { item: 'kit-weapon-sling' }], ['renown.buy', { item: 'kit-pack-boots' }],
+        ['renown.buy', { item: 'supply-mist' }], ['renown.buy', { item: 'supply-dew', count: 4 }],
+      ].map((action) => [`bad parameters for ${action[0]}`, move([action])]),
       ['a hand-in for a fourth part', move([['mission.hand', { phase: 3, ticks: 400, orders: '' }]])],
       ['a hand-in with no ticks said', move([['mission.hand', { phase: 0, orders: '' }]])],
       ['a hand-in played backwards', move([['mission.hand', { phase: 0, ticks: -1, orders: '' }]])],
-      ['a hand-in longer than any part', move([['mission.hand', { phase: 0, ticks: 3001, orders: '' }]])],
+      ...[1201, 1401, 1701].map((ticks, phase) =>
+        ['a hand-in longer than this part of any mission', move([['mission.hand', { phase, ticks, orders: '' }]])]),
       ['a hand-in with orders the game never writes', move([['mission.hand', { phase: 0, ticks: 400, orders: 'M1 2' }]])],
       ['a hand-in with too many orders', move([['mission.hand', { phase: 0, ticks: 400, orders: 'a'.repeat(4801) }]])],
       ['a hand-in with a print the game never makes', move([['mission.hand', { phase: 0, ticks: 400, orders: '', print: 'xyz' }]])],

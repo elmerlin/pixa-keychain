@@ -520,23 +520,69 @@ const harbour = (value: unknown) => {
   const id = whole(value, 0, HARBOUR_NAMES.length - 1);
   return id === 0 ? say('dialog_op_game_lighthouse', HARBOUR_NAMES[0]) : HARBOUR_NAMES[id];
 };
-// Missions on foot, from the second season (the game's `missions.ts`, Pixtopia's `src/lib/missions/data.ts`): a squad of
-// one to four of the island's own sprites by number, each with a role from the engine's fourth version (s a shooter, g
-// the guard, m from the fifth the medic, one of each at most), and each part handed in as the ticks it ran (ten a second)
-// and its orders as text in the engine's own letters.
+// Missions on foot (Pixtopia's missions/data.ts, game/missions.ts and missions/orders.ts).
 const MISSIONS: Record<string, string> = {
   'meadow-camp': 'dialog_op_game_mission_meadow',
   'bramble-hollow': 'dialog_op_game_mission_bramble',
+  'high-crags': 'dialog_op_game_mission_crags',
 };
-const MOST_SQUAD = 4;
-const MISSION_PARTS = 3;
+const MOST_SQUAD = 6;
 const MISSION_TICKS = 10;
-// The longest part is 160 seconds (1,600 ticks), which a hand-in never claims more than; this leaves room for a longer one.
-const MOST_MISSION_TICKS = 3000;
-const MOST_ORDER_TEXT = 4800;
-const ORDER_TEXT = /^[0-9a-zMGHBSW]*$/;
+const LONGEST_PART = [1200, 1400, 1700]; // Ticks in each part of the longest mission, The high crags.
 const PRINT = /^[0-9a-f]{16}$/;
-const ROLES: Record<string, string> = { g: 'dialog_op_game_role_guard', m: 'dialog_op_game_role_medic' };
+const WEAPONS = {
+  s: 'dialog_op_game_weapon_pea', g: 'dialog_op_game_weapon_club', m: 'dialog_op_game_weapon_flask',
+  l: 'dialog_op_game_weapon_sling', f: 'dialog_op_game_weapon_pepper', o: 'dialog_op_game_weapon_mortar',
+  n: 'dialog_op_game_weapon_net',
+};
+const PACKS = {
+  '-': 'dialog_op_game_no_pack', v: 'dialog_op_game_pack_vest', b: 'dialog_op_game_pack_boots',
+  c: 'dialog_op_game_pack_cloak', s: 'dialog_op_game_pack_satchel',
+};
+const SUPPLIES = {
+  b: 'dialog_op_game_supply_bomb', p: 'dialog_op_game_supply_puff', s: 'dialog_op_game_supply_sap',
+  h: 'dialog_op_game_supply_honey', d: 'dialog_op_game_supply_dew',
+};
+const TEAMS = { a: 'dialog_op_game_team_a', b: 'dialog_op_game_team_b' };
+const KNACKS = {
+  sapper: 'dialog_op_game_knack_sapper', marksman: 'dialog_op_game_knack_marksman',
+  fleet: 'dialog_op_game_knack_fleet', hardy: 'dialog_op_game_knack_hardy',
+  steady: 'dialog_op_game_knack_steady', quick: 'dialog_op_game_knack_quick',
+};
+// FIELD_GOODS and SUPPLY_GOODS in game/shop.ts. Free kit has no purchase operation.
+const MISSION_GOODS: Record<string, { name: string; count: number; renown: number }> = {
+  'kit-weapon-pepper': { name: WEAPONS.f, count: 1, renown: 40 },
+  'kit-weapon-net': { name: WEAPONS.n, count: 1, renown: 60 },
+  'kit-weapon-mortar': { name: WEAPONS.o, count: 1, renown: 100 },
+  'kit-pack-cloak': { name: PACKS.c, count: 1, renown: 40 },
+  'kit-pack-satchel': { name: PACKS.s, count: 1, renown: 50 },
+  'supply-bomb': { name: SUPPLIES.b, count: 3, renown: 12 },
+  'supply-puff': { name: SUPPLIES.p, count: 3, renown: 12 },
+  'supply-sap': { name: SUPPLIES.s, count: 3, renown: 9 },
+  'supply-honey': { name: SUPPLIES.h, count: 3, renown: 15 },
+  'supply-dew': { name: SUPPLIES.d, count: 2, renown: 16 },
+};
+
+// The eighth engine reads earlier engines' orders too. Each order has an unpadded base-36 tick gap,
+// an optional change of squad mask, and a command with exactly its own number of base-36 figures.
+const checkMissionOrders = (value: unknown) => {
+  const text = string(value);
+  if (text.length > 5280) throw new Unreadable();
+  const order = /(?:0|[1-9a-z][0-9a-z]{0,3})(?:W([0-9a-z]{1,2}))?(?:[MBPAL][0-9a-z]{4}|G[0-9a-z]{2}|H[0-9a-z]|[SD])/y;
+  let who = 0;
+  let count = 0;
+  while (order.lastIndex < text.length) {
+    count++;
+    const next = order.exec(text);
+    if (!next || count > 480) throw new Unreadable();
+    const mask = next[1];
+    if (mask !== undefined) {
+      const changed = parseInt(mask, 36);
+      if (changed === who || changed >= (mask.length === 1 ? 16 : 64)) throw new Unreadable();
+      who = changed;
+    }
+  }
+};
 
 type Step = { says: string; rows?: SummaryRow[] };
 const tile = (value: unknown) => whole(value, 0, ISLAND_SIDE - 1);
@@ -556,15 +602,25 @@ const inGarden = () => [row('dialog_op_game_where', say('dialog_op_game_garden')
 const camp = (value: unknown) => say(CAMPS[whole(value, 0, CAMPS.length - 1)]);
 const crewName = (value: unknown) =>
   row('dialog_op_game_crew', matching(CREW_NAME, string(value).trim()));
+// A harbour sortie and a war fleet share 60 berths, at most 30 for any kind (keepers.mixed).
+// Each ship takes as many berths as its crew (raids.RAIDERS[kind].sprites).
+const FLEET_BERTHS = 60;
+const BERTHS = { crane: 1, kite: 1, balloon: 2, glider: 2, airship: 4, spark: 2, mender: 3, cloudship: 6 };
 // Who goes, a row for each kind, in the game's order. At least one, and nothing else among them.
-const raidersIn = (v: Fields, others: readonly string[]) => {
+const raidersIn = (v: Fields, others: readonly string[], berthLimit?: number) => {
   Object.keys(v)
     .filter((key) => !others.includes(key))
     .forEach((kind) => oneOf(RAIDERS, kind));
   const rows: SummaryRow[] = [];
+  let berths = 0;
   for (const kind of Object.keys(RAIDERS)) {
     if (!hasOwn(v, kind)) continue;
     const count = whole(v[kind]);
+    if (berthLimit !== undefined) {
+      const used = count * oneOf(BERTHS, kind);
+      berths += used;
+      if (used > berthLimit / 2 || berths > berthLimit) throw new Unreadable();
+    }
     if (count > 0) rows.push(row(RAIDERS[kind], String(count)));
   }
   if (!rows.length) throw new Unreadable();
@@ -821,6 +877,13 @@ const GAME_ACTIONS: Record<string, (params: unknown, actor: string) => Step> = {
   'renown.buy': (params) => {
     const { item } = exactly(params, ['item']);
     if (item === 'garden') return { says: say('dialog_op_game_renown_garden') };
+    if (typeof item === 'string' && hasOwn(MISSION_GOODS, item)) {
+      const { name, count, renown } = MISSION_GOODS[item];
+      return {
+        says: say('dialog_op_game_buy_mission', String(renown)),
+        rows: [row('dialog_op_game_item', count === 1 ? say(name) : `${say(name)} × ${count}`)],
+      };
+    }
     if (typeof item === 'string' && hasOwn(AVATAR_EXTRAS, item)) {
       return {
         says: say('dialog_op_game_renown_avatar'),
@@ -982,20 +1045,30 @@ const GAME_ACTIONS: Record<string, (params: unknown, actor: string) => Step> = {
     return { says: say('dialog_op_game_help', otherHandle(v.target, actor)), rows };
   },
   recall: (params) => {
-    whole(exactly(params, ['trip']).trip);
+    whole(exactly(params, ['trip']).trip, 1);
     return { says: say('dialog_op_game_recall') };
   },
   // Ships sent to a harbour of the world map: to stand watch there, or with `raid: 1` to go in with the next tide. Who goes,
   // and which crews, as a raid has them (a kind none are sent of has no row).
   keep: (params) => {
     const v = fields(params);
-    const rows = [...raidersIn(v, ['harbour', 'raid', 'pick']), ...pickRows(v.pick)];
+    const rows = [...raidersIn(v, ['harbour', 'raid', 'pick'], FLEET_BERTHS), ...pickRows(v.pick)];
     const place = harbour(v.harbour);
     const raid = v.raid === undefined ? 0 : whole(v.raid, 1, 1);
     return { says: say(raid ? 'dialog_op_game_keep_raid' : 'dialog_op_game_keep_watch', place), rows };
   },
+  'sprite.knack': (params) => {
+    const v = exactly(params, ['id', 'knack']);
+    return {
+      says: say('dialog_op_game_sprite_knack', String(whole(v.id, 1))),
+      rows: [row('dialog_op_game_knack', say(oneOf(KNACKS, v.knack)))],
+    };
+  },
+  'sprite.mend': (params) => ({
+    says: say('dialog_op_game_sprite_mend', String(whole(exactly(params, ['id']).id, 1))),
+  }),
   'mission.start': (params) => {
-    const v = exactly(params, ['mission', 'squad'], ['roles']);
+    const v = exactly(params, ['mission', 'squad'], ['roles', 'packs', 'teams', 'supplies']);
     const mission = say(oneOf(MISSIONS, v.mission));
     const squad = list(v.squad);
     if (!squad.length || squad.length > MOST_SQUAD) throw new Unreadable();
@@ -1005,12 +1078,37 @@ const GAME_ACTIONS: Record<string, (params: unknown, actor: string) => Step> = {
       row('dialog_op_game_mission', mission),
       row('dialog_op_game_squad', say(ids.length === 1 ? 'dialog_op_game_sprites_one' : 'dialog_op_game_sprites', String(ids.length))),
     ];
-    if (v.roles !== undefined) {
-      const roles = string(v.roles);
-      if (roles.length !== ids.length || !/^[sgm]+$/.test(roles)) throw new Unreadable();
-      const taken = Object.keys(ROLES).filter((letter) => roles.includes(letter));
-      if (taken.some((letter) => roles.indexOf(letter) !== roles.lastIndexOf(letter))) throw new Unreadable();
-      if (taken.length) rows.push(row('dialog_op_game_roles', taken.map((letter) => say(ROLES[letter])).join(', ')));
+    const assignmentLetters = (value: unknown, defaultLetter: string) => {
+      if (value === undefined) return defaultLetter.repeat(ids.length);
+      const letters = string(value);
+      if (letters.length !== ids.length) throw new Unreadable();
+      return letters;
+    };
+    const roles = assignmentLetters(v.roles, 's');
+    const packs = assignmentLetters(v.packs, '-');
+    const teams = assignmentLetters(v.teams, 'a');
+    for (const [letter, most] of Object.entries({ g: 1, m: 1, l: 2, f: 2, o: 2, n: 2 })) {
+      if ([...roles].filter((role) => role === letter).length > most) throw new Unreadable();
+    }
+    // The game splits a squad only when both teams are present.
+    const split = teams.includes('a') && teams.includes('b');
+    ids.forEach((id, index) => {
+      const weapon = say(oneOf(WEAPONS, roles[index]));
+      const pack = oneOf(PACKS, packs[index]);
+      const team = oneOf(TEAMS, teams[index]);
+      const kit = [weapon];
+      if (v.packs !== undefined) kit.push(say(pack));
+      if (split) kit.push(say(team));
+      rows.push({ label: say('dialog_op_game_squad_member', String(id)), value: kit.join(', ') });
+    });
+    if (v.supplies !== undefined) {
+      const supplies = string(v.supplies);
+      if (supplies.length > 4) throw new Unreadable();
+      const names = [...supplies].map((letter) => say(oneOf(SUPPLIES, letter)));
+      for (const letter of new Set(supplies)) {
+        if ([...supplies].filter((one) => one === letter).length > 2) throw new Unreadable();
+      }
+      if (names.length) rows.push(row('dialog_op_game_supplies', names.join(', ')));
     }
     return { says: say('dialog_op_game_mission_start'), rows };
   },
@@ -1018,10 +1116,10 @@ const GAME_ACTIONS: Record<string, (params: unknown, actor: string) => Step> = {
   // comes to. With `stop: 1` the mission ends there.
   'mission.hand': (params) => {
     const v = exactly(params, ['phase', 'ticks', 'orders'], ['print', 'stop']);
-    const part = String(whole(v.phase, 0, MISSION_PARTS - 1) + 1);
-    const ticks = whole(v.ticks, 0, MOST_MISSION_TICKS);
-    const orders = string(v.orders);
-    if (orders.length > MOST_ORDER_TEXT || !ORDER_TEXT.test(orders)) throw new Unreadable();
+    const phase = whole(v.phase, 0, LONGEST_PART.length - 1);
+    const part = String(phase + 1);
+    const ticks = whole(v.ticks, 0, LONGEST_PART[phase]);
+    checkMissionOrders(v.orders);
     if (v.print !== undefined) matching(PRINT, v.print);
     const stop = v.stop === undefined ? 0 : whole(v.stop, 1, 1);
     const seconds = Math.floor(ticks / MISSION_TICKS);
@@ -1035,6 +1133,30 @@ const GAME_ACTIONS: Record<string, (params: unknown, actor: string) => Step> = {
     says: say('dialog_op_game_crew_found'),
     rows: [crewName(exactly(params, ['name']).name)],
   }),
+  'crew.officer': (params, actor) => {
+    const v = exactly(params, ['account'], ['off']);
+    const off = v.off === undefined ? 0 : whole(v.off, 1, 1);
+    return {
+      says: say(off ? 'dialog_op_game_crew_officer_off' : 'dialog_op_game_crew_officer'),
+      rows: [row('dialog_account', otherHandle(v.account, actor))],
+    };
+  },
+  'crew.war': (params) => ({
+    says: say('dialog_op_game_crew_war'),
+    rows: [crewName(exactly(params, ['crew']).crew)],
+  }),
+  'crew.peace': (params) => {
+    const v = exactly(params, [], ['off']);
+    const off = v.off === undefined ? 0 : whole(v.off, 1, 1);
+    return { says: say(off ? 'dialog_op_game_crew_peace_off' : 'dialog_op_game_crew_peace') };
+  },
+  'crew.fleet': (params) => {
+    const v = fields(params);
+    return {
+      says: say('dialog_op_game_crew_fleet'),
+      rows: [...raidersIn(v, ['pick'], FLEET_BERTHS), ...pickRows(v.pick)],
+    };
+  },
   'crew.invite': toCrewMate('dialog_op_game_crew_invite'),
   'crew.join': (params) => ({
     says: say('dialog_op_game_crew_join'),

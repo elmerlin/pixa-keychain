@@ -3142,14 +3142,119 @@
   "dialog_op_game_sprites": {
     "message": "$1 duendes"
   },
-  "dialog_op_game_roles": {
-    "message": "Funções"
+  "dialog_op_game_crew_officer": {
+    "message": "Nomear um membro da tripulação como oficial"
   },
-  "dialog_op_game_role_guard": {
-    "message": "Guarda"
+  "dialog_op_game_crew_officer_off": {
+    "message": "Retirar o posto de oficial de um membro da tripulação"
   },
-  "dialog_op_game_role_medic": {
-    "message": "Médico"
+  "dialog_op_game_crew_war": {
+    "message": "Declarar guerra a outra tripulação"
+  },
+  "dialog_op_game_crew_peace": {
+    "message": "Propor ou aceitar a paz com a tripulação adversária"
+  },
+  "dialog_op_game_crew_peace_off": {
+    "message": "Retirar a proposta de paz da sua tripulação"
+  },
+  "dialog_op_game_crew_fleet": {
+    "message": "Enviar uma frota para a próxima batalha da sua tripulação"
+  },
+  "dialog_op_game_sprite_knack": {
+    "message": "Dar uma habilidade permanente ao duende $1"
+  },
+  "dialog_op_game_sprite_mend": {
+    "message": "Curar o duende $1 com 30 minutos de areia"
+  },
+  "dialog_op_game_buy_mission": {
+    "message": "Gastar $1 de Renome na loja de missões"
+  },
+  "dialog_op_game_squad_member": {
+    "message": "Duende $1"
+  },
+  "dialog_op_game_knack": {
+    "message": "Habilidade"
+  },
+  "dialog_op_game_supplies": {
+    "message": "Suprimentos"
+  },
+  "dialog_op_game_supply_bomb": {
+    "message": "Bomba de sementes"
+  },
+  "dialog_op_game_supply_puff": {
+    "message": "Cogumelo-bola"
+  },
+  "dialog_op_game_supply_sap": {
+    "message": "Pote de seiva"
+  },
+  "dialog_op_game_supply_honey": {
+    "message": "Pote de mel"
+  },
+  "dialog_op_game_supply_dew": {
+    "message": "Gota de orvalho"
+  },
+  "dialog_op_game_mission_crags": {
+    "message": "Os altos penhascos"
+  },
+  "dialog_op_game_weapon_pea": {
+    "message": "Zarabatana de ervilhas"
+  },
+  "dialog_op_game_weapon_club": {
+    "message": "Clava e escudo (Guarda)"
+  },
+  "dialog_op_game_weapon_flask": {
+    "message": "Frasco de orvalho (Médico)"
+  },
+  "dialog_op_game_weapon_sling": {
+    "message": "Funda de cardo"
+  },
+  "dialog_op_game_weapon_pepper": {
+    "message": "Pote de pimenta"
+  },
+  "dialog_op_game_weapon_mortar": {
+    "message": "Morteiro de castanhas"
+  },
+  "dialog_op_game_weapon_net": {
+    "message": "Rede de carrapichos"
+  },
+  "dialog_op_game_no_pack": {
+    "message": "Sem equipamento"
+  },
+  "dialog_op_game_pack_vest": {
+    "message": "Colete de casca"
+  },
+  "dialog_op_game_pack_boots": {
+    "message": "Botas de dente-de-leão"
+  },
+  "dialog_op_game_pack_cloak": {
+    "message": "Capa de folhas"
+  },
+  "dialog_op_game_pack_satchel": {
+    "message": "Bolsa a tiracolo"
+  },
+  "dialog_op_game_knack_sapper": {
+    "message": "Sapador"
+  },
+  "dialog_op_game_knack_marksman": {
+    "message": "Atirador de elite"
+  },
+  "dialog_op_game_knack_fleet": {
+    "message": "Veloz"
+  },
+  "dialog_op_game_knack_hardy": {
+    "message": "Resistente"
+  },
+  "dialog_op_game_knack_steady": {
+    "message": "Firme"
+  },
+  "dialog_op_game_knack_quick": {
+    "message": "Mãos rápidas"
+  },
+  "dialog_op_game_team_a": {
+    "message": "Equipe A"
+  },
+  "dialog_op_game_team_b": {
+    "message": "Equipe B"
   },
   "dialog_op_game_mission_hand": {
     "message": "Entregar a parte $1 da missão do seu esquadrão"

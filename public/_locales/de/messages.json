@@ -3154,14 +3154,119 @@
   "dialog_op_game_sprites": {
     "message": "$1 Wichte"
   },
-  "dialog_op_game_roles": {
-    "message": "Rollen"
+  "dialog_op_game_crew_officer": {
+    "message": "Ein Crewmitglied zum Offizier ernennen"
   },
-  "dialog_op_game_role_guard": {
-    "message": "Wache"
+  "dialog_op_game_crew_officer_off": {
+    "message": "Ein Crewmitglied vom Offiziersamt entbinden"
   },
-  "dialog_op_game_role_medic": {
-    "message": "Sanitäter"
+  "dialog_op_game_crew_war": {
+    "message": "Einer anderen Crew den Krieg erklären"
+  },
+  "dialog_op_game_crew_peace": {
+    "message": "Der gegnerischen Crew Frieden anbieten oder ihr Angebot annehmen"
+  },
+  "dialog_op_game_crew_peace_off": {
+    "message": "Das Friedensangebot deiner Crew zurückziehen"
+  },
+  "dialog_op_game_crew_fleet": {
+    "message": "Eine Flotte zur nächsten Schlacht deiner Crew schicken"
+  },
+  "dialog_op_game_sprite_knack": {
+    "message": "Wicht $1 dauerhaft einen Kniff beibringen"
+  },
+  "dialog_op_game_sprite_mend": {
+    "message": "Wicht $1 mit 30 Minuten Sand heilen"
+  },
+  "dialog_op_game_buy_mission": {
+    "message": "Im Missionsladen $1 Ruhm ausgeben"
+  },
+  "dialog_op_game_squad_member": {
+    "message": "Wicht $1"
+  },
+  "dialog_op_game_knack": {
+    "message": "Kniff"
+  },
+  "dialog_op_game_supplies": {
+    "message": "Vorräte"
+  },
+  "dialog_op_game_supply_bomb": {
+    "message": "Samenbombe"
+  },
+  "dialog_op_game_supply_puff": {
+    "message": "Bovist"
+  },
+  "dialog_op_game_supply_sap": {
+    "message": "Harztopf"
+  },
+  "dialog_op_game_supply_honey": {
+    "message": "Honigtopf"
+  },
+  "dialog_op_game_supply_dew": {
+    "message": "Tautropfen"
+  },
+  "dialog_op_game_mission_crags": {
+    "message": "Die hohen Felsen"
+  },
+  "dialog_op_game_weapon_pea": {
+    "message": "Erbsenrohr"
+  },
+  "dialog_op_game_weapon_club": {
+    "message": "Keule und Schild (Wache)"
+  },
+  "dialog_op_game_weapon_flask": {
+    "message": "Tauflasche (Sanitäter)"
+  },
+  "dialog_op_game_weapon_sling": {
+    "message": "Distelschleuder"
+  },
+  "dialog_op_game_weapon_pepper": {
+    "message": "Pfefferstreuer"
+  },
+  "dialog_op_game_weapon_mortar": {
+    "message": "Kastanienmörser"
+  },
+  "dialog_op_game_weapon_net": {
+    "message": "Klettennetz"
+  },
+  "dialog_op_game_no_pack": {
+    "message": "Kein Gepäck"
+  },
+  "dialog_op_game_pack_vest": {
+    "message": "Rindenweste"
+  },
+  "dialog_op_game_pack_boots": {
+    "message": "Löwenzahnstiefel"
+  },
+  "dialog_op_game_pack_cloak": {
+    "message": "Blättermantel"
+  },
+  "dialog_op_game_pack_satchel": {
+    "message": "Tasche"
+  },
+  "dialog_op_game_knack_sapper": {
+    "message": "Sprengmeister"
+  },
+  "dialog_op_game_knack_marksman": {
+    "message": "Scharfschütze"
+  },
+  "dialog_op_game_knack_fleet": {
+    "message": "Flinkfuß"
+  },
+  "dialog_op_game_knack_hardy": {
+    "message": "Zäh"
+  },
+  "dialog_op_game_knack_steady": {
+    "message": "Ruhige Hand"
+  },
+  "dialog_op_game_knack_quick": {
+    "message": "Flinke Hände"
+  },
+  "dialog_op_game_team_a": {
+    "message": "Team A"
+  },
+  "dialog_op_game_team_b": {
+    "message": "Team B"
   },
   "dialog_op_game_mission_hand": {
     "message": "Teil $1 der Mission deines Trupps abgeben"

@@ -3154,14 +3154,119 @@
   "dialog_op_game_sprites": {
     "message": "$1 duendes"
   },
-  "dialog_op_game_roles": {
-    "message": "Papeles"
+  "dialog_op_game_crew_officer": {
+    "message": "Nombrar oficial a un miembro de tu tripulación"
   },
-  "dialog_op_game_role_guard": {
-    "message": "Guardia"
+  "dialog_op_game_crew_officer_off": {
+    "message": "Relevar a un miembro de tu tripulación de su cargo de oficial"
   },
-  "dialog_op_game_role_medic": {
-    "message": "Médico"
+  "dialog_op_game_crew_war": {
+    "message": "Declarar la guerra a otra tripulación"
+  },
+  "dialog_op_game_crew_peace": {
+    "message": "Ofrecer o aceptar la paz con la tripulación rival"
+  },
+  "dialog_op_game_crew_peace_off": {
+    "message": "Retirar la oferta de paz de tu tripulación"
+  },
+  "dialog_op_game_crew_fleet": {
+    "message": "Enviar una flota a la próxima batalla de tu tripulación"
+  },
+  "dialog_op_game_sprite_knack": {
+    "message": "Enseñar una maña permanente al duende $1"
+  },
+  "dialog_op_game_sprite_mend": {
+    "message": "Curar al duende $1 con 30 minutos de arena"
+  },
+  "dialog_op_game_buy_mission": {
+    "message": "Gastar $1 de Renombre en la tienda de misiones"
+  },
+  "dialog_op_game_squad_member": {
+    "message": "Duende $1"
+  },
+  "dialog_op_game_knack": {
+    "message": "Maña"
+  },
+  "dialog_op_game_supplies": {
+    "message": "Provisiones"
+  },
+  "dialog_op_game_supply_bomb": {
+    "message": "Bomba de semillas"
+  },
+  "dialog_op_game_supply_puff": {
+    "message": "Bejín"
+  },
+  "dialog_op_game_supply_sap": {
+    "message": "Tarro de savia"
+  },
+  "dialog_op_game_supply_honey": {
+    "message": "Tarro de miel"
+  },
+  "dialog_op_game_supply_dew": {
+    "message": "Gota de rocío"
+  },
+  "dialog_op_game_mission_crags": {
+    "message": "Los riscos altos"
+  },
+  "dialog_op_game_weapon_pea": {
+    "message": "Cerbatana"
+  },
+  "dialog_op_game_weapon_club": {
+    "message": "Garrote y escudo (Guardia)"
+  },
+  "dialog_op_game_weapon_flask": {
+    "message": "Frasco de rocío (Médico)"
+  },
+  "dialog_op_game_weapon_sling": {
+    "message": "Honda de cardo"
+  },
+  "dialog_op_game_weapon_pepper": {
+    "message": "Pimentero"
+  },
+  "dialog_op_game_weapon_mortar": {
+    "message": "Mortero de castañas"
+  },
+  "dialog_op_game_weapon_net": {
+    "message": "Red de abrojos"
+  },
+  "dialog_op_game_no_pack": {
+    "message": "Sin mochila"
+  },
+  "dialog_op_game_pack_vest": {
+    "message": "Chaleco de corteza"
+  },
+  "dialog_op_game_pack_boots": {
+    "message": "Botas de diente de león"
+  },
+  "dialog_op_game_pack_cloak": {
+    "message": "Capa de hojas"
+  },
+  "dialog_op_game_pack_satchel": {
+    "message": "Zurrón"
+  },
+  "dialog_op_game_knack_sapper": {
+    "message": "Zapador"
+  },
+  "dialog_op_game_knack_marksman": {
+    "message": "Tirador certero"
+  },
+  "dialog_op_game_knack_fleet": {
+    "message": "Pies ligeros"
+  },
+  "dialog_op_game_knack_hardy": {
+    "message": "Curtido"
+  },
+  "dialog_op_game_knack_steady": {
+    "message": "Pulso firme"
+  },
+  "dialog_op_game_knack_quick": {
+    "message": "Manos rápidas"
+  },
+  "dialog_op_game_team_a": {
+    "message": "Equipo A"
+  },
+  "dialog_op_game_team_b": {
+    "message": "Equipo B"
   },
   "dialog_op_game_mission_hand": {
     "message": "Entregar la parte $1 de la misión de tu escuadra"
