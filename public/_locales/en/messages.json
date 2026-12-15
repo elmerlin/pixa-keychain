@@ -4239,6 +4239,10 @@
   "approval_world_map": {
     "message": "placing and removing pieces on the world map"
   },
+  "approval_pixfield": {
+    "message": "Pixfield match days",
+    "description": "What a saved approval lets a site do. Pixfield is a game's name"
+  },
   "dialog_op_place_update": {
     "message": "Update your pieces on the world map"
   },
@@ -4262,6 +4266,105 @@
   },
   "dialog_op_place_google": {
     "message": "Google Maps place"
+  },
+  "dialog_op_field_day": {
+    "message": "Record a match day in Pixfield"
+  },
+  "dialog_op_field_day_part": {
+    "message": "Record a match day in Pixfield, part $1 of $2"
+  },
+  "dialog_op_field_pixfield": {
+    "message": "Pixfield"
+  },
+  "dialog_op_field_career": {
+    "message": "Career"
+  },
+  "dialog_op_field_begins": {
+    "message": "Begins at"
+  },
+  "dialog_op_field_carried": {
+    "message": "Carries on"
+  },
+  "dialog_op_field_carried_value": {
+    "message": "A career you began earlier"
+  },
+  "dialog_op_field_continue": {
+    "message": "Continue pressed"
+  },
+  "dialog_op_field_watched": {
+    "message": "Matches watched"
+  },
+  "dialog_op_field_changes": {
+    "message": "Changes during matches"
+  },
+  "dialog_op_field_quick": {
+    "message": "Matches played for the result"
+  },
+  "dialog_op_field_tactic": {
+    "message": "Tactics set"
+  },
+  "dialog_op_field_pick": {
+    "message": "Team picked"
+  },
+  "dialog_op_field_auto_pick": {
+    "message": "Best team picked for you"
+  },
+  "dialog_op_field_training": {
+    "message": "Training set"
+  },
+  "dialog_op_field_focus": {
+    "message": "Players' training focus"
+  },
+  "dialog_op_field_number": {
+    "message": "Shirt numbers"
+  },
+  "dialog_op_field_shortlist": {
+    "message": "Shortlist changes"
+  },
+  "dialog_op_field_bid": {
+    "message": "Bids"
+  },
+  "dialog_op_field_raise": {
+    "message": "Bids raised"
+  },
+  "dialog_op_field_terms": {
+    "message": "Contracts offered"
+  },
+  "dialog_op_field_withdraw": {
+    "message": "Bids withdrawn"
+  },
+  "dialog_op_field_answer": {
+    "message": "Offers answered"
+  },
+  "dialog_op_field_renew": {
+    "message": "Contracts renewed"
+  },
+  "dialog_op_field_list": {
+    "message": "Transfer list changes"
+  },
+  "dialog_op_field_release": {
+    "message": "Players released"
+  },
+  "dialog_op_field_promise": {
+    "message": "Players answered"
+  },
+  "dialog_op_field_intake": {
+    "message": "Youth intakes answered"
+  },
+  "dialog_op_field_build": {
+    "message": "Buildings started"
+  },
+  "dialog_op_field_treat": {
+    "message": "Express treatments"
+  },
+  "dialog_op_field_look": {
+    "message": "Ground's look changed"
+  },
+  "dialog_op_field_read": {
+    "message": "Messages read"
+  },
+  "dialog_op_field_job": {
+    "message": "Job taken"
   },
   "dialog_op_game_camp_mistral": {
     "message": "Mistral Shoals"

@@ -2088,6 +2088,9 @@
   "approval_world_map": {
     "message": "在世界地图上标记和移除作品"
   },
+  "approval_pixfield": {
+    "message": "Pixfield 比赛日"
+  },
   "dialog_op_place_update": {
     "message": "更新世界地图上的作品"
   },
@@ -2111,6 +2114,105 @@
   },
   "dialog_op_place_google": {
     "message": "Google 地图地点"
+  },
+  "dialog_op_field_day": {
+    "message": "记录 Pixfield 的一个比赛日"
+  },
+  "dialog_op_field_day_part": {
+    "message": "记录 Pixfield 的一个比赛日（第 $1 部分，共 $2 部分）"
+  },
+  "dialog_op_field_pixfield": {
+    "message": "Pixfield"
+  },
+  "dialog_op_field_career": {
+    "message": "生涯"
+  },
+  "dialog_op_field_begins": {
+    "message": "起步球队"
+  },
+  "dialog_op_field_carried": {
+    "message": "延续"
+  },
+  "dialog_op_field_carried_value": {
+    "message": "你之前开始的生涯"
+  },
+  "dialog_op_field_continue": {
+    "message": "点击继续"
+  },
+  "dialog_op_field_watched": {
+    "message": "观看的比赛"
+  },
+  "dialog_op_field_changes": {
+    "message": "比赛中的调整"
+  },
+  "dialog_op_field_quick": {
+    "message": "只看结果的比赛"
+  },
+  "dialog_op_field_tactic": {
+    "message": "战术设置"
+  },
+  "dialog_op_field_pick": {
+    "message": "选定阵容"
+  },
+  "dialog_op_field_auto_pick": {
+    "message": "自动选择最佳阵容"
+  },
+  "dialog_op_field_training": {
+    "message": "训练设置"
+  },
+  "dialog_op_field_focus": {
+    "message": "球员训练重点"
+  },
+  "dialog_op_field_number": {
+    "message": "球衣号码"
+  },
+  "dialog_op_field_shortlist": {
+    "message": "关注名单变动"
+  },
+  "dialog_op_field_bid": {
+    "message": "报价"
+  },
+  "dialog_op_field_raise": {
+    "message": "提高报价"
+  },
+  "dialog_op_field_terms": {
+    "message": "提供合同"
+  },
+  "dialog_op_field_withdraw": {
+    "message": "撤回报价"
+  },
+  "dialog_op_field_answer": {
+    "message": "回复报价"
+  },
+  "dialog_op_field_renew": {
+    "message": "续约"
+  },
+  "dialog_op_field_list": {
+    "message": "转会名单变动"
+  },
+  "dialog_op_field_release": {
+    "message": "解约球员"
+  },
+  "dialog_op_field_promise": {
+    "message": "回复球员"
+  },
+  "dialog_op_field_intake": {
+    "message": "青训新人决定"
+  },
+  "dialog_op_field_build": {
+    "message": "开始的建设"
+  },
+  "dialog_op_field_treat": {
+    "message": "快速治疗"
+  },
+  "dialog_op_field_look": {
+    "message": "更改球场外观"
+  },
+  "dialog_op_field_read": {
+    "message": "已读消息"
+  },
+  "dialog_op_field_job": {
+    "message": "接受的职位"
   },
   "dialog_op_game_camp_mistral": {
     "message": "Mistral Shoals"

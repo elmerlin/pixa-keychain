@@ -1226,6 +1226,33 @@ describe('saved approvals', () => {
     expect(isWhitelisted(saved(approval), signTx([unreadOrders]), 'site.test', rpc)).toBe(false);
   });
 
+  it('can save a Pixfield match day, and that covers nothing but match days', () => {
+    const matchDay = (json: string, by = 'alice') => [
+      'custom_json',
+      { id: 'pixtopia.field', required_auths: [], required_posting_auths: [by], json },
+    ];
+    const one = JSON.stringify({ v: 1, c: '0123456789ab', i: 4, a: [['g'], ['q', '6-cup-frostvik-rookhold']], h: 'a6e58ddc7a3de36b' });
+    const part = (p: number) => JSON.stringify({ v: 1, c: '0123456789ab', i: 4 + p, a: [['g']], p, of: 2 });
+    const approval = approvalFor(signTx([matchDay(one)]))!;
+    expect(approval).toBe('signTx:custom_json/pixtopia.field');
+    expect(approvalWords(approval)).toBe('approval_pixfield');
+    expect(isWhitelisted(saved(approval), signTx([matchDay(one)]), 'site.test', rpc)).toBe(true);
+    // A long one goes as several messages in one transaction, still nothing but match days.
+    expect(approvalFor(signTx([matchDay(part(0)), matchDay(part(1))]))).toBe(approval);
+    expect(isWhitelisted(saved(approval), signTx([matchDay(one), follow]), 'site.test', rpc)).toBe(false);
+    expect(isWhitelisted(saved(approval), signTx([matchDay(one), vote]), 'site.test', rpc)).toBe(false);
+    expect(isWhitelisted(saved('signTx:custom_json/pixtopia.game'), signTx([matchDay(one)]), 'site.test', rpc)).toBe(false);
+    // What doesn't read is never covered, nor someone else's career.
+    const unread = JSON.stringify({ v: 1, c: '0123456789ab', i: 4, a: [['o', { kind: 'sell-the-ground' }]] });
+    expect(approvalFor(signTx([matchDay(unread)]))).toBeNull();
+    expect(isWhitelisted(saved(approval), signTx([matchDay(unread)]), 'site.test', rpc)).toBe(false);
+    expect(approvalFor(signTx([matchDay(one, 'bob')]))).toBeNull();
+    const custom = { type: KeychainRequestTypes.custom, username: 'alice', method: 'Posting', id: 'pixtopia.field', json: one } as never;
+    expect(approvalFor(custom)).toBe('custom:pixtopia.field');
+    expect(approvalWords('custom:pixtopia.field')).toBe('approval_pixfield');
+    expect(approvalFor({ ...(custom as object), json: unread } as never)).toBeNull();
+  });
+
   it('keeps one custom_json apart from another', () => {
     const custom = (id: string, json = '{}') =>
       ({

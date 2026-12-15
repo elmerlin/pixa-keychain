@@ -3049,6 +3049,9 @@
   "approval_world_map": {
     "message": "Werke auf der Weltkarte platzieren und entfernen"
   },
+  "approval_pixfield": {
+    "message": "Pixfield-Spieltage"
+  },
   "dialog_op_place_update": {
     "message": "Deine Werke auf der Weltkarte aktualisieren"
   },
@@ -3072,6 +3075,105 @@
   },
   "dialog_op_place_google": {
     "message": "Ort auf Google Maps"
+  },
+  "dialog_op_field_day": {
+    "message": "Einen Spieltag in Pixfield festhalten"
+  },
+  "dialog_op_field_day_part": {
+    "message": "Einen Spieltag in Pixfield festhalten, Teil $1 von $2"
+  },
+  "dialog_op_field_pixfield": {
+    "message": "Pixfield"
+  },
+  "dialog_op_field_career": {
+    "message": "Karriere"
+  },
+  "dialog_op_field_begins": {
+    "message": "Beginnt bei"
+  },
+  "dialog_op_field_carried": {
+    "message": "Setzt fort"
+  },
+  "dialog_op_field_carried_value": {
+    "message": "Eine Karriere, die du früher begonnen hast"
+  },
+  "dialog_op_field_continue": {
+    "message": "Weiter gedrückt"
+  },
+  "dialog_op_field_watched": {
+    "message": "Angesehene Spiele"
+  },
+  "dialog_op_field_changes": {
+    "message": "Änderungen während der Spiele"
+  },
+  "dialog_op_field_quick": {
+    "message": "Nur das Ergebnis gespielt"
+  },
+  "dialog_op_field_tactic": {
+    "message": "Taktik festgelegt"
+  },
+  "dialog_op_field_pick": {
+    "message": "Aufstellung gewählt"
+  },
+  "dialog_op_field_auto_pick": {
+    "message": "Beste Aufstellung automatisch gewählt"
+  },
+  "dialog_op_field_training": {
+    "message": "Training festgelegt"
+  },
+  "dialog_op_field_focus": {
+    "message": "Trainingsschwerpunkt von Spielern"
+  },
+  "dialog_op_field_number": {
+    "message": "Rückennummern"
+  },
+  "dialog_op_field_shortlist": {
+    "message": "Änderungen der Merkliste"
+  },
+  "dialog_op_field_bid": {
+    "message": "Angebote"
+  },
+  "dialog_op_field_raise": {
+    "message": "Erhöhte Angebote"
+  },
+  "dialog_op_field_terms": {
+    "message": "Angebotene Verträge"
+  },
+  "dialog_op_field_withdraw": {
+    "message": "Zurückgezogene Angebote"
+  },
+  "dialog_op_field_answer": {
+    "message": "Beantwortete Angebote"
+  },
+  "dialog_op_field_renew": {
+    "message": "Verlängerte Verträge"
+  },
+  "dialog_op_field_list": {
+    "message": "Änderungen der Transferliste"
+  },
+  "dialog_op_field_release": {
+    "message": "Entlassene Spieler"
+  },
+  "dialog_op_field_promise": {
+    "message": "Spielern geantwortet"
+  },
+  "dialog_op_field_intake": {
+    "message": "Jugendjahrgänge entschieden"
+  },
+  "dialog_op_field_build": {
+    "message": "Begonnene Bauten"
+  },
+  "dialog_op_field_treat": {
+    "message": "Express-Behandlungen"
+  },
+  "dialog_op_field_look": {
+    "message": "Aussehen des Stadions geändert"
+  },
+  "dialog_op_field_read": {
+    "message": "Gelesene Nachrichten"
+  },
+  "dialog_op_field_job": {
+    "message": "Angenommener Job"
   },
   "dialog_op_game_camp_mistral": {
     "message": "Mistral Shoals"

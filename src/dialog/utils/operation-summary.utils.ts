@@ -1280,6 +1280,380 @@ const mapPins = (actor: string, json: unknown): Described => {
   return { actor, title: say('dialog_op_place_update'), rows };
 };
 
+// Pixfield, Pixtopia's football manager. A match day is everything a manager did since the last one, sent from their own
+// account (`pixtopia.field`, Pixtopia's `src/lib/pixfield/career/field-move.ts`), up to five messages in one transaction
+// when it's long. Read as the game writes it and no further: the dialog can't see the career, so it counts what was done,
+// never whether it'll work. Every check here is one the game makes of an order before it's ever recorded
+// (`apply` in its `career/advance.ts`, `market.ts`, `ground-look.ts`, the match's `engine.ts`).
+const FIELD_ID = 'pixtopia.field';
+const FIELD_BYTES = 8192;
+const FIELD_PARTS = 5;
+const FIELD_CAREER = /^[0-9a-f]{12}$/;
+const FIELD_PRINT = /^[0-9a-f]{16}$/;
+// The clubs, by their ids, with their names, which aren't translated anywhere (`CLUB` in the game's `data/clubs.ts`).
+const FIELD_CLUBS: Record<string, string> = {
+  'pixtopia-city': 'Pixtopia City',
+  'pixholm-rovers': 'Pixholm Rovers',
+  'pixby-town': 'Pixby Town',
+  'real-caldera': 'Real Caldera',
+  'estrella-marina': 'Estrella Marina',
+  'kilnbridge-united': 'Kilnbridge United',
+  frostvik: 'Frostvik',
+  'atletico-monteverde': 'Atlético Monteverde',
+  'red-canyon': 'Red Canyon',
+  'baobab-stars': 'Baobab Stars',
+  'lotus-lake': 'Lotus Lake',
+  'deportivo-terraza': 'Deportivo Terraza',
+  'saltmarsh-wanderers': 'Saltmarsh Wanderers',
+  'quarry-bank': 'Quarry Bank',
+  hanamori: 'Hanamori',
+  'skyline-athletic': 'Skyline Athletic',
+  'bosque-viejo': 'Bosque Viejo',
+  rookhold: 'Rookhold',
+  molenveld: 'Molenveld',
+  'salar-blanco': 'Salar Blanco',
+};
+const FIELD_CLUB_IDS = Object.keys(FIELD_CLUBS).join('|');
+// A match: its day, its competition and the two clubs (`fixture` in the game's `career/calendar.ts`).
+const FIELD_FIXTURE = new RegExp(`^[0-9]{1,5}-(?:first|second|cup|friendly)-(?:${FIELD_CLUB_IDS})-(?:${FIELD_CLUB_IDS})$`);
+const FIELD_DEAL = /^[0-9]{1,6}-[0-9]{1,6}$/;
+const FIELD_MESSAGE = /^[0-9]{1,6}\.[0-9]{1,6}$/;
+// Where each role can be played (`ROLES` in the game's `data/tactics.ts`); slot 0 is the keeper and nobody else is.
+const FIELD_ROLES: Record<string, string[]> = {
+  keeper: ['GK'],
+  'sweeper-keeper': ['GK'],
+  'full-back': ['RB', 'LB'],
+  'wing-back': ['RB', 'LB', 'RM', 'LM'],
+  'inverted-back': ['RB', 'LB'],
+  stopper: ['CB'],
+  cover: ['CB'],
+  'ball-player': ['CB'],
+  anchor: ['DM', 'CM'],
+  'deep-playmaker': ['DM', 'CM'],
+  'ball-winner': ['DM', 'CM'],
+  'box-to-box': ['CM'],
+  playmaker: ['CM', 'AM'],
+  'half-space': ['CM', 'AM'],
+  'wide-midfielder': ['RM', 'LM'],
+  winger: ['RW', 'LW', 'RM', 'LM'],
+  'inside-forward': ['RW', 'LW'],
+  ten: ['AM'],
+  'shadow-striker': ['AM'],
+  poacher: ['ST'],
+  target: ['ST'],
+  'false-nine': ['ST'],
+  'pressing-forward': ['ST'],
+};
+// The shapes a team takes with the ball and without it (`WITH_SHAPES`, `WITHOUT_SHAPES` there).
+const FIELD_WITH = ['4-3-3', '4-2-3-1', '4-4-2', '3-5-2', '3-4-3', '4-1-4-1', '3-2-5', '2-3-5', '4-3-1-2', '5-3-2'];
+const FIELD_WITHOUT = ['4-4-2', '4-4-1-1', '4-1-4-1', '4-3-3', '4-2-3-1', '4-5-1', '5-3-2', '5-4-1', '3-4-3'];
+const FIELD_DIALS = ['mentality', 'passing', 'tempo', 'width', 'press', 'line'];
+const FIELD_FOCUS = ['finishing', 'passing', 'defending', 'physical', 'mind', 'keeping', 'set-pieces'];
+const FIELD_STATUS = ['star', 'regular', 'rotation', 'prospect'];
+const FIELD_BUILDINGS = ['ground', 'training', 'academy', 'medical', 'shop', 'analysis'];
+const FIELD_MOWS = ['stripes', 'bands', 'checks', 'rings', 'diamonds', 'plain'];
+const FIELD_FLAGS = ['flags', 'bunting', 'none'];
+const FIELD_SEATS = 8;
+const FIELD_STAND = 18;
+const FIELD_TONES = ['calm', 'demand', 'praise', 'fire'];
+const FIELD_ELEVEN = 11;
+const FIELD_BENCH = 7;
+const FIELD_INTAKE = 20;
+
+const oneIn = (choices: readonly string[], value: unknown) => {
+  if (typeof value !== 'string' || !choices.includes(value)) throw new Unreadable();
+  return value;
+};
+const fieldClub = (value: unknown) => oneOf(FIELD_CLUBS, value);
+const fieldMoney = (value: unknown, min = 0) => whole(value, min);
+const distinct = (ids: string[]) => {
+  if (new Set(ids).size !== ids.length) throw new Unreadable();
+  return ids;
+};
+const spot = (value: unknown) => {
+  const v = exactly(value, ['up', 'across']);
+  for (const at of [v.up, v.across]) {
+    if (typeof at !== 'number' || !Number.isFinite(at) || at < 0 || at > 1) throw new Unreadable();
+  }
+};
+const teamPlan = (value: unknown) => {
+  const v = exactly(value, FIELD_DIALS);
+  FIELD_DIALS.forEach((dial) => whole(v[dial], -2, 2));
+};
+const tactic = (value: unknown) => {
+  const v = exactly(value, ['withShape', 'withoutShape', 'slots', 'plan'], ['captain', 'penalties', 'freeKicks', 'corners']);
+  oneIn(FIELD_WITH, v.withShape);
+  oneIn(FIELD_WITHOUT, v.withoutShape);
+  const slots = list(v.slots);
+  if (slots.length !== FIELD_ELEVEN) throw new Unreadable();
+  slots.forEach((slot, index) => {
+    const s = exactly(slot, ['position', 'role', 'with', 'without']);
+    const position = string(s.position);
+    if ((position === 'GK') !== (index === 0) || !oneOf(FIELD_ROLES, s.role).includes(position)) {
+      throw new Unreadable();
+    }
+    spot(s.with);
+    spot(s.without);
+  });
+  teamPlan(v.plan);
+  ['captain', 'penalties', 'freeKicks', 'corners'].forEach((who) => {
+    if (v[who] !== undefined) account(v[who]);
+  });
+};
+// A stand's name as the game keeps it: letters, figures, spaces, apostrophes, hyphens and full stops, tidied
+// (`standName` in its `ground-look.ts`).
+const standName = (value: unknown) => {
+  const name = string(value);
+  const tidy = name
+    .replace(/[^\p{L}\p{N} '’.-]/gu, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, FIELD_STAND)
+    .trim();
+  if (tidy !== name) throw new Unreadable();
+};
+const groundLook = (value: unknown) => {
+  const v = exactly(value, [], ['mow', 'seats', 'flags', 'stand']);
+  if (!Object.keys(v).length) throw new Unreadable();
+  if (v.mow !== undefined) oneIn(FIELD_MOWS, v.mow);
+  if (v.seats !== undefined) whole(v.seats, 0, FIELD_SEATS - 1);
+  if (v.flags !== undefined) oneIn(FIELD_FLAGS, v.flags);
+  if (v.stand !== undefined) standName(v.stand);
+};
+const contract = (v: Fields) => {
+  fieldMoney(v.wage, 1);
+  whole(v.years, 1, 5);
+  oneIn(FIELD_STATUS, v.status);
+};
+
+// What each order says, in the order the dialog lists them, and how its fields are read.
+const FIELD_ORDERS: Record<string, { says: string; read: (v: Fields) => void; keys: string[]; optional?: string[] }> = {
+  tactic: { says: 'dialog_op_field_tactic', keys: ['tactic'], read: (v) => tactic(v.tactic) },
+  pick: {
+    says: 'dialog_op_field_pick',
+    keys: ['eleven', 'bench'],
+    read: (v) => {
+      const eleven = list(v.eleven);
+      const bench = list(v.bench);
+      if (eleven.length !== FIELD_ELEVEN || bench.length > FIELD_BENCH) throw new Unreadable();
+      distinct([...eleven.filter((id) => id !== null), ...bench].map(account));
+    },
+  },
+  'auto-pick': { says: 'dialog_op_field_auto_pick', keys: [], read: () => undefined },
+  training: {
+    says: 'dialog_op_field_training',
+    keys: ['focus', 'load'],
+    read: (v) => {
+      if (v.focus !== 'balanced') oneIn(FIELD_FOCUS, v.focus);
+      oneIn(['light', 'normal', 'hard'], v.load);
+    },
+  },
+  focus: {
+    says: 'dialog_op_field_focus',
+    keys: ['player', 'focus'],
+    read: (v) => {
+      account(v.player);
+      if (v.focus !== null) oneIn(FIELD_FOCUS, v.focus);
+    },
+  },
+  number: {
+    says: 'dialog_op_field_number',
+    keys: ['player', 'number'],
+    read: (v) => {
+      account(v.player);
+      whole(v.number, 1, 99);
+    },
+  },
+  shortlist: {
+    says: 'dialog_op_field_shortlist',
+    keys: ['player', 'on'],
+    read: (v) => {
+      account(v.player);
+      flag(v.on);
+    },
+  },
+  bid: {
+    says: 'dialog_op_field_bid',
+    keys: ['player', 'fee'],
+    read: (v) => {
+      account(v.player);
+      fieldMoney(v.fee);
+    },
+  },
+  raise: {
+    says: 'dialog_op_field_raise',
+    keys: ['deal', 'fee'],
+    read: (v) => {
+      matching(FIELD_DEAL, v.deal);
+      fieldMoney(v.fee);
+    },
+  },
+  terms: {
+    says: 'dialog_op_field_terms',
+    keys: ['deal', 'wage', 'years', 'status'],
+    read: (v) => {
+      matching(FIELD_DEAL, v.deal);
+      contract(v);
+    },
+  },
+  withdraw: { says: 'dialog_op_field_withdraw', keys: ['deal'], read: (v) => matching(FIELD_DEAL, v.deal) },
+  answer: {
+    says: 'dialog_op_field_answer',
+    keys: ['deal', 'say'],
+    optional: ['fee'],
+    read: (v) => {
+      matching(FIELD_DEAL, v.deal);
+      // A counter names its fee, and nothing else does.
+      if (oneIn(['accept', 'refuse', 'counter'], v.say) === 'counter') fieldMoney(v.fee, 1);
+      else if (v.fee !== undefined) throw new Unreadable();
+    },
+  },
+  renew: {
+    says: 'dialog_op_field_renew',
+    keys: ['player', 'wage', 'years', 'status'],
+    read: (v) => {
+      account(v.player);
+      contract(v);
+    },
+  },
+  list: {
+    says: 'dialog_op_field_list',
+    keys: ['player', 'on'],
+    read: (v) => {
+      account(v.player);
+      flag(v.on);
+    },
+  },
+  release: { says: 'dialog_op_field_release', keys: ['player'], read: (v) => account(v.player) },
+  promise: {
+    says: 'dialog_op_field_promise',
+    keys: ['player', 'say'],
+    read: (v) => {
+      account(v.player);
+      oneIn(['yes', 'no'], v.say);
+    },
+  },
+  intake: {
+    says: 'dialog_op_field_intake',
+    keys: ['sign'],
+    read: (v) => {
+      const sign = list(v.sign);
+      if (sign.length > FIELD_INTAKE) throw new Unreadable();
+      distinct(sign.map(account));
+    },
+  },
+  build: { says: 'dialog_op_field_build', keys: ['what'], read: (v) => oneIn(FIELD_BUILDINGS, v.what) },
+  treat: { says: 'dialog_op_field_treat', keys: ['player'], read: (v) => account(v.player) },
+  look: { says: 'dialog_op_field_look', keys: ['look'], read: (v) => groundLook(v.look) },
+  read: { says: 'dialog_op_field_read', keys: ['message'], read: (v) => matching(FIELD_MESSAGE, v.message) },
+  'take-job': { says: 'dialog_op_field_job', keys: ['club'], read: (v) => fieldClub(v.club) },
+};
+
+// What a manager changed while watching one of their matches (`MatchCommand` in the game's `types.ts`).
+const FIELD_COMMANDS: Record<string, (v: Fields) => void> = {
+  sub: (v) => {
+    exactly(v, ['kind', 'on', 'off']);
+    distinct([account(v.on), account(v.off)]);
+  },
+  tactic: (v) => tactic(exactly(v, ['kind', 'tactic']).tactic),
+  swap: (v) => {
+    exactly(v, ['kind', 'a', 'b']);
+    distinct([account(v.a), account(v.b)]);
+  },
+  plan: (v) => teamPlan(exactly(v, ['kind', 'plan']).plan),
+  talk: (v) => oneIn(FIELD_TONES, exactly(v, ['kind', 'tone']).tone),
+};
+
+const fieldBegin = (value: unknown, actor: string) => {
+  const v = exactly(value, ['club', 'manager', 'seed', 'begun', 'register']);
+  // Only ever their own career: the store keeps one begun signed in under that account's name.
+  if (v.manager !== actor) throw new Unreadable();
+  whole(v.seed, -Number.MAX_SAFE_INTEGER);
+  whole(v.begun);
+  matching(FIELD_PRINT, v.register);
+  return fieldClub(v.club);
+};
+
+const matchDay = (actor: string, json: unknown): Described => {
+  if (string(json).length > FIELD_BYTES) throw new Unreadable();
+  const v = exactly(canonical(json), ['v', 'c', 'i', 'a'], ['h', 'b', 's', 'p', 'of']);
+  if (v.v !== 1) throw new Unreadable();
+  const career = matching(FIELD_CAREER, v.c);
+  const from = whole(v.i);
+  if (v.h !== undefined) matching(FIELD_PRINT, v.h);
+  // How a career began, or where one begun before careers were kept starts from: only with its first actions.
+  if ((v.b !== undefined || v.s !== undefined) && (from !== 0 || (v.b !== undefined && v.s !== undefined))) {
+    throw new Unreadable();
+  }
+  const begins = v.b === undefined ? null : fieldBegin(v.b, actor);
+  if (v.s !== undefined) matching(FIELD_PRINT, v.s);
+  let part: [number, number] | null = null;
+  if (v.p !== undefined || v.of !== undefined) {
+    const of = whole(v.of, 1, FIELD_PARTS);
+    part = [whole(v.p, 0, of - 1), of];
+  }
+  const acts = list(v.a);
+  if (!acts.length) throw new Unreadable();
+
+  const counts: Record<string, number> = {};
+  const add = (key: string, by = 1) => {
+    counts[key] = (counts[key] ?? 0) + by;
+  };
+  const jobs: string[] = [];
+  for (const act of acts) {
+    const [kind, ...rest] = list(act);
+    if (kind === 'g' && rest.length === 0) add('g');
+    else if (kind === 'q' && rest.length === 1) {
+      matching(FIELD_FIXTURE, rest[0]);
+      add('q');
+    } else if (kind === 'm' && (rest.length === 2 || rest.length === 3)) {
+      matching(FIELD_FIXTURE, rest[0]);
+      for (const given of list(rest[1])) {
+        const pair = list(given);
+        if (pair.length !== 2) throw new Unreadable();
+        const [tick, command] = pair;
+        whole(tick);
+        const c = fields(command);
+        oneOf(FIELD_COMMANDS, c.kind)(c);
+      }
+      if (rest.length === 3) whole(rest[2]);
+      add('m');
+      add('changes', list(rest[1]).length);
+    } else if (kind === 'o' && rest.length === 1) {
+      const order = fields(rest[0]);
+      const known = oneOf(FIELD_ORDERS, order.kind);
+      known.read(exactly(order, ['kind', ...known.keys], known.optional));
+      add(order.kind as string);
+      if (order.kind === 'take-job') jobs.push(fieldClub(order.club));
+    } else {
+      throw new Unreadable();
+    }
+  }
+
+  const rows: SummaryRow[] = [row('dialog_op_game', say('dialog_op_field_pixfield')), row('dialog_op_field_career', career)];
+  if (begins) rows.push(row('dialog_op_field_begins', begins));
+  if (v.s !== undefined) rows.push(row('dialog_op_field_carried', say('dialog_op_field_carried_value')));
+  const countRow = (key: string, label: string) => {
+    if (counts[key]) rows.push(row(label, counted(counts[key])));
+  };
+  countRow('g', 'dialog_op_field_continue');
+  countRow('m', 'dialog_op_field_watched');
+  countRow('changes', 'dialog_op_field_changes');
+  countRow('q', 'dialog_op_field_quick');
+  for (const [kind, { says }] of Object.entries(FIELD_ORDERS)) {
+    if (kind === 'take-job') {
+      if (jobs.length) rows.push(row(says, jobs.join(', ')));
+    } else {
+      countRow(kind, says);
+    }
+  }
+  return {
+    actor,
+    title: part ? say('dialog_op_field_day_part', String(part[0] + 1), String(part[1])) : say('dialog_op_field_day'),
+    rows,
+  };
+};
+
 const gameMove = (actor: string, payload: unknown): Described => {
   const move = exactly(payload, ['v', 'do']);
   if (move.v !== 1) throw new Unreadable();
@@ -1315,10 +1689,11 @@ const customJson = (v: Fields): Described => {
   if (auths.length !== 1) throw new Unreadable();
   const actor = account(auths[0]);
   // These are only ever signed with the posting key, and read only as their apps write them.
-  if (v.id === GAME_ID || v.id === CREW_CALL_ID || v.id === PLACE_ID || v.id === 'rc') {
+  if (v.id === GAME_ID || v.id === CREW_CALL_ID || v.id === PLACE_ID || v.id === FIELD_ID || v.id === 'rc') {
     exactly(v, ['id', 'json', 'required_auths', 'required_posting_auths']);
     if (list(v.required_auths).length) throw new Unreadable();
     if (v.id === PLACE_ID) return mapPins(actor, v.json);
+    if (v.id === FIELD_ID) return matchDay(actor, v.json);
     const payload = canonical(v.json);
     if (v.id === GAME_ID) return gameMove(actor, payload);
     if (v.id === CREW_CALL_ID) return crewCall(actor, payload);

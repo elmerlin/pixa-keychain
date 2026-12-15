@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2
+
+- **Pixfield's match days can be approved once.** When Pixtopia puts a Pixfield career on Pixa, the wallet now says
+  what the match day holds: the career, the club it began at, how many times Continue was pressed, the matches watched
+  and the changes made in them, the matches played for the result, and each kind of order given (team, tactics, bids,
+  contracts, buildings and the rest). It used to show the raw data and ask every time.
+
 ## 0.2.1
 
 - Pixholm crew reviews now show officer appointments and removals, declarations of war, peace offers and withdrawals,

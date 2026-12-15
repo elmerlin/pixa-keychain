@@ -3049,6 +3049,9 @@
   "approval_world_map": {
     "message": "menempatkan dan menghapus karya dari peta dunia"
   },
+  "approval_pixfield": {
+    "message": "hari pertandingan Pixfield"
+  },
   "dialog_op_place_update": {
     "message": "Perbarui karyamu di peta dunia"
   },
@@ -3072,6 +3075,105 @@
   },
   "dialog_op_place_google": {
     "message": "Tempat di Google Maps"
+  },
+  "dialog_op_field_day": {
+    "message": "Catat hari pertandingan di Pixfield"
+  },
+  "dialog_op_field_day_part": {
+    "message": "Catat hari pertandingan di Pixfield, bagian $1 dari $2"
+  },
+  "dialog_op_field_pixfield": {
+    "message": "Pixfield"
+  },
+  "dialog_op_field_career": {
+    "message": "Karier"
+  },
+  "dialog_op_field_begins": {
+    "message": "Dimulai di"
+  },
+  "dialog_op_field_carried": {
+    "message": "Melanjutkan"
+  },
+  "dialog_op_field_carried_value": {
+    "message": "Karier yang kamu mulai sebelumnya"
+  },
+  "dialog_op_field_continue": {
+    "message": "Lanjut ditekan"
+  },
+  "dialog_op_field_watched": {
+    "message": "Pertandingan ditonton"
+  },
+  "dialog_op_field_changes": {
+    "message": "Perubahan selama pertandingan"
+  },
+  "dialog_op_field_quick": {
+    "message": "Pertandingan dimainkan untuk hasilnya"
+  },
+  "dialog_op_field_tactic": {
+    "message": "Taktik diatur"
+  },
+  "dialog_op_field_pick": {
+    "message": "Tim dipilih"
+  },
+  "dialog_op_field_auto_pick": {
+    "message": "Tim terbaik dipilih otomatis"
+  },
+  "dialog_op_field_training": {
+    "message": "Latihan diatur"
+  },
+  "dialog_op_field_focus": {
+    "message": "Fokus latihan pemain"
+  },
+  "dialog_op_field_number": {
+    "message": "Nomor punggung"
+  },
+  "dialog_op_field_shortlist": {
+    "message": "Perubahan daftar pantauan"
+  },
+  "dialog_op_field_bid": {
+    "message": "Tawaran"
+  },
+  "dialog_op_field_raise": {
+    "message": "Tawaran dinaikkan"
+  },
+  "dialog_op_field_terms": {
+    "message": "Kontrak ditawarkan"
+  },
+  "dialog_op_field_withdraw": {
+    "message": "Tawaran ditarik"
+  },
+  "dialog_op_field_answer": {
+    "message": "Tawaran dijawab"
+  },
+  "dialog_op_field_renew": {
+    "message": "Kontrak diperpanjang"
+  },
+  "dialog_op_field_list": {
+    "message": "Perubahan daftar jual"
+  },
+  "dialog_op_field_release": {
+    "message": "Pemain dilepas"
+  },
+  "dialog_op_field_promise": {
+    "message": "Jawaban untuk pemain"
+  },
+  "dialog_op_field_intake": {
+    "message": "Angkatan muda diputuskan"
+  },
+  "dialog_op_field_build": {
+    "message": "Bangunan dimulai"
+  },
+  "dialog_op_field_treat": {
+    "message": "Perawatan kilat"
+  },
+  "dialog_op_field_look": {
+    "message": "Tampilan stadion diubah"
+  },
+  "dialog_op_field_read": {
+    "message": "Pesan dibaca"
+  },
+  "dialog_op_field_job": {
+    "message": "Pekerjaan diterima"
   },
   "dialog_op_game_camp_mistral": {
     "message": "Mistral Shoals"

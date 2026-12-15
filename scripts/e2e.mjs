@@ -1270,6 +1270,28 @@ const run = async () => {
         signTx([gameMove(['keep', { harbour: 0, raid: 1, glider: 15, airship: 6 }])]),
         'Lantern Reach (the Lighthouse)',
       ],
+      // A Pixfield match day too, as its careers send one.
+      [
+        'dialog-pixfield-day',
+        signTx([
+          [
+            'custom_json',
+            {
+              required_auths: [],
+              required_posting_auths: [ACCOUNT],
+              id: 'pixtopia.field',
+              json: JSON.stringify({
+                v: 1,
+                c: '0123456789ab',
+                i: 12,
+                a: [['o', { kind: 'auto-pick' }], ['g'], ['q', '6-cup-frostvik-rookhold'], ['o', { kind: 'take-job', club: 'atletico-monteverde' }]],
+                h: 'a6e58ddc7a3de36b',
+              }),
+            },
+          ],
+        ]),
+        'Record a match day in Pixfield',
+      ],
       [
         'dialog-broadcast',
         `window.pixa_keychain.requestBroadcast('${ACCOUNT}', [['vote',{voter:'${ACCOUNT}',author:'pixa.team',permlink:'p-1',weight:10000}]], 'Posting', () => {})`,
@@ -1467,7 +1489,7 @@ const run = async () => {
             problems.push("an unknown operation shouldn't offer Don't ask again");
         }
         if (
-          name.startsWith('dialog-pixholm') &&
+          (name.startsWith('dialog-pixholm') || name.startsWith('dialog-pixfield')) &&
           !(await dialog.evaluate(() => document.body.innerText.includes("Don't ask again")))
         )
           problems.push(`${name} should offer Don't ask again`);

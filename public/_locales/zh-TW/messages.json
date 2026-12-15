@@ -2088,6 +2088,9 @@
   "approval_world_map": {
     "message": "在世界地圖上標記和移除作品"
   },
+  "approval_pixfield": {
+    "message": "Pixfield 比賽日"
+  },
   "dialog_op_place_update": {
     "message": "更新世界地圖上的作品"
   },
@@ -2111,6 +2114,105 @@
   },
   "dialog_op_place_google": {
     "message": "Google 地圖地點"
+  },
+  "dialog_op_field_day": {
+    "message": "記錄 Pixfield 的一個比賽日"
+  },
+  "dialog_op_field_day_part": {
+    "message": "記錄 Pixfield 的一個比賽日（第 $1 部分，共 $2 部分）"
+  },
+  "dialog_op_field_pixfield": {
+    "message": "Pixfield"
+  },
+  "dialog_op_field_career": {
+    "message": "生涯"
+  },
+  "dialog_op_field_begins": {
+    "message": "起步球隊"
+  },
+  "dialog_op_field_carried": {
+    "message": "延續"
+  },
+  "dialog_op_field_carried_value": {
+    "message": "你之前開始的生涯"
+  },
+  "dialog_op_field_continue": {
+    "message": "點擊繼續"
+  },
+  "dialog_op_field_watched": {
+    "message": "觀看的比賽"
+  },
+  "dialog_op_field_changes": {
+    "message": "比賽中的調整"
+  },
+  "dialog_op_field_quick": {
+    "message": "只看結果的比賽"
+  },
+  "dialog_op_field_tactic": {
+    "message": "戰術設定"
+  },
+  "dialog_op_field_pick": {
+    "message": "選定陣容"
+  },
+  "dialog_op_field_auto_pick": {
+    "message": "自動選擇最佳陣容"
+  },
+  "dialog_op_field_training": {
+    "message": "訓練設定"
+  },
+  "dialog_op_field_focus": {
+    "message": "球員訓練重點"
+  },
+  "dialog_op_field_number": {
+    "message": "球衣號碼"
+  },
+  "dialog_op_field_shortlist": {
+    "message": "關注名單變動"
+  },
+  "dialog_op_field_bid": {
+    "message": "報價"
+  },
+  "dialog_op_field_raise": {
+    "message": "提高報價"
+  },
+  "dialog_op_field_terms": {
+    "message": "提供合約"
+  },
+  "dialog_op_field_withdraw": {
+    "message": "撤回報價"
+  },
+  "dialog_op_field_answer": {
+    "message": "回覆報價"
+  },
+  "dialog_op_field_renew": {
+    "message": "續約"
+  },
+  "dialog_op_field_list": {
+    "message": "轉會名單變動"
+  },
+  "dialog_op_field_release": {
+    "message": "解約球員"
+  },
+  "dialog_op_field_promise": {
+    "message": "回覆球員"
+  },
+  "dialog_op_field_intake": {
+    "message": "青訓新人決定"
+  },
+  "dialog_op_field_build": {
+    "message": "開始的建設"
+  },
+  "dialog_op_field_treat": {
+    "message": "快速治療"
+  },
+  "dialog_op_field_look": {
+    "message": "更改球場外觀"
+  },
+  "dialog_op_field_read": {
+    "message": "已讀訊息"
+  },
+  "dialog_op_field_job": {
+    "message": "接受的職位"
   },
   "dialog_op_game_camp_mistral": {
     "message": "Mistral Shoals"

@@ -988,6 +988,205 @@ describe('describing what gets signed', () => {
     });
   });
 
+  // As Pixtopia sends a match day (`fieldMoves` in `src/lib/pixfield/career/field-move.ts`, sent by `keep.ts`). The fixture
+  // is real: careers played with the game's own code, every kind of order and change made in them.
+  describe('Pixfield match days', () => {
+    const days: string[] = JSON.parse(readFileSync('src/__tests__/dialog/pixfield-match-days.fixture.json', 'utf8'));
+    const operation = (body: unknown, auths = {}, json = JSON.stringify(body)) => [
+      'custom_json', { id: 'pixtopia.field', required_auths: [], required_posting_auths: ['alice'], json, ...auths },
+    ];
+    const day = (a: unknown[], more: Record<string, unknown> = {}) => ({ v: 1, c: '0123456789ab', i: 4, a, ...more });
+    const plan = { mentality: 1, passing: 0, tempo: -2, width: 2, press: 0, line: -1 };
+    const slot = (position: string, role: string) => ({ position, role, with: { up: 0.5, across: 0.5 }, without: { up: 0.3, across: 0.5 } });
+    const tactic = {
+      withShape: '4-4-2',
+      withoutShape: '4-4-1-1',
+      slots: [
+        slot('GK', 'keeper'), slot('RB', 'full-back'), slot('CB', 'stopper'), slot('CB', 'cover'), slot('LB', 'wing-back'),
+        slot('RM', 'winger'), slot('CM', 'box-to-box'), slot('CM', 'playmaker'), slot('LM', 'wide-midfielder'),
+        slot('ST', 'poacher'), slot('ST', 'target'),
+      ],
+      plan,
+      captain: 'bobby',
+    };
+    const fixture = '33-first-pixby-town-atletico-monteverde';
+    const order = (o: Record<string, unknown>) => ['o', o];
+    const every = [
+      order({ kind: 'tactic', tactic }),
+      order({ kind: 'pick', eleven: ['bobby', null, 'carol', 'dave', 'erin', 'frank', 'grace', 'heidi', 'ivan', 'judy', 'mallory'], bench: ['oscar'] }),
+      order({ kind: 'auto-pick' }),
+      order({ kind: 'training', focus: 'balanced', load: 'hard' }),
+      order({ kind: 'focus', player: 'bobby', focus: null }),
+      order({ kind: 'number', player: 'bobby', number: 99 }),
+      order({ kind: 'shortlist', player: 'carol', on: true }),
+      order({ kind: 'bid', player: 'carol', fee: 0 }),
+      order({ kind: 'bid', player: 'dave', fee: 1250000 }),
+      order({ kind: 'raise', deal: '12-3', fee: 1300000 }),
+      order({ kind: 'terms', deal: '12-3', wage: 4000, years: 5, status: 'star' }),
+      order({ kind: 'withdraw', deal: '12-4' }),
+      order({ kind: 'answer', deal: '13-0', say: 'counter', fee: 900000 }),
+      order({ kind: 'answer', deal: '13-1', say: 'accept' }),
+      order({ kind: 'renew', player: 'bobby', wage: 3000, years: 1, status: 'prospect' }),
+      order({ kind: 'list', player: 'erin', on: false }),
+      order({ kind: 'release', player: 'erin' }),
+      order({ kind: 'promise', player: 'frank', say: 'yes' }),
+      order({ kind: 'intake', sign: ['young.one', 'young-two'] }),
+      order({ kind: 'build', what: 'analysis' }),
+      order({ kind: 'treat', player: 'grace' }),
+      order({ kind: 'look', look: { mow: 'diamonds', seats: 7, flags: 'none', stand: 'The Kop’s End' } }),
+      order({ kind: 'read', message: '12.0' }),
+      order({ kind: 'take-job', club: 'atletico-monteverde' }),
+      ['g'], ['g'],
+      ['q', '6-cup-frostvik-rookhold'],
+      ['m', fixture, [
+        [120, { kind: 'plan', plan }],
+        [300, { kind: 'tactic', tactic }],
+        [400, { kind: 'swap', a: 'bobby', b: 'carol' }],
+        [2700, { kind: 'talk', tone: 'fire' }],
+        [3100, { kind: 'sub', on: 'oscar', off: 'judy' }],
+      ], 4200],
+      ['m', fixture, []],
+    ];
+
+    it('reads every match day the game sent, and says what was done', () => {
+      expect(days.length).toBeGreaterThan(3);
+      for (const json of days) {
+        const summary = describeOne(operation(null, {}, json));
+        expect(summary.understood).toBe(true);
+        expect(summary.title).toMatch(/^Record a match day in Pixfield/);
+        expect(value(summary, 'Game')).toBe('Pixfield');
+        expect(value(summary, 'Career')).toMatch(/^[0-9a-f]{12}$/);
+      }
+      const first = describeOne(operation(null, {}, days[0]));
+      expect(value(first, 'Begins at')).toBe('Pixtopia City');
+    });
+
+    it('counts each kind of thing a manager did', () => {
+      const summary = describeOne(operation(day(every)));
+      expect(summary.understood).toBe(true);
+      expect(summary.title).toBe('Record a match day in Pixfield');
+      expect(summary.rows).toEqual([
+        { label: 'Game', value: 'Pixfield' },
+        { label: 'Career', value: '0123456789ab' },
+        { label: 'Continue pressed', value: '2' },
+        { label: 'Matches watched', value: '2' },
+        { label: 'Changes during matches', value: '5' },
+        { label: 'Matches played for the result', value: '1' },
+        { label: 'Tactics set', value: '1' },
+        { label: 'Team picked', value: '1' },
+        { label: 'Best team picked for you', value: '1' },
+        { label: 'Training set', value: '1' },
+        { label: "Players' training focus", value: '1' },
+        { label: 'Shirt numbers', value: '1' },
+        { label: 'Shortlist changes', value: '1' },
+        { label: 'Bids', value: '2' },
+        { label: 'Bids raised', value: '1' },
+        { label: 'Contracts offered', value: '1' },
+        { label: 'Bids withdrawn', value: '1' },
+        { label: 'Offers answered', value: '2' },
+        { label: 'Contracts renewed', value: '1' },
+        { label: 'Transfer list changes', value: '1' },
+        { label: 'Players released', value: '1' },
+        { label: 'Players answered', value: '1' },
+        { label: 'Youth intakes answered', value: '1' },
+        { label: 'Buildings started', value: '1' },
+        { label: 'Express treatments', value: '1' },
+        { label: "Ground's look changed", value: '1' },
+        { label: 'Messages read', value: '1' },
+        { label: 'Job taken', value: 'Atlético Monteverde' },
+      ]);
+    });
+
+    it('says how a career began, where one kept before starts, and which part of a long day this is', () => {
+      const begun = describeOne(operation(day([['g']], {
+        i: 0, b: { club: 'frostvik', manager: 'alice', seed: 9001, begun: 1797300009001, register: '7133aec763864744' },
+      })));
+      expect(value(begun, 'Begins at')).toBe('Frostvik');
+      const carried = describeOne(operation(day([['g']], { i: 0, s: 'a6e58ddc7a3de36b' })));
+      expect(value(carried, 'Carries on')).toBe('A career you began earlier');
+      const part = describeOne(operation(day([['g']], { p: 1, of: 3 })));
+      expect(part.title).toBe('Record a match day in Pixfield, part 2 of 3');
+      const last = describeOne(operation(day([['g']], { p: 2, of: 3, h: 'a6e58ddc7a3de36b' })));
+      expect(last.title).toBe('Record a match day in Pixfield, part 3 of 3');
+      expect(understandsAll([operation(day([['g']], { p: 0, of: 2 })), operation(day([['g']], { p: 1, of: 2, i: 5 }))], 'alice')).toBe(true);
+    });
+
+    const begin = { club: 'frostvik', manager: 'alice', seed: 1, begun: 2, register: '7133aec763864744' };
+    const withOrder = (o: Record<string, unknown>) => day([order(o)]);
+    const slots = (change: (all: ReturnType<typeof slot>[]) => unknown[]) => withOrder({ kind: 'tactic', tactic: { ...tactic, slots: change(tactic.slots) } });
+    it.each([
+      ['no actions', day([])],
+      ['another version', { ...day([['g']]), v: 2 }],
+      ['a career name of another length', day([['g']], { c: '0123456789a' })],
+      ['a fingerprint in capitals', day([['g']], { h: 'A6E58DDC7A3DE36B' })],
+      ['something extra', day([['g']], { x: 1 })],
+      ['a beginning part way through', day([['g']], { b: begin })],
+      ['someone else’s career', day([['g']], { i: 0, b: { ...begin, manager: 'bobby' } })],
+      ['a career begun signed out', day([['g']], { i: 0, b: { ...begin, manager: '' } })],
+      ['a club that isn’t in the game', day([['g']], { i: 0, b: { ...begin, club: 'mystery-fc' } })],
+      ['both a beginning and a carried career', day([['g']], { i: 0, b: begin, s: 'a6e58ddc7a3de36b' })],
+      ['a part with no count', day([['g']], { p: 0 })],
+      ['a part past the count', day([['g']], { p: 2, of: 2 })],
+      ['six parts', day([['g']], { p: 0, of: 6 })],
+      ['Continue with something in it', day([['g', 1]])],
+      ['an act nobody knows', day([['x']])],
+      ['a match at a club that isn’t in the game', day([['q', '6-cup-frostvik-mystery-fc']])],
+      ['a match in a competition that isn’t', day([['q', '6-super-frostvik-rookhold']])],
+      ['a change at a negative tick', day([['m', fixture, [[-1, { kind: 'talk', tone: 'fire' }]]]])],
+      ['a change nobody knows', day([['m', fixture, [[1, { kind: 'dance' }]]]])],
+      ['a change with something extra', day([['m', fixture, [[1, { kind: 'talk', tone: 'fire', loud: true }]]]])],
+      ['a tone nobody knows', day([['m', fixture, [[1, { kind: 'talk', tone: 'sing' }]]]])],
+      ['a player brought on for himself', day([['m', fixture, [[1, { kind: 'sub', on: 'bobby', off: 'bobby' }]]]])],
+      ['a change with no tick', day([['m', fixture, [[{ kind: 'talk', tone: 'fire' }]]]])],
+      ['an order nobody knows', withOrder({ kind: 'sell-the-ground' })],
+      ['an order with something extra', withOrder({ kind: 'auto-pick', also: 1 })],
+      ['a player who isn’t an account', withOrder({ kind: 'release', player: 'Bobby' })],
+      ['a shirt number of 100', withOrder({ kind: 'number', player: 'bobby', number: 100 })],
+      ['a fee that isn’t whole', withOrder({ kind: 'bid', player: 'bobby', fee: 1.5 })],
+      ['a contract for six years', withOrder({ kind: 'terms', deal: '1-2', wage: 10, years: 6, status: 'star' })],
+      ['a contract for nothing', withOrder({ kind: 'renew', player: 'bobby', wage: 0, years: 2, status: 'star' })],
+      ['a status nobody knows', withOrder({ kind: 'renew', player: 'bobby', wage: 10, years: 2, status: 'legend' })],
+      ['an acceptance with a fee', withOrder({ kind: 'answer', deal: '1-2', say: 'accept', fee: 10 })],
+      ['a counter with no fee', withOrder({ kind: 'answer', deal: '1-2', say: 'counter' })],
+      ['a deal named some other way', withOrder({ kind: 'withdraw', deal: 'deal-1' })],
+      ['a message named some other way', withOrder({ kind: 'read', message: '12-0' })],
+      ['a building nobody knows', withOrder({ kind: 'build', what: 'casino' })],
+      ['a training load nobody knows', withOrder({ kind: 'training', focus: 'passing', load: 'brutal' })],
+      ['a team of ten', withOrder({ kind: 'pick', eleven: ['bobby'], bench: [] })],
+      ['a player picked twice', withOrder({ kind: 'pick', eleven: Array.from({ length: 11 }, (_, i) => (i ? null : 'bobby')), bench: ['bobby'] })],
+      ['a bench of eight', withOrder({ kind: 'pick', eleven: Array(11).fill(null), bench: ['a1b', 'a2b', 'a3b', 'a4b', 'a5b', 'a6b', 'a7b', 'a8b'] })],
+      ['a youngster signed twice', withOrder({ kind: 'intake', sign: ['bobby', 'bobby'] })],
+      ['a ground with nothing changed', withOrder({ kind: 'look', look: {} })],
+      ['seats nobody has', withOrder({ kind: 'look', look: { seats: 8 } })],
+      ['a stand name the game would tidy', withOrder({ kind: 'look', look: { stand: 'The  End' } })],
+      ['a stand name with a sign in it', withOrder({ kind: 'look', look: { stand: 'Send <b>PIXA</b>' } })],
+      ['a stand name too long', withOrder({ kind: 'look', look: { stand: 'The Very Long Stand Name' } })],
+      ['a job at a club that isn’t in the game', withOrder({ kind: 'take-job', club: 'mystery-fc' })],
+      ['a shape nobody knows', withOrder({ kind: 'tactic', tactic: { ...tactic, withShape: '1-1-8' } })],
+      ['a plan dial past 2', withOrder({ kind: 'tactic', tactic: { ...tactic, plan: { ...plan, press: 3 } } })],
+      ['ten in a tactic', slots((all) => all.slice(1))],
+      ['a keeper out of goal', slots((all) => [all[1], all[0], ...all.slice(2)])],
+      ['a role where it can’t be played', slots((all) => all.map((s, i) => (i === 9 ? { ...s, role: 'stopper' } : s)))],
+      ['a place off the pitch', slots((all) => all.map((s, i) => (i === 9 ? { ...s, with: { up: 1.2, across: 0.5 } } : s)))],
+      ['a captain who isn’t an account', withOrder({ kind: 'tactic', tactic: { ...tactic, captain: 'Bobby' } })],
+    ])('%s is not understood', (_, body) => {
+      const summary = describeOne(operation(body));
+      expectNotUnderstood(summary);
+      expect(understandsAll([operation(body)], 'alice')).toBe(false);
+    });
+
+    it('requires canonical JSON within one app message, and the manager’s posting key', () => {
+      const ok = day([['g']]);
+      expect(understandsAll([operation(ok)], 'alice')).toBe(true);
+      expectNotUnderstood(describeOne(operation(ok, {}, JSON.stringify(ok, null, 1))));
+      expectNotUnderstood(describeOne(operation(ok, {}, '{"v":1,"v":1,"c":"0123456789ab","i":4,"a":[["g"]]}')));
+      expectNotUnderstood(describeOne(operation(day(Array.from({ length: 2000 }, () => ['g'])))));
+      expectNotUnderstood(describeOne(operation(ok, { required_auths: ['alice'], required_posting_auths: [] })));
+      expectNotUnderstood(describeOne(operation(ok, { required_posting_auths: ['alice', 'bobby'] })));
+      expectNotUnderstood(describeOne(operation(ok, { extra: true })));
+    });
+  });
+
   // As Pixtopia's `buildDelegateRc` sends it, and as Hive Keychain does (`getRcDelegationOperation`), without extensions.
   describe('lending RC', () => {
     const lend = (
