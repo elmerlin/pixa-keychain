@@ -3052,6 +3052,9 @@
   "approval_pixfield": {
     "message": "hari pertandingan Pixfield"
   },
+  "approval_pixfield_league": {
+    "message": "langkah di liga Pixfield"
+  },
   "dialog_op_place_update": {
     "message": "Perbarui karyamu di peta dunia"
   },
@@ -3174,6 +3177,270 @@
   },
   "dialog_op_field_job": {
     "message": "Pekerjaan diterima"
+  },
+  "dialog_op_field_dress": {
+    "message": "Warna klub diubah"
+  },
+  "dialog_op_league": {
+    "message": "Liga"
+  },
+  "dialog_op_league_take": {
+    "message": "Ambil alih $1"
+  },
+  "dialog_op_league_name": {
+    "message": "Beri nama klubmu"
+  },
+  "dialog_op_league_club_name": {
+    "message": "Nama"
+  },
+  "dialog_op_league_short": {
+    "message": "Nama pendek"
+  },
+  "dialog_op_league_code": {
+    "message": "Kode"
+  },
+  "dialog_op_league_ground": {
+    "message": "Stadion"
+  },
+  "dialog_op_league_sheet": {
+    "message": "Serahkan susunan timmu"
+  },
+  "dialog_op_league_shape": {
+    "message": "Formasi"
+  },
+  "dialog_op_league_shape_value": {
+    "message": "$1 saat menguasai bola, $2 saat tanpa bola"
+  },
+  "dialog_op_league_captain": {
+    "message": "Kapten"
+  },
+  "dialog_op_league_bench": {
+    "message": "Pemain cadangan"
+  },
+  "dialog_op_league_leave": {
+    "message": "Tinggalkan klubmu"
+  },
+  "dialog_op_league_use": {
+    "message": "Pakai sesuatu yang sudah kamu bayar"
+  },
+  "dialog_op_league_what": {
+    "message": "Apa"
+  },
+  "dialog_op_league_use_session": {
+    "message": "Satu sesi latihan tambahan minggu ini"
+  },
+  "dialog_op_league_use_rush": {
+    "message": "Bangunanmu selesai besok"
+  },
+  "dialog_op_league_use_treat": {
+    "message": "Seorang pemain pulih besok"
+  },
+  "dialog_op_league_challenge": {
+    "message": "Atur laga persahabatan dengan $1"
+  },
+  "dialog_op_league_when": {
+    "message": "Kapan"
+  },
+  "dialog_op_league_day": {
+    "message": "Hari ke-$1"
+  },
+  "dialog_op_league_accept": {
+    "message": "Terima laga persahabatan"
+  },
+  "dialog_op_league_decline": {
+    "message": "Tolak laga persahabatan"
+  },
+  "dialog_op_league_call_off": {
+    "message": "Batalkan laga persahabatan yang kamu ajukan"
+  },
+  "dialog_op_league_friendly": {
+    "message": "Laga persahabatan"
+  },
+  "dialog_op_league_auto_pick": {
+    "message": "Pilih otomatis tim terbaikmu"
+  },
+  "dialog_op_league_training": {
+    "message": "Atur latihan skuadmu"
+  },
+  "dialog_op_league_focus": {
+    "message": "Fokus"
+  },
+  "dialog_op_league_load": {
+    "message": "Intensitas"
+  },
+  "dialog_op_league_focus_balanced": {
+    "message": "Seimbang"
+  },
+  "dialog_op_league_focus_finishing": {
+    "message": "Penyelesaian akhir"
+  },
+  "dialog_op_league_focus_passing": {
+    "message": "Umpan"
+  },
+  "dialog_op_league_focus_defending": {
+    "message": "Bertahan"
+  },
+  "dialog_op_league_focus_physical": {
+    "message": "Kebugaran"
+  },
+  "dialog_op_league_focus_mind": {
+    "message": "Membaca permainan"
+  },
+  "dialog_op_league_focus_keeping": {
+    "message": "Penjaga gawang"
+  },
+  "dialog_op_league_focus_set_pieces": {
+    "message": "Bola mati"
+  },
+  "dialog_op_league_focus_squad": {
+    "message": "Sama dengan skuad"
+  },
+  "dialog_op_league_load_light": {
+    "message": "Ringan"
+  },
+  "dialog_op_league_load_normal": {
+    "message": "Normal"
+  },
+  "dialog_op_league_load_hard": {
+    "message": "Berat"
+  },
+  "dialog_op_league_player_focus": {
+    "message": "Atur fokus latihan seorang pemain"
+  },
+  "dialog_op_league_player": {
+    "message": "Pemain"
+  },
+  "dialog_op_league_number": {
+    "message": "Beri seorang pemain nomor punggung"
+  },
+  "dialog_op_league_shirt": {
+    "message": "Nomor punggung"
+  },
+  "dialog_op_league_bid": {
+    "message": "Ajukan tawaran untuk seorang pemain"
+  },
+  "dialog_op_league_fee": {
+    "message": "Biaya transfer"
+  },
+  "dialog_op_league_coins": {
+    "message": "$1 koin"
+  },
+  "dialog_op_league_raise": {
+    "message": "Naikkan tawaranmu"
+  },
+  "dialog_op_league_terms": {
+    "message": "Tawarkan kontrak kepada seorang pemain"
+  },
+  "dialog_op_league_wage": {
+    "message": "Gaji"
+  },
+  "dialog_op_league_a_week": {
+    "message": "$1 koin per minggu"
+  },
+  "dialog_op_league_length": {
+    "message": "Kontrak"
+  },
+  "dialog_op_league_year": {
+    "message": "1 tahun"
+  },
+  "dialog_op_league_years": {
+    "message": "$1 tahun"
+  },
+  "dialog_op_league_status": {
+    "message": "Peran di skuad"
+  },
+  "dialog_op_league_status_star": {
+    "message": "Bintang"
+  },
+  "dialog_op_league_status_regular": {
+    "message": "Pemain inti"
+  },
+  "dialog_op_league_status_rotation": {
+    "message": "Rotasi"
+  },
+  "dialog_op_league_status_prospect": {
+    "message": "Prospek"
+  },
+  "dialog_op_league_withdraw": {
+    "message": "Tarik tawaranmu"
+  },
+  "dialog_op_league_counter": {
+    "message": "Minta lebih untuk salah satu pemainmu"
+  },
+  "dialog_op_league_accept_offer": {
+    "message": "Terima tawaran untuk salah satu pemainmu"
+  },
+  "dialog_op_league_refuse_offer": {
+    "message": "Tolak tawaran untuk salah satu pemainmu"
+  },
+  "dialog_op_league_renew": {
+    "message": "Perpanjang kontrak seorang pemain"
+  },
+  "dialog_op_league_list": {
+    "message": "Masukkan seorang pemain ke daftar jual"
+  },
+  "dialog_op_league_unlist": {
+    "message": "Keluarkan seorang pemain dari daftar jual"
+  },
+  "dialog_op_league_release": {
+    "message": "Lepas seorang pemain"
+  },
+  "dialog_op_league_promise": {
+    "message": "Janjikan apa yang diminta seorang pemain"
+  },
+  "dialog_op_league_promise_no": {
+    "message": "Tolak permintaan seorang pemain"
+  },
+  "dialog_op_league_intake": {
+    "message": "Putuskan angkatan muda"
+  },
+  "dialog_op_league_signed": {
+    "message": "Dikontrak"
+  },
+  "dialog_op_league_nobody": {
+    "message": "Tidak ada"
+  },
+  "dialog_op_league_build": {
+    "message": "Mulai membangun"
+  },
+  "dialog_op_league_building": {
+    "message": "Bangunan"
+  },
+  "dialog_op_league_building_ground": {
+    "message": "Stadion"
+  },
+  "dialog_op_league_building_training": {
+    "message": "Tempat latihan"
+  },
+  "dialog_op_league_building_academy": {
+    "message": "Akademi"
+  },
+  "dialog_op_league_building_medical": {
+    "message": "Pusat medis"
+  },
+  "dialog_op_league_building_shop": {
+    "message": "Toko klub"
+  },
+  "dialog_op_league_building_analysis": {
+    "message": "Ruang analisis"
+  },
+  "dialog_op_league_treat": {
+    "message": "Bayar perawatan kilat untuk seorang pemain"
+  },
+  "dialog_op_league_look": {
+    "message": "Ubah tampilan stadionmu"
+  },
+  "dialog_op_league_stand": {
+    "message": "Tribun utama"
+  },
+  "dialog_op_league_stand_none": {
+    "message": "Tanpa nama"
+  },
+  "dialog_op_league_dress": {
+    "message": "Ubah seragam dan lambang klubmu"
+  },
+  "dialog_op_league_dress_own": {
+    "message": "Kembali ke seragam dan lambang asli klubmu"
   },
   "dialog_op_game_camp_mistral": {
     "message": "Mistral Shoals"

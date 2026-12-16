@@ -1175,6 +1175,15 @@ describe('describing what gets signed', () => {
       expect(understandsAll([operation(body)], 'alice')).toBe(false);
     });
 
+    it('reads a club dressed in a career of its own, or given its own colours back', () => {
+      const kit = { shirt: 0, second: 23, pattern: 'chevron', shorts: 4, socks: 5 };
+      const dressed = { home: kit, away: kit, keeper: 2, crest: null };
+      const summary = describeOne(operation(day([order({ kind: 'dress', dress: dressed }), order({ kind: 'dress', dress: null })])));
+      expect(summary.understood).toBe(true);
+      expect(value(summary, 'Club colours changed')).toBe('2');
+      expectNotUnderstood(describeOne(operation(day([order({ kind: 'dress', dress: { ...dressed, keeper: -1 } })]))));
+    });
+
     it('requires canonical JSON within one app message, and the manager’s posting key', () => {
       const ok = day([['g']]);
       expect(understandsAll([operation(ok)], 'alice')).toBe(true);
@@ -1184,6 +1193,226 @@ describe('describing what gets signed', () => {
       expectNotUnderstood(describeOne(operation(ok, { required_auths: ['alice'], required_posting_auths: [] })));
       expectNotUnderstood(describeOne(operation(ok, { required_posting_auths: ['alice', 'bobby'] })));
       expectNotUnderstood(describeOne(operation(ok, { extra: true })));
+    });
+  });
+
+  // As Pixtopia sends a move in a shared league (`move` in `src/components/pixfield/screens/shared-league.tsx`, the store's
+  // `leagueOrder`, the friendly and shop screens), one message a move. The fixture is real: a league played with the game's own
+  // code (`newLeague`, `applyMove`), every kind of move and order in it, each one the game's own reader takes.
+  describe('Pixfield league moves', () => {
+    const moves: { by: string; json: string }[] = JSON.parse(
+      readFileSync('src/__tests__/dialog/pixfield-league-moves.fixture.json', 'utf8'),
+    );
+    const operation = (body: unknown, auths = {}, json = JSON.stringify(body), by = 'alice') => [
+      'custom_json', { id: 'pixtopia.league', required_auths: [], required_posting_auths: [by], json, ...auths },
+    ];
+    const move = (k: string, more: Record<string, unknown> = {}) => ({ v: 1, l: 7, k, ...more });
+    const order = (o: Record<string, unknown>) => move('do', { o });
+    const plan = { mentality: 1, passing: 0, tempo: -2, width: 2, press: 0, line: -1 };
+    const slot = (position: string, role: string) => ({ position, role, with: { up: 0.5, across: 0.5 }, without: { up: 0.3, across: 0.5 } });
+    const tactic = {
+      withShape: '4-4-2',
+      withoutShape: '4-4-1-1',
+      slots: [
+        slot('GK', 'keeper'), slot('RB', 'full-back'), slot('CB', 'stopper'), slot('CB', 'cover'), slot('LB', 'wing-back'),
+        slot('RM', 'winger'), slot('CM', 'box-to-box'), slot('CM', 'playmaker'), slot('LM', 'wide-midfielder'),
+        slot('ST', 'poacher'), slot('ST', 'target'),
+      ],
+      plan,
+      captain: 'bobby',
+    };
+    const eleven = ['bobby', 'carol', 'dave', 'erin', 'frank', 'grace', 'heidi', 'ivan', 'judy', 'mallory', 'niaj'];
+    const kit = { shirt: 18, second: 8, pattern: 'sleeves', shorts: 18, socks: 8 };
+    const dress = { home: kit, away: { ...kit, pattern: 'prism' }, keeper: 3, crest: { shape: 7, split: 6, emblem: 23, field: 1, second: 5, mark: 9, rim: 23 } };
+
+    it('reads every move the game made, as the manager who made it, and says what it is', () => {
+      expect(moves.length).toBeGreaterThan(40);
+      const kinds = new Set<string>();
+      for (const { by, json } of moves) {
+        const summary = describeOne(operation(null, {}, json, by), by);
+        expect(summary.understood).toBe(true);
+        expect(summary.actor).toBe(by);
+        expect(summary.title).not.toMatch(/missing message/);
+        expect(value(summary, 'Game')).toBe('Pixfield');
+        expect(value(summary, 'League')).toBe('7');
+        expect(summary.rows.every((row) => !row.label.startsWith('missing') && !row.value.startsWith('missing'))).toBe(true);
+        const v = JSON.parse(json);
+        kinds.add(v.k === 'do' ? `do/${v.o.kind}` : v.k);
+      }
+      // Every move a manager sends, and every order but the team's, which goes with the team sheet.
+      expect([...kinds].sort()).toEqual([
+        'call-off', 'challenge', 'do/answer', 'do/auto-pick', 'do/bid', 'do/build', 'do/dress', 'do/focus', 'do/intake',
+        'do/list', 'do/look', 'do/number', 'do/promise', 'do/raise', 'do/release', 'do/renew', 'do/terms', 'do/training',
+        'do/treat', 'do/withdraw', 'leave', 'name', 'reply', 'sheet', 'take', 'use',
+      ]);
+    });
+
+    it.each([
+      ['taking a club', move('take', { club: 'lotus-lake' }), 'Take charge of Lotus Lake', []],
+      ['naming it', move('name', { name: 'Sporting Café Niño', short: 'Café', code: 'SCN', ground: 'O’Brien’s Field' }), 'Name your club', [
+        ['Name', 'Sporting Café Niño'], ['Short name', 'Café'], ['Code', 'SCN'], ['Ground', 'O’Brien’s Field'],
+      ]],
+      ['naming it in another script', move('name', { name: '北京国安队', short: '国安', code: 'BGA', ground: '工人体育场' }), 'Name your club', [
+        ['Name', '北京国安队'], ['Short name', '国安'], ['Code', 'BGA'], ['Ground', '工人体育场'],
+      ]],
+      ['a team sheet', move('sheet', { tactic, eleven, bench: ['oscar', 'peggy'] }), 'Hand in your team', [
+        ['Shape', '4-4-2 with the ball, 4-4-1-1 without it'], ['Captain', '@bobby'], ['Substitutes', '2'],
+      ]],
+      ['a team sheet with no captain', move('sheet', { tactic: { ...tactic, captain: undefined }, eleven, bench: [] }), 'Hand in your team', [
+        ['Shape', '4-4-2 with the ball, 4-4-1-1 without it'], ['Substitutes', '0'],
+      ]],
+      ['leaving', move('leave'), 'Leave your club', []],
+      ['the best team', order({ kind: 'auto-pick' }), 'Have your best team picked', []],
+      ['training', order({ kind: 'training', focus: 'set-pieces', load: 'hard' }), "Set your squad's training", [['Focus', 'Set pieces'], ['Intensity', 'Hard']]],
+      ['balanced training', order({ kind: 'training', focus: 'balanced', load: 'light' }), "Set your squad's training", [['Focus', 'Balanced'], ['Intensity', 'Light']]],
+      ['a player’s focus', order({ kind: 'focus', player: 'bobby', focus: 'mind' }), "Set a player's training focus", [['Player', '@bobby'], ['Focus', 'Reading the game']]],
+      ['a player’s focus taken off', order({ kind: 'focus', player: 'bobby', focus: null }), "Set a player's training focus", [['Player', '@bobby'], ['Focus', 'The same as the squad']]],
+      ['a shirt number', order({ kind: 'number', player: 'bobby', number: 99 }), 'Give a player a shirt number', [['Player', '@bobby'], ['Shirt number', '99']]],
+      ['a bid', order({ kind: 'bid', player: 'carol', fee: 1250000 }), 'Bid for a player', [['Player', '@carol'], ['Fee', '1,250,000 coins']]],
+      ['a free transfer', order({ kind: 'bid', player: 'carol', fee: 0 }), 'Bid for a player', [['Player', '@carol'], ['Fee', '0 coins']]],
+      ['a raise', order({ kind: 'raise', deal: '12-3', fee: 1300000 }), 'Raise your bid', [['Fee', '1,300,000 coins']]],
+      ['terms', order({ kind: 'terms', deal: '12-3', wage: 26800, years: 3, status: 'star' }), 'Offer a player a contract', [
+        ['Wage', '26,800 coins a week'], ['Contract', '3 years'], ['Place in the squad', 'Star'],
+      ]],
+      ['withdrawing a bid', order({ kind: 'withdraw', deal: '12-4' }), 'Withdraw your bid', []],
+      ['accepting an offer', order({ kind: 'answer', deal: '13-1', say: 'accept' }), 'Accept an offer for one of your players', []],
+      ['refusing one', order({ kind: 'answer', deal: '13-1', say: 'refuse' }), 'Turn down an offer for one of your players', []],
+      ['a counter', order({ kind: 'answer', deal: '13-0', say: 'counter', fee: 900000 }), 'Ask more for one of your players', [['Fee', '900,000 coins']]],
+      ['a renewal', order({ kind: 'renew', player: 'bobby', wage: 3000, years: 1, status: 'prospect' }), "Renew a player's contract", [
+        ['Player', '@bobby'], ['Wage', '3,000 coins a week'], ['Contract', '1 year'], ['Place in the squad', 'Prospect'],
+      ]],
+      ['listing a player', order({ kind: 'list', player: 'erin', on: true }), 'Put a player on the transfer list', [['Player', '@erin']]],
+      ['taking one off the list', order({ kind: 'list', player: 'erin', on: false }), 'Take a player off the transfer list', [['Player', '@erin']]],
+      ['a release', order({ kind: 'release', player: 'erin' }), 'Release a player', [['Player', '@erin']]],
+      ['a promise', order({ kind: 'promise', player: 'frank', say: 'yes' }), 'Promise a player what they asked for', [['Player', '@frank']]],
+      ['no promise', order({ kind: 'promise', player: 'frank', say: 'no' }), 'Turn down what a player asked for', [['Player', '@frank']]],
+      ['a youth intake', order({ kind: 'intake', sign: ['young.one', 'young-two'] }), 'Answer the youth intake', [['Signed', '@young.one, @young-two']]],
+      ['nobody from it', order({ kind: 'intake', sign: [] }), 'Answer the youth intake', [['Signed', 'Nobody']]],
+      ['a building', order({ kind: 'build', what: 'analysis' }), 'Start building', [['Building', 'Analysis room']]],
+      ['express treatment', order({ kind: 'treat', player: 'grace' }), "Pay for a player's express treatment", [['Player', '@grace']]],
+      ['the ground’s look', order({ kind: 'look', look: { mow: 'diamonds', seats: 7, flags: 'none', stand: 'The Kop’s End' } }), 'Change how your ground looks', [['Main stand', 'The Kop’s End']]],
+      ['the grass alone', order({ kind: 'look', look: { mow: 'rings' } }), 'Change how your ground looks', []],
+      ['a stand’s name taken off', order({ kind: 'look', look: { stand: '' } }), 'Change how your ground looks', [['Main stand', 'No name']]],
+      ['kits and a crest', order({ kind: 'dress', dress }), "Change your club's kits and crest", []],
+      ['kits and the club’s own crest', order({ kind: 'dress', dress: { ...dress, crest: null } }), "Change your club's kits and crest", []],
+      ['the club’s own again', order({ kind: 'dress', dress: null }), "Go back to your club's own kits and crest", []],
+      ['an extra session', move('use', { item: 'session' }), 'Use something you paid for', [['What', 'An extra training session this week']]],
+      ['a building rushed', move('use', { item: 'rush' }), 'Use something you paid for', [['What', 'Your building finished tomorrow']]],
+      ['a treatment', move('use', { item: 'treat', player: 'grace' }), 'Use something you paid for', [['What', 'A player fit tomorrow'], ['Player', '@grace']]],
+      ['a friendly', move('challenge', { club: 'atletico-monteverde', day: 1234 }), 'Arrange a friendly with Atlético Monteverde', [['When', 'Day 1,234']]],
+      ['accepting one', move('reply', { id: 'f12', say: 'accept' }), 'Accept a friendly', [['Friendly', '#12']]],
+      ['turning one down', move('reply', { id: 'f3', say: 'decline' }), 'Turn down a friendly', [['Friendly', '#3']]],
+      ['calling one off', move('call-off', { id: 'f999999999' }), 'Call off a friendly you asked for', [['Friendly', '#999999999']]],
+    ])('says %s in words', (_, body, title, rows) => {
+      const summary = describeOne(operation(body));
+      expect(summary.understood).toBe(true);
+      expect(summary.title).toBe(title);
+      expect(summary.rows).toEqual([
+        { label: 'Game', value: 'Pixfield' },
+        { label: 'League', value: '7' },
+        ...(rows as string[][]).map(([label, v]) => ({ label, value: v })),
+      ]);
+    });
+
+    const withOrder = (o: Record<string, unknown>) => order(o);
+    const naming = { name: 'Alice Athletic', short: 'Alice', code: 'ALC', ground: 'Wonder Park' };
+    it.each([
+      ['another version', { ...move('leave'), v: 2 }],
+      ['league 0', { ...move('leave'), l: 0 }],
+      ['league 1000', { ...move('leave'), l: 1000 }],
+      ['a league that isn’t a number', { ...move('leave'), l: '7' }],
+      ['no league', { v: 1, k: 'leave' }],
+      ['a move nobody knows', move('sell-the-ground')],
+      ['a purchase, which Shape makes from a transfer and nobody sends', move('buy', { item: 'session', paid: 10000 })],
+      ['something extra', move('leave', { x: 1 })],
+      ['a club that isn’t in the game', move('take', { club: 'mystery-fc' })],
+      ['a club named some other way', move('take', { club: 'Lotus Lake' })],
+      ['no club', move('take')],
+      ['a name with a sign in it', move('name', { ...naming, name: 'Alice <b>FC</b>' })],
+      ['a name with two spaces', move('name', { ...naming, name: 'Alice  Athletic' })],
+      ['a name starting with a space', move('name', { ...naming, name: ' Alice Athletic' })],
+      ['a name too short', move('name', { ...naming, name: 'Al' })],
+      ['a name too long', move('name', { ...naming, name: 'Alice Athletic Football Club' })],
+      ['a name with a hidden character', move('name', { ...naming, name: 'Alice​Athletic' })],
+      ['a name written apart from its accent', move('name', { ...naming, name: 'Café United' })],
+      ['a short name too long', move('name', { ...naming, short: 'Alice Athletic' })],
+      ['a code in small letters', move('name', { ...naming, code: 'alc' })],
+      ['a code of four', move('name', { ...naming, code: 'ALCE' })],
+      ['a name with no ground', move('name', { name: 'Alice Athletic', short: 'Alice', code: 'ALC' })],
+      ['a sheet of ten', move('sheet', { tactic, eleven: eleven.slice(1), bench: [] })],
+      ['a sheet with a player twice', move('sheet', { tactic, eleven, bench: ['bobby'] })],
+      ['a bench of eight', move('sheet', { tactic, eleven, bench: ['a1b', 'a2b', 'a3b', 'a4b', 'a5b', 'a6b', 'a7b', 'a8b'] })],
+      ['a sheet with nobody in a place', move('sheet', { tactic, eleven: [null, ...eleven.slice(1)], bench: [] })],
+      ['a sheet with a tactic of nothing', move('sheet', { tactic: {}, eleven, bench: [] })],
+      ['a sheet with a shape nobody knows', move('sheet', { tactic: { ...tactic, withShape: '1-1-8' }, eleven, bench: [] })],
+      ['a sheet with a captain who isn’t an account', move('sheet', { tactic: { ...tactic, captain: 'Bobby' }, eleven, bench: [] })],
+      ['a sheet with something extra in its tactic', move('sheet', { tactic: { ...tactic, mood: 'calm' }, eleven, bench: [] })],
+      ['an order nobody knows', withOrder({ kind: 'sell-the-ground' })],
+      ['an order with something extra', withOrder({ kind: 'auto-pick', also: 1 })],
+      ['a tactic as an order, which goes with the sheet', withOrder({ kind: 'tactic', tactic })],
+      ['a pick as an order', withOrder({ kind: 'pick', eleven, bench: [] })],
+      ['the shortlist, which stays on the device', withOrder({ kind: 'shortlist', player: 'bobby', on: true })],
+      ['reading a message', withOrder({ kind: 'read', message: '12.0' })],
+      ['a job elsewhere', withOrder({ kind: 'take-job', club: 'rookhold' })],
+      ['a training focus nobody knows', withOrder({ kind: 'training', focus: 'sprinting', load: 'hard' })],
+      ['a balanced focus for one player', withOrder({ kind: 'focus', player: 'bobby', focus: 'balanced' })],
+      ['a player who isn’t an account', withOrder({ kind: 'release', player: 'Bobby' })],
+      ['a shirt number of 100', withOrder({ kind: 'number', player: 'bobby', number: 100 })],
+      ['a fee that isn’t whole', withOrder({ kind: 'bid', player: 'bobby', fee: 1.5 })],
+      ['a fee below nothing', withOrder({ kind: 'bid', player: 'bobby', fee: -1 })],
+      ['a fee past what the game takes', withOrder({ kind: 'bid', player: 'bobby', fee: 1e12 + 1 })],
+      ['a wage past what the game takes', withOrder({ kind: 'renew', player: 'bobby', wage: 1e7 + 1, years: 2, status: 'star' })],
+      ['a contract for nothing', withOrder({ kind: 'renew', player: 'bobby', wage: 0, years: 2, status: 'star' })],
+      ['a contract for six years', withOrder({ kind: 'terms', deal: '1-2', wage: 10, years: 6, status: 'star' })],
+      ['a status nobody knows', withOrder({ kind: 'renew', player: 'bobby', wage: 10, years: 2, status: 'legend' })],
+      ['an acceptance with a fee', withOrder({ kind: 'answer', deal: '1-2', say: 'accept', fee: 10 })],
+      ['a counter with no fee', withOrder({ kind: 'answer', deal: '1-2', say: 'counter' })],
+      ['a counter for nothing', withOrder({ kind: 'answer', deal: '1-2', say: 'counter', fee: 0 })],
+      ['a deal named some other way', withOrder({ kind: 'withdraw', deal: 'deal-1' })],
+      ['a promise of maybe', withOrder({ kind: 'promise', player: 'frank', say: 'maybe' })],
+      ['a youngster signed twice', withOrder({ kind: 'intake', sign: ['bobby', 'bobby'] })],
+      ['thirteen youngsters', withOrder({ kind: 'intake', sign: Array.from({ length: 13 }, (_, i) => `young${i}`) })],
+      ['a building nobody knows', withOrder({ kind: 'build', what: 'casino' })],
+      ['a ground with nothing changed', withOrder({ kind: 'look', look: {} })],
+      ['a stand name with a sign in it', withOrder({ kind: 'look', look: { stand: 'Send <b>PIXA</b>' } })],
+      ['a dress with no away kit', withOrder({ kind: 'dress', dress: { home: kit, keeper: 3, crest: null } })],
+      ['a colour past the palette', withOrder({ kind: 'dress', dress: { ...dress, keeper: 24 } })],
+      ['a pattern nobody knows', withOrder({ kind: 'dress', dress: { ...dress, home: { ...kit, pattern: 'tartan' } } })],
+      ['a crest past its outlines', withOrder({ kind: 'dress', dress: { ...dress, crest: { ...dress.crest, shape: 8 } } })],
+      ['a crest with something extra', withOrder({ kind: 'dress', dress: { ...dress, crest: { ...dress.crest, glow: 1 } } })],
+      ['a kit with something missing', withOrder({ kind: 'dress', dress: { ...dress, home: { shirt: 1, second: 2, pattern: 'plain', shorts: 3 } } })],
+      ['a dress left out', withOrder({ kind: 'dress' })],
+      ['a use nobody knows', move('use', { item: 'coins' })],
+      ['a treatment for nobody', move('use', { item: 'treat' })],
+      ['a session for somebody', move('use', { item: 'session', player: 'bobby' })],
+      ['a friendly with a club that isn’t in the game', move('challenge', { club: 'mystery-fc', day: 4 })],
+      ['a friendly on no day', move('challenge', { club: 'rookhold' })],
+      ['a friendly on a day before the first', move('challenge', { club: 'rookhold', day: -1 })],
+      ['a friendly on half a day', move('challenge', { club: 'rookhold', day: 4.5 })],
+      ['an answer of maybe', move('reply', { id: 'f2', say: 'maybe' })],
+      ['a friendly numbered 0', move('reply', { id: 'f0', say: 'accept' })],
+      ['a friendly named some other way', move('call-off', { id: 'F2' })],
+      ['a friendly numbered past the league’s', move('call-off', { id: 'f1234567890' })],
+    ])('%s is not understood', (_, body) => {
+      const summary = describeOne(operation(body));
+      expectNotUnderstood(summary);
+      expect(understandsAll([operation(body)], 'alice')).toBe(false);
+    });
+
+    it('requires canonical JSON within one app message, and the manager’s posting key', () => {
+      const ok = move('leave');
+      expect(understandsAll([operation(ok)], 'alice')).toBe(true);
+      expectNotUnderstood(describeOne(operation(ok, {}, JSON.stringify(ok, null, 1))));
+      expectNotUnderstood(describeOne(operation(ok, {}, '{"v":1,"l":7,"l":7,"k":"leave"}')));
+      expectNotUnderstood(describeOne(operation(ok, {}, 'not json')));
+      expectNotUnderstood(describeOne(operation(ok, {}, '[1,7,"leave"]')));
+      const long = order({ kind: 'look', look: { stand: 'x' } });
+      expectNotUnderstood(describeOne(operation(long, {}, JSON.stringify(long).padEnd(8193, ' '))));
+      expectNotUnderstood(describeOne(operation(ok, { required_auths: ['alice'], required_posting_auths: [] })));
+      expectNotUnderstood(describeOne(operation(ok, { required_posting_auths: ['alice', 'bobby'] })));
+      expectNotUnderstood(describeOne(operation(ok, { extra: true })));
+      // Another account's move is read as theirs, so an approval never takes it for the signer's.
+      expect(describeOne(operation(ok, {}, undefined, 'bobby')).actor).toBe('bobby');
     });
   });
 

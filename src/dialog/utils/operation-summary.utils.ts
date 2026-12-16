@@ -1425,6 +1425,34 @@ const contract = (v: Fields) => {
   whole(v.years, 1, 5);
   oneIn(FIELD_STATUS, v.status);
 };
+// A club's kits and crest, whole (`readDress` in the game's `dress-read.ts`): colours from a palette of 24, the twelve
+// patterns the clubs' own kits use, and a crest of one's own by its outline, field and emblem, or the club's own (null).
+const DRESS_COLOURS = 24;
+const DRESS_PATTERNS = ['plain', 'sleeves', 'stripes', 'pinstripes', 'hoops', 'halves', 'quarters', 'sash', 'band', 'centre', 'chevron', 'prism'];
+const CREST_PARTS = { shape: 8, split: 7, emblem: 24 };
+const colour = (value: unknown) => whole(value, 0, DRESS_COLOURS - 1);
+const kit = (value: unknown) => {
+  const v = exactly(value, ['shirt', 'second', 'pattern', 'shorts', 'socks']);
+  ['shirt', 'second', 'shorts', 'socks'].forEach((part) => colour(v[part]));
+  oneIn(DRESS_PATTERNS, v.pattern);
+};
+const crest = (value: unknown) => {
+  const v = exactly(value, ['shape', 'split', 'emblem', 'field', 'second', 'mark', 'rim']);
+  whole(v.shape, 0, CREST_PARTS.shape - 1);
+  whole(v.split, 0, CREST_PARTS.split - 1);
+  whole(v.emblem, 0, CREST_PARTS.emblem - 1);
+  ['field', 'second', 'mark', 'rim'].forEach((part) => colour(v[part]));
+};
+// Whether it's a dress of their own (true) or the club's own again (null).
+const clubDress = (value: unknown) => {
+  if (value === null) return false;
+  const v = exactly(value, ['home', 'away', 'keeper', 'crest']);
+  kit(v.home);
+  kit(v.away);
+  colour(v.keeper);
+  if (v.crest !== null) crest(v.crest);
+  return true;
+};
 
 // What each order says, in the order the dialog lists them, and how its fields are read.
 const FIELD_ORDERS: Record<string, { says: string; read: (v: Fields) => void; keys: string[]; optional?: string[] }> = {
@@ -1545,6 +1573,7 @@ const FIELD_ORDERS: Record<string, { says: string; read: (v: Fields) => void; ke
   build: { says: 'dialog_op_field_build', keys: ['what'], read: (v) => oneIn(FIELD_BUILDINGS, v.what) },
   treat: { says: 'dialog_op_field_treat', keys: ['player'], read: (v) => account(v.player) },
   look: { says: 'dialog_op_field_look', keys: ['look'], read: (v) => groundLook(v.look) },
+  dress: { says: 'dialog_op_field_dress', keys: ['dress'], read: (v) => void clubDress(v.dress) },
   read: { says: 'dialog_op_field_read', keys: ['message'], read: (v) => matching(FIELD_MESSAGE, v.message) },
   'take-job': { says: 'dialog_op_field_job', keys: ['club'], read: (v) => fieldClub(v.club) },
 };
@@ -1654,6 +1683,312 @@ const matchDay = (actor: string, json: unknown): Described => {
   };
 };
 
+// A shared Pixfield league: one world of twenty clubs for everyone, each managed by somebody on Pixa or by the computer
+// (Pixtopia's `src/lib/pixfield/league/league.ts`). Each thing a manager does there is one message from their own account
+// (`pixtopia.league`), read here as strictly as the game reads it (`readLeagueMove` and `readLeagueOrder` in its
+// `league/move.ts`), and no looser than its own screens send it. The dialog can't see the league, so it says what's asked,
+// never whether the league will do it: a club can be taken already, a deal gone, a friendly answered.
+const LEAGUE_ID = 'pixtopia.league';
+const LEAGUE_BYTES = 8192;
+const MOST_LEAGUES = 999;
+const LEAGUE_COINS = 1e12;
+const LEAGUE_WAGE = 1e7;
+const LEAGUE_DAYS = 1e6;
+const LEAGUE_INTAKE = 12;
+// A friendly asked for, as the league names them: the first is f1.
+const LEAGUE_FRIENDLY = /^f[1-9][0-9]{0,8}$/;
+// A club's own naming: letters of any language, figures, and single spaces, apostrophes, hyphens and full stops between
+// them (`isNaming` there), so nothing in it can pass for the wallet speaking.
+const LEAGUE_WORDS = /^[\p{L}\p{N}](?:[\p{L}\p{N}]|[ '’.-](?=[\p{L}\p{N}]))*$/u;
+const LEAGUE_FOCUS: Record<string, string> = {
+  balanced: 'dialog_op_league_focus_balanced',
+  finishing: 'dialog_op_league_focus_finishing',
+  passing: 'dialog_op_league_focus_passing',
+  defending: 'dialog_op_league_focus_defending',
+  physical: 'dialog_op_league_focus_physical',
+  mind: 'dialog_op_league_focus_mind',
+  keeping: 'dialog_op_league_focus_keeping',
+  'set-pieces': 'dialog_op_league_focus_set_pieces',
+};
+const LEAGUE_LOADS: Record<string, string> = {
+  light: 'dialog_op_league_load_light',
+  normal: 'dialog_op_league_load_normal',
+  hard: 'dialog_op_league_load_hard',
+};
+const LEAGUE_STATUS: Record<string, string> = {
+  star: 'dialog_op_league_status_star',
+  regular: 'dialog_op_league_status_regular',
+  rotation: 'dialog_op_league_status_rotation',
+  prospect: 'dialog_op_league_status_prospect',
+};
+const LEAGUE_BUILDINGS: Record<string, string> = {
+  ground: 'dialog_op_league_building_ground',
+  training: 'dialog_op_league_building_training',
+  academy: 'dialog_op_league_building_academy',
+  medical: 'dialog_op_league_building_medical',
+  shop: 'dialog_op_league_building_shop',
+  analysis: 'dialog_op_league_building_analysis',
+};
+// What PIXA buys in a league and is kept until it's used (`SHOP` in its `league/shop.ts`); only a treatment is for somebody.
+const LEAGUE_USES: Record<string, string> = {
+  session: 'dialog_op_league_use_session',
+  rush: 'dialog_op_league_use_rush',
+  treat: 'dialog_op_league_use_treat',
+};
+
+type Said = { title: string; rows?: SummaryRow[] };
+const clubWords = (value: unknown, least: number, most: number) => {
+  const text = string(value);
+  const length = [...text].length;
+  if (
+    length < least ||
+    length > most ||
+    !LEAGUE_WORDS.test(text) ||
+    text !== text.normalize('NFC').replace(/\s+/g, ' ').trim()
+  ) {
+    throw new Unreadable();
+  }
+  return text;
+};
+const playerRow = (value: unknown) => row('dialog_op_league_player', handle(value));
+const coinsRow = (value: unknown, least = 0) =>
+  row('dialog_op_league_fee', say('dialog_op_league_coins', counted(whole(value, least, LEAGUE_COINS))));
+const contractRows = (v: Fields) => {
+  const years = whole(v.years, 1, 5);
+  return [
+    row('dialog_op_league_wage', say('dialog_op_league_a_week', counted(whole(v.wage, 1, LEAGUE_WAGE)))),
+    row('dialog_op_league_length', years === 1 ? say('dialog_op_league_year') : say('dialog_op_league_years', String(years))),
+    row('dialog_op_league_status', say(oneOf(LEAGUE_STATUS, v.status))),
+  ];
+};
+const deal = (v: Fields) => matching(FIELD_DEAL, v.deal);
+const friendlyRow = (value: unknown) =>
+  row('dialog_op_league_friendly', `#${matching(LEAGUE_FRIENDLY, value).slice(1)}`);
+
+// What a manager does at their club, as a career of one's own orders it: everything but the team, how it plays, reading
+// and the shortlist, which stay on their own device until the team sheet goes.
+const LEAGUE_ORDERS: Record<string, { keys: string[]; optional?: string[]; read: (v: Fields) => Said }> = {
+  'auto-pick': { keys: [], read: () => ({ title: say('dialog_op_league_auto_pick') }) },
+  training: {
+    keys: ['focus', 'load'],
+    read: (v) => ({
+      title: say('dialog_op_league_training'),
+      rows: [
+        row('dialog_op_league_focus', say(oneOf(LEAGUE_FOCUS, v.focus))),
+        row('dialog_op_league_load', say(oneOf(LEAGUE_LOADS, v.load))),
+      ],
+    }),
+  },
+  focus: {
+    keys: ['player', 'focus'],
+    read: (v) => ({
+      title: say('dialog_op_league_player_focus'),
+      rows: [
+        playerRow(v.player),
+        row(
+          'dialog_op_league_focus',
+          v.focus === null ? say('dialog_op_league_focus_squad') : say(LEAGUE_FOCUS[oneIn(FIELD_FOCUS, v.focus)]),
+        ),
+      ],
+    }),
+  },
+  number: {
+    keys: ['player', 'number'],
+    read: (v) => ({
+      title: say('dialog_op_league_number'),
+      rows: [playerRow(v.player), row('dialog_op_league_shirt', String(whole(v.number, 1, 99)))],
+    }),
+  },
+  bid: {
+    keys: ['player', 'fee'],
+    read: (v) => ({ title: say('dialog_op_league_bid'), rows: [playerRow(v.player), coinsRow(v.fee)] }),
+  },
+  raise: {
+    keys: ['deal', 'fee'],
+    read: (v) => {
+      deal(v);
+      return { title: say('dialog_op_league_raise'), rows: [coinsRow(v.fee)] };
+    },
+  },
+  terms: {
+    keys: ['deal', 'wage', 'years', 'status'],
+    read: (v) => {
+      deal(v);
+      return { title: say('dialog_op_league_terms'), rows: contractRows(v) };
+    },
+  },
+  withdraw: {
+    keys: ['deal'],
+    read: (v) => {
+      deal(v);
+      return { title: say('dialog_op_league_withdraw') };
+    },
+  },
+  answer: {
+    keys: ['deal', 'say'],
+    optional: ['fee'],
+    read: (v) => {
+      deal(v);
+      const answer = oneIn(['accept', 'refuse', 'counter'], v.say);
+      // A counter names its fee, and nothing else does.
+      if (answer === 'counter') return { title: say('dialog_op_league_counter'), rows: [coinsRow(v.fee, 1)] };
+      if (v.fee !== undefined) throw new Unreadable();
+      return { title: say(answer === 'accept' ? 'dialog_op_league_accept_offer' : 'dialog_op_league_refuse_offer') };
+    },
+  },
+  renew: {
+    keys: ['player', 'wage', 'years', 'status'],
+    read: (v) => ({ title: say('dialog_op_league_renew'), rows: [playerRow(v.player), ...contractRows(v)] }),
+  },
+  list: {
+    keys: ['player', 'on'],
+    read: (v) => ({
+      title: say(flag(v.on) ? 'dialog_op_league_list' : 'dialog_op_league_unlist'),
+      rows: [playerRow(v.player)],
+    }),
+  },
+  release: { keys: ['player'], read: (v) => ({ title: say('dialog_op_league_release'), rows: [playerRow(v.player)] }) },
+  promise: {
+    keys: ['player', 'say'],
+    read: (v) => ({
+      title: say(oneIn(['yes', 'no'], v.say) === 'yes' ? 'dialog_op_league_promise' : 'dialog_op_league_promise_no'),
+      rows: [playerRow(v.player)],
+    }),
+  },
+  intake: {
+    keys: ['sign'],
+    read: (v) => {
+      const sign = list(v.sign);
+      if (sign.length > LEAGUE_INTAKE) throw new Unreadable();
+      const signed = distinct(sign.map(account));
+      return {
+        title: say('dialog_op_league_intake'),
+        rows: [
+          row(
+            'dialog_op_league_signed',
+            signed.length ? signed.map((who) => `@${who}`).join(', ') : say('dialog_op_league_nobody'),
+          ),
+        ],
+      };
+    },
+  },
+  build: {
+    keys: ['what'],
+    read: (v) => ({
+      title: say('dialog_op_league_build'),
+      rows: [row('dialog_op_league_building', say(oneOf(LEAGUE_BUILDINGS, v.what)))],
+    }),
+  },
+  treat: { keys: ['player'], read: (v) => ({ title: say('dialog_op_league_treat'), rows: [playerRow(v.player)] }) },
+  look: {
+    keys: ['look'],
+    read: (v) => {
+      groundLook(v.look);
+      const { stand } = fields(v.look);
+      return {
+        title: say('dialog_op_league_look'),
+        rows:
+          stand === undefined
+            ? []
+            : [row('dialog_op_league_stand', string(stand) || say('dialog_op_league_stand_none'))],
+      };
+    },
+  },
+  dress: {
+    keys: ['dress'],
+    read: (v) => ({ title: say(clubDress(v.dress) ? 'dialog_op_league_dress' : 'dialog_op_league_dress_own') }),
+  },
+};
+
+const LEAGUE_MOVES: Record<string, { keys: string[]; optional?: string[]; read: (v: Fields) => Said }> = {
+  // Only a second-division club nobody manages can be taken, and only by somebody who manages none: the league's to say.
+  take: { keys: ['club'], read: (v) => ({ title: say('dialog_op_league_take', fieldClub(v.club)) }) },
+  name: {
+    keys: ['name', 'short', 'code', 'ground'],
+    read: (v) => ({
+      title: say('dialog_op_league_name'),
+      rows: [
+        row('dialog_op_league_club_name', clubWords(v.name, 3, 24)),
+        row('dialog_op_league_short', clubWords(v.short, 2, 12)),
+        row('dialog_op_league_code', matching(/^[A-Z]{3}$/, v.code)),
+        row('dialog_op_league_ground', clubWords(v.ground, 3, 24)),
+      ],
+    }),
+  },
+  // The team and how it plays, for the matches from now on.
+  sheet: {
+    keys: ['tactic', 'eleven', 'bench'],
+    read: (v) => {
+      tactic(v.tactic);
+      const eleven = list(v.eleven);
+      const bench = list(v.bench);
+      if (eleven.length !== FIELD_ELEVEN || bench.length > FIELD_BENCH) throw new Unreadable();
+      distinct([...eleven, ...bench].map(account));
+      const plan = fields(v.tactic);
+      return {
+        title: say('dialog_op_league_sheet'),
+        rows: [
+          row('dialog_op_league_shape', say('dialog_op_league_shape_value', string(plan.withShape), string(plan.withoutShape))),
+          ...(plan.captain === undefined ? [] : [row('dialog_op_league_captain', handle(plan.captain))]),
+          row('dialog_op_league_bench', counted(bench.length)),
+        ],
+      };
+    },
+  },
+  leave: { keys: [], read: () => ({ title: say('dialog_op_league_leave') }) },
+  do: {
+    keys: ['o'],
+    read: (v) => {
+      const order = fields(v.o);
+      const known = oneOf(LEAGUE_ORDERS, order.kind);
+      return known.read(exactly(order, ['kind', ...known.keys], known.optional));
+    },
+  },
+  use: {
+    keys: ['item'],
+    optional: ['player'],
+    read: (v) => {
+      const item = oneOf(LEAGUE_USES, v.item);
+      // A treatment is for one of their players, and nothing else is for anybody.
+      if ((v.item === 'treat') !== (v.player !== undefined)) throw new Unreadable();
+      return {
+        title: say('dialog_op_league_use'),
+        rows: [row('dialog_op_league_what', say(item)), ...(v.player === undefined ? [] : [playerRow(v.player)])],
+      };
+    },
+  },
+  // At their own ground. A club nobody manages says yes as it's asked; another manager's answers.
+  challenge: {
+    keys: ['club', 'day'],
+    read: (v) => ({
+      title: say('dialog_op_league_challenge', fieldClub(v.club)),
+      rows: [row('dialog_op_league_when', say('dialog_op_league_day', counted(whole(v.day, 0, LEAGUE_DAYS))))],
+    }),
+  },
+  reply: {
+    keys: ['id', 'say'],
+    read: (v) => ({
+      title: say(oneIn(['accept', 'decline'], v.say) === 'accept' ? 'dialog_op_league_accept' : 'dialog_op_league_decline'),
+      rows: [friendlyRow(v.id)],
+    }),
+  },
+  'call-off': { keys: ['id'], read: (v) => ({ title: say('dialog_op_league_call_off'), rows: [friendlyRow(v.id)] }) },
+};
+
+const leagueMove = (actor: string, json: unknown): Described => {
+  if (string(json).length > LEAGUE_BYTES) throw new Unreadable();
+  const v = fields(canonical(json));
+  if (v.v !== 1) throw new Unreadable();
+  const league = whole(v.l, 1, MOST_LEAGUES);
+  const move = oneOf(LEAGUE_MOVES, v.k);
+  const { title, rows = [] } = move.read(exactly(v, ['v', 'l', 'k', ...move.keys], move.optional));
+  return {
+    actor,
+    title,
+    rows: [row('dialog_op_game', say('dialog_op_field_pixfield')), row('dialog_op_league', String(league)), ...rows],
+  };
+};
+
 const gameMove = (actor: string, payload: unknown): Described => {
   const move = exactly(payload, ['v', 'do']);
   if (move.v !== 1) throw new Unreadable();
@@ -1689,11 +2024,19 @@ const customJson = (v: Fields): Described => {
   if (auths.length !== 1) throw new Unreadable();
   const actor = account(auths[0]);
   // These are only ever signed with the posting key, and read only as their apps write them.
-  if (v.id === GAME_ID || v.id === CREW_CALL_ID || v.id === PLACE_ID || v.id === FIELD_ID || v.id === 'rc') {
+  if (
+    v.id === GAME_ID ||
+    v.id === CREW_CALL_ID ||
+    v.id === PLACE_ID ||
+    v.id === FIELD_ID ||
+    v.id === LEAGUE_ID ||
+    v.id === 'rc'
+  ) {
     exactly(v, ['id', 'json', 'required_auths', 'required_posting_auths']);
     if (list(v.required_auths).length) throw new Unreadable();
     if (v.id === PLACE_ID) return mapPins(actor, v.json);
     if (v.id === FIELD_ID) return matchDay(actor, v.json);
+    if (v.id === LEAGUE_ID) return leagueMove(actor, v.json);
     const payload = canonical(v.json);
     if (v.id === GAME_ID) return gameMove(actor, payload);
     if (v.id === CREW_CALL_ID) return crewCall(actor, payload);

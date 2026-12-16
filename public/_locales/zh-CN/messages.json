@@ -2091,6 +2091,9 @@
   "approval_pixfield": {
     "message": "Pixfield 比赛日"
   },
+  "approval_pixfield_league": {
+    "message": "Pixfield 联赛操作"
+  },
   "dialog_op_place_update": {
     "message": "更新世界地图上的作品"
   },
@@ -2213,6 +2216,270 @@
   },
   "dialog_op_field_job": {
     "message": "接受的职位"
+  },
+  "dialog_op_field_dress": {
+    "message": "更改俱乐部配色"
+  },
+  "dialog_op_league": {
+    "message": "联赛"
+  },
+  "dialog_op_league_take": {
+    "message": "执掌 $1"
+  },
+  "dialog_op_league_name": {
+    "message": "给你的俱乐部起名"
+  },
+  "dialog_op_league_club_name": {
+    "message": "名称"
+  },
+  "dialog_op_league_short": {
+    "message": "简称"
+  },
+  "dialog_op_league_code": {
+    "message": "代码"
+  },
+  "dialog_op_league_ground": {
+    "message": "球场"
+  },
+  "dialog_op_league_sheet": {
+    "message": "提交你的阵容"
+  },
+  "dialog_op_league_shape": {
+    "message": "阵型"
+  },
+  "dialog_op_league_shape_value": {
+    "message": "有球时 $1，无球时 $2"
+  },
+  "dialog_op_league_captain": {
+    "message": "队长"
+  },
+  "dialog_op_league_bench": {
+    "message": "替补"
+  },
+  "dialog_op_league_leave": {
+    "message": "离开你的俱乐部"
+  },
+  "dialog_op_league_use": {
+    "message": "使用你已购买的项目"
+  },
+  "dialog_op_league_what": {
+    "message": "项目"
+  },
+  "dialog_op_league_use_session": {
+    "message": "本周额外一次训练"
+  },
+  "dialog_op_league_use_rush": {
+    "message": "建设明天完工"
+  },
+  "dialog_op_league_use_treat": {
+    "message": "一名球员明天痊愈"
+  },
+  "dialog_op_league_challenge": {
+    "message": "与 $1 约一场友谊赛"
+  },
+  "dialog_op_league_when": {
+    "message": "时间"
+  },
+  "dialog_op_league_day": {
+    "message": "第 $1 天"
+  },
+  "dialog_op_league_accept": {
+    "message": "接受一场友谊赛"
+  },
+  "dialog_op_league_decline": {
+    "message": "拒绝一场友谊赛"
+  },
+  "dialog_op_league_call_off": {
+    "message": "取消你发起的友谊赛"
+  },
+  "dialog_op_league_friendly": {
+    "message": "友谊赛"
+  },
+  "dialog_op_league_auto_pick": {
+    "message": "自动选出你的最佳阵容"
+  },
+  "dialog_op_league_training": {
+    "message": "设置你的球队训练"
+  },
+  "dialog_op_league_focus": {
+    "message": "重点"
+  },
+  "dialog_op_league_load": {
+    "message": "强度"
+  },
+  "dialog_op_league_focus_balanced": {
+    "message": "均衡"
+  },
+  "dialog_op_league_focus_finishing": {
+    "message": "射门"
+  },
+  "dialog_op_league_focus_passing": {
+    "message": "传球"
+  },
+  "dialog_op_league_focus_defending": {
+    "message": "防守"
+  },
+  "dialog_op_league_focus_physical": {
+    "message": "体能"
+  },
+  "dialog_op_league_focus_mind": {
+    "message": "阅读比赛"
+  },
+  "dialog_op_league_focus_keeping": {
+    "message": "守门"
+  },
+  "dialog_op_league_focus_set_pieces": {
+    "message": "定位球"
+  },
+  "dialog_op_league_focus_squad": {
+    "message": "与全队相同"
+  },
+  "dialog_op_league_load_light": {
+    "message": "轻松"
+  },
+  "dialog_op_league_load_normal": {
+    "message": "正常"
+  },
+  "dialog_op_league_load_hard": {
+    "message": "高强度"
+  },
+  "dialog_op_league_player_focus": {
+    "message": "设置一名球员的训练重点"
+  },
+  "dialog_op_league_player": {
+    "message": "球员"
+  },
+  "dialog_op_league_number": {
+    "message": "给一名球员分配球衣号码"
+  },
+  "dialog_op_league_shirt": {
+    "message": "球衣号码"
+  },
+  "dialog_op_league_bid": {
+    "message": "为一名球员出价"
+  },
+  "dialog_op_league_fee": {
+    "message": "转会费"
+  },
+  "dialog_op_league_coins": {
+    "message": "$1 金币"
+  },
+  "dialog_op_league_raise": {
+    "message": "提高你的出价"
+  },
+  "dialog_op_league_terms": {
+    "message": "向一名球员提供合同"
+  },
+  "dialog_op_league_wage": {
+    "message": "薪水"
+  },
+  "dialog_op_league_a_week": {
+    "message": "每周 $1 金币"
+  },
+  "dialog_op_league_length": {
+    "message": "合同"
+  },
+  "dialog_op_league_year": {
+    "message": "1 年"
+  },
+  "dialog_op_league_years": {
+    "message": "$1 年"
+  },
+  "dialog_op_league_status": {
+    "message": "阵容角色"
+  },
+  "dialog_op_league_status_star": {
+    "message": "核心"
+  },
+  "dialog_op_league_status_regular": {
+    "message": "主力"
+  },
+  "dialog_op_league_status_rotation": {
+    "message": "轮换"
+  },
+  "dialog_op_league_status_prospect": {
+    "message": "新秀"
+  },
+  "dialog_op_league_withdraw": {
+    "message": "撤回你的出价"
+  },
+  "dialog_op_league_counter": {
+    "message": "为你的一名球员要更高的价"
+  },
+  "dialog_op_league_accept_offer": {
+    "message": "接受对你一名球员的报价"
+  },
+  "dialog_op_league_refuse_offer": {
+    "message": "拒绝对你一名球员的报价"
+  },
+  "dialog_op_league_renew": {
+    "message": "与一名球员续约"
+  },
+  "dialog_op_league_list": {
+    "message": "将一名球员挂牌出售"
+  },
+  "dialog_op_league_unlist": {
+    "message": "将一名球员撤出转会名单"
+  },
+  "dialog_op_league_release": {
+    "message": "与一名球员解约"
+  },
+  "dialog_op_league_promise": {
+    "message": "答应一名球员的要求"
+  },
+  "dialog_op_league_promise_no": {
+    "message": "拒绝一名球员的要求"
+  },
+  "dialog_op_league_intake": {
+    "message": "决定青训新人"
+  },
+  "dialog_op_league_signed": {
+    "message": "签下"
+  },
+  "dialog_op_league_nobody": {
+    "message": "无人"
+  },
+  "dialog_op_league_build": {
+    "message": "开始建设"
+  },
+  "dialog_op_league_building": {
+    "message": "建筑"
+  },
+  "dialog_op_league_building_ground": {
+    "message": "球场"
+  },
+  "dialog_op_league_building_training": {
+    "message": "训练场"
+  },
+  "dialog_op_league_building_academy": {
+    "message": "青训营"
+  },
+  "dialog_op_league_building_medical": {
+    "message": "医疗中心"
+  },
+  "dialog_op_league_building_shop": {
+    "message": "俱乐部商店"
+  },
+  "dialog_op_league_building_analysis": {
+    "message": "分析室"
+  },
+  "dialog_op_league_treat": {
+    "message": "为一名球员支付快速治疗"
+  },
+  "dialog_op_league_look": {
+    "message": "更改你的球场外观"
+  },
+  "dialog_op_league_stand": {
+    "message": "主看台"
+  },
+  "dialog_op_league_stand_none": {
+    "message": "无名称"
+  },
+  "dialog_op_league_dress": {
+    "message": "更改你的俱乐部球衣和队徽"
+  },
+  "dialog_op_league_dress_own": {
+    "message": "恢复你的俱乐部原有的球衣和队徽"
   },
   "dialog_op_game_camp_mistral": {
     "message": "Mistral Shoals"

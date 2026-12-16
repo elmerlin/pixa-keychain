@@ -2091,6 +2091,9 @@
   "approval_pixfield": {
     "message": "Pixfield 比賽日"
   },
+  "approval_pixfield_league": {
+    "message": "Pixfield 聯賽操作"
+  },
   "dialog_op_place_update": {
     "message": "更新世界地圖上的作品"
   },
@@ -2213,6 +2216,270 @@
   },
   "dialog_op_field_job": {
     "message": "接受的職位"
+  },
+  "dialog_op_field_dress": {
+    "message": "更改俱樂部配色"
+  },
+  "dialog_op_league": {
+    "message": "聯賽"
+  },
+  "dialog_op_league_take": {
+    "message": "執掌 $1"
+  },
+  "dialog_op_league_name": {
+    "message": "給你的俱樂部取名"
+  },
+  "dialog_op_league_club_name": {
+    "message": "名稱"
+  },
+  "dialog_op_league_short": {
+    "message": "簡稱"
+  },
+  "dialog_op_league_code": {
+    "message": "代碼"
+  },
+  "dialog_op_league_ground": {
+    "message": "球場"
+  },
+  "dialog_op_league_sheet": {
+    "message": "提交你的陣容"
+  },
+  "dialog_op_league_shape": {
+    "message": "陣型"
+  },
+  "dialog_op_league_shape_value": {
+    "message": "有球時 $1，無球時 $2"
+  },
+  "dialog_op_league_captain": {
+    "message": "隊長"
+  },
+  "dialog_op_league_bench": {
+    "message": "替補"
+  },
+  "dialog_op_league_leave": {
+    "message": "離開你的俱樂部"
+  },
+  "dialog_op_league_use": {
+    "message": "使用你已購買的項目"
+  },
+  "dialog_op_league_what": {
+    "message": "項目"
+  },
+  "dialog_op_league_use_session": {
+    "message": "本週額外一次訓練"
+  },
+  "dialog_op_league_use_rush": {
+    "message": "建設明天完工"
+  },
+  "dialog_op_league_use_treat": {
+    "message": "一名球員明天痊癒"
+  },
+  "dialog_op_league_challenge": {
+    "message": "與 $1 約一場友誼賽"
+  },
+  "dialog_op_league_when": {
+    "message": "時間"
+  },
+  "dialog_op_league_day": {
+    "message": "第 $1 天"
+  },
+  "dialog_op_league_accept": {
+    "message": "接受一場友誼賽"
+  },
+  "dialog_op_league_decline": {
+    "message": "拒絕一場友誼賽"
+  },
+  "dialog_op_league_call_off": {
+    "message": "取消你發起的友誼賽"
+  },
+  "dialog_op_league_friendly": {
+    "message": "友誼賽"
+  },
+  "dialog_op_league_auto_pick": {
+    "message": "自動選出你的最佳陣容"
+  },
+  "dialog_op_league_training": {
+    "message": "設定你的球隊訓練"
+  },
+  "dialog_op_league_focus": {
+    "message": "重點"
+  },
+  "dialog_op_league_load": {
+    "message": "強度"
+  },
+  "dialog_op_league_focus_balanced": {
+    "message": "均衡"
+  },
+  "dialog_op_league_focus_finishing": {
+    "message": "射門"
+  },
+  "dialog_op_league_focus_passing": {
+    "message": "傳球"
+  },
+  "dialog_op_league_focus_defending": {
+    "message": "防守"
+  },
+  "dialog_op_league_focus_physical": {
+    "message": "體能"
+  },
+  "dialog_op_league_focus_mind": {
+    "message": "閱讀比賽"
+  },
+  "dialog_op_league_focus_keeping": {
+    "message": "守門"
+  },
+  "dialog_op_league_focus_set_pieces": {
+    "message": "定位球"
+  },
+  "dialog_op_league_focus_squad": {
+    "message": "與全隊相同"
+  },
+  "dialog_op_league_load_light": {
+    "message": "輕鬆"
+  },
+  "dialog_op_league_load_normal": {
+    "message": "正常"
+  },
+  "dialog_op_league_load_hard": {
+    "message": "高強度"
+  },
+  "dialog_op_league_player_focus": {
+    "message": "設定一名球員的訓練重點"
+  },
+  "dialog_op_league_player": {
+    "message": "球員"
+  },
+  "dialog_op_league_number": {
+    "message": "給一名球員分配球衣號碼"
+  },
+  "dialog_op_league_shirt": {
+    "message": "球衣號碼"
+  },
+  "dialog_op_league_bid": {
+    "message": "為一名球員出價"
+  },
+  "dialog_op_league_fee": {
+    "message": "轉會費"
+  },
+  "dialog_op_league_coins": {
+    "message": "$1 金幣"
+  },
+  "dialog_op_league_raise": {
+    "message": "提高你的出價"
+  },
+  "dialog_op_league_terms": {
+    "message": "向一名球員提供合約"
+  },
+  "dialog_op_league_wage": {
+    "message": "薪水"
+  },
+  "dialog_op_league_a_week": {
+    "message": "每週 $1 金幣"
+  },
+  "dialog_op_league_length": {
+    "message": "合約"
+  },
+  "dialog_op_league_year": {
+    "message": "1 年"
+  },
+  "dialog_op_league_years": {
+    "message": "$1 年"
+  },
+  "dialog_op_league_status": {
+    "message": "陣容角色"
+  },
+  "dialog_op_league_status_star": {
+    "message": "核心"
+  },
+  "dialog_op_league_status_regular": {
+    "message": "主力"
+  },
+  "dialog_op_league_status_rotation": {
+    "message": "輪換"
+  },
+  "dialog_op_league_status_prospect": {
+    "message": "新秀"
+  },
+  "dialog_op_league_withdraw": {
+    "message": "撤回你的出價"
+  },
+  "dialog_op_league_counter": {
+    "message": "為你的一名球員要更高的價"
+  },
+  "dialog_op_league_accept_offer": {
+    "message": "接受對你一名球員的報價"
+  },
+  "dialog_op_league_refuse_offer": {
+    "message": "拒絕對你一名球員的報價"
+  },
+  "dialog_op_league_renew": {
+    "message": "與一名球員續約"
+  },
+  "dialog_op_league_list": {
+    "message": "將一名球員掛牌出售"
+  },
+  "dialog_op_league_unlist": {
+    "message": "將一名球員撤出轉會名單"
+  },
+  "dialog_op_league_release": {
+    "message": "與一名球員解約"
+  },
+  "dialog_op_league_promise": {
+    "message": "答應一名球員的要求"
+  },
+  "dialog_op_league_promise_no": {
+    "message": "拒絕一名球員的要求"
+  },
+  "dialog_op_league_intake": {
+    "message": "決定青訓新人"
+  },
+  "dialog_op_league_signed": {
+    "message": "簽下"
+  },
+  "dialog_op_league_nobody": {
+    "message": "無人"
+  },
+  "dialog_op_league_build": {
+    "message": "開始建設"
+  },
+  "dialog_op_league_building": {
+    "message": "建築"
+  },
+  "dialog_op_league_building_ground": {
+    "message": "球場"
+  },
+  "dialog_op_league_building_training": {
+    "message": "訓練場"
+  },
+  "dialog_op_league_building_academy": {
+    "message": "青訓營"
+  },
+  "dialog_op_league_building_medical": {
+    "message": "醫療中心"
+  },
+  "dialog_op_league_building_shop": {
+    "message": "俱樂部商店"
+  },
+  "dialog_op_league_building_analysis": {
+    "message": "分析室"
+  },
+  "dialog_op_league_treat": {
+    "message": "為一名球員支付快速治療"
+  },
+  "dialog_op_league_look": {
+    "message": "更改你的球場外觀"
+  },
+  "dialog_op_league_stand": {
+    "message": "主看台"
+  },
+  "dialog_op_league_stand_none": {
+    "message": "無名稱"
+  },
+  "dialog_op_league_dress": {
+    "message": "更改你的俱樂部球衣和隊徽"
+  },
+  "dialog_op_league_dress_own": {
+    "message": "恢復你的俱樂部原有的球衣和隊徽"
   },
   "dialog_op_game_camp_mistral": {
     "message": "Mistral Shoals"

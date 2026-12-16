@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.4
+
+- **Pixfield's shared leagues can be approved once.** Each move a manager makes in a league now says what it does:
+  taking charge of a club, naming it, handing in the team, leaving, a bid, an answer to an offer, a contract, training,
+  a building, the ground's look, the kits and crest, something paid for being used, and arranging, accepting, turning
+  down or calling off a friendly, with the club, the player, the fee or the day it's about. It used to show the raw
+  data and ask every time.
+- A Pixfield match day that changes the club's kits and crest now reads too, where it used to show the raw data.
+
 ## 0.2.3
 
 - **Pixa's NFTs can be signed.** From Pixa's hardfork 31, a post can be minted as numbered copies and each copy offered,

@@ -1270,6 +1270,40 @@ describe('saved approvals', () => {
     expect(approvalFor({ ...(custom as object), json: unread } as never)).toBeNull();
   });
 
+  it('can save a Pixfield league move, and that covers nothing but league moves', () => {
+    const leagueMove = (json: string, by = 'alice') => [
+      'custom_json',
+      { id: 'pixtopia.league', required_auths: [], required_posting_auths: [by], json },
+    ];
+    const take = JSON.stringify({ v: 1, l: 7, k: 'take', club: 'lotus-lake' });
+    const bid = JSON.stringify({ v: 1, l: 7, k: 'do', o: { kind: 'bid', player: 'carol', fee: 477000 } });
+    const approval = approvalFor(signTx([leagueMove(take)]))!;
+    expect(approval).toBe('signTx:custom_json/pixtopia.league');
+    expect(approvalWords(approval)).toBe('approval_pixfield_league');
+    expect(isWhitelisted(saved(approval), signTx([leagueMove(take)]), 'site.test', rpc)).toBe(true);
+    // Any league move is the same kind of request.
+    expect(approvalFor(signTx([leagueMove(bid)]))).toBe(approval);
+    expect(isWhitelisted(saved(approval), signTx([leagueMove(bid)]), 'site.test', rpc)).toBe(true);
+    expect(isWhitelisted(saved(approval), signTx([leagueMove(take), follow]), 'site.test', rpc)).toBe(false);
+    expect(isWhitelisted(saved(approval), signTx([leagueMove(take), vote]), 'site.test', rpc)).toBe(false);
+    // League moves and match days are approved apart.
+    expect(isWhitelisted(saved('signTx:custom_json/pixtopia.field'), signTx([leagueMove(take)]), 'site.test', rpc)).toBe(false);
+    expect(isWhitelisted(saved('signTx:custom_json/pixtopia.game'), signTx([leagueMove(take)]), 'site.test', rpc)).toBe(false);
+    // What doesn't read is never covered, nor someone else's move.
+    const unread = JSON.stringify({ v: 1, l: 7, k: 'buy', item: 'session', paid: 10000 });
+    expect(approvalFor(signTx([leagueMove(unread)]))).toBeNull();
+    expect(isWhitelisted(saved(approval), signTx([leagueMove(unread)]), 'site.test', rpc)).toBe(false);
+    expect(approvalFor(signTx([leagueMove(take, 'bob')]))).toBeNull();
+    const custom = { type: KeychainRequestTypes.custom, username: 'alice', method: 'Posting', id: 'pixtopia.league', json: take } as never;
+    expect(approvalFor(custom)).toBe('custom:pixtopia.league');
+    expect(approvalWords('custom:pixtopia.league')).toBe('approval_pixfield_league');
+    expect(isWhitelisted(saved('custom:pixtopia.league'), custom, 'site.test', rpc)).toBe(true);
+    expect(approvalFor({ ...(custom as object), json: unread } as never)).toBeNull();
+    expect(isWhitelisted(saved('custom:pixtopia.league'), { ...(custom as object), json: unread } as never, 'site.test', rpc)).toBe(false);
+    // Only ever with the posting key.
+    expect(approvalFor({ ...(custom as object), method: 'Active' } as never)).toBeNull();
+  });
+
   it('keeps one custom_json apart from another', () => {
     const custom = (id: string, json = '{}') =>
       ({

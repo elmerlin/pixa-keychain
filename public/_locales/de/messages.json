@@ -3052,6 +3052,9 @@
   "approval_pixfield": {
     "message": "Pixfield-Spieltage"
   },
+  "approval_pixfield_league": {
+    "message": "Züge in Pixfield-Ligen"
+  },
   "dialog_op_place_update": {
     "message": "Deine Werke auf der Weltkarte aktualisieren"
   },
@@ -3174,6 +3177,270 @@
   },
   "dialog_op_field_job": {
     "message": "Angenommener Job"
+  },
+  "dialog_op_field_dress": {
+    "message": "Vereinsfarben geändert"
+  },
+  "dialog_op_league": {
+    "message": "Liga"
+  },
+  "dialog_op_league_take": {
+    "message": "$1 übernehmen"
+  },
+  "dialog_op_league_name": {
+    "message": "Deinem Verein einen Namen geben"
+  },
+  "dialog_op_league_club_name": {
+    "message": "Name"
+  },
+  "dialog_op_league_short": {
+    "message": "Kurzname"
+  },
+  "dialog_op_league_code": {
+    "message": "Kürzel"
+  },
+  "dialog_op_league_ground": {
+    "message": "Stadion"
+  },
+  "dialog_op_league_sheet": {
+    "message": "Deine Elf abgeben"
+  },
+  "dialog_op_league_shape": {
+    "message": "Formation"
+  },
+  "dialog_op_league_shape_value": {
+    "message": "$1 mit Ball, $2 ohne Ball"
+  },
+  "dialog_op_league_captain": {
+    "message": "Kapitän"
+  },
+  "dialog_op_league_bench": {
+    "message": "Auswechselspieler"
+  },
+  "dialog_op_league_leave": {
+    "message": "Deinen Verein verlassen"
+  },
+  "dialog_op_league_use": {
+    "message": "Etwas Bezahltes einsetzen"
+  },
+  "dialog_op_league_what": {
+    "message": "Was"
+  },
+  "dialog_op_league_use_session": {
+    "message": "Eine zusätzliche Trainingseinheit diese Woche"
+  },
+  "dialog_op_league_use_rush": {
+    "message": "Dein Bau morgen fertig"
+  },
+  "dialog_op_league_use_treat": {
+    "message": "Ein Spieler morgen wieder fit"
+  },
+  "dialog_op_league_challenge": {
+    "message": "Ein Testspiel gegen $1 vereinbaren"
+  },
+  "dialog_op_league_when": {
+    "message": "Wann"
+  },
+  "dialog_op_league_day": {
+    "message": "Tag $1"
+  },
+  "dialog_op_league_accept": {
+    "message": "Ein Testspiel annehmen"
+  },
+  "dialog_op_league_decline": {
+    "message": "Ein Testspiel ablehnen"
+  },
+  "dialog_op_league_call_off": {
+    "message": "Ein Testspiel absagen, das du angefragt hast"
+  },
+  "dialog_op_league_friendly": {
+    "message": "Testspiel"
+  },
+  "dialog_op_league_auto_pick": {
+    "message": "Deine beste Elf automatisch aufstellen"
+  },
+  "dialog_op_league_training": {
+    "message": "Das Training deines Kaders festlegen"
+  },
+  "dialog_op_league_focus": {
+    "message": "Schwerpunkt"
+  },
+  "dialog_op_league_load": {
+    "message": "Intensität"
+  },
+  "dialog_op_league_focus_balanced": {
+    "message": "Ausgewogen"
+  },
+  "dialog_op_league_focus_finishing": {
+    "message": "Abschluss"
+  },
+  "dialog_op_league_focus_passing": {
+    "message": "Passspiel"
+  },
+  "dialog_op_league_focus_defending": {
+    "message": "Verteidigung"
+  },
+  "dialog_op_league_focus_physical": {
+    "message": "Fitness"
+  },
+  "dialog_op_league_focus_mind": {
+    "message": "Spielverständnis"
+  },
+  "dialog_op_league_focus_keeping": {
+    "message": "Torwarttraining"
+  },
+  "dialog_op_league_focus_set_pieces": {
+    "message": "Standards"
+  },
+  "dialog_op_league_focus_squad": {
+    "message": "Wie der Kader"
+  },
+  "dialog_op_league_load_light": {
+    "message": "Locker"
+  },
+  "dialog_op_league_load_normal": {
+    "message": "Normal"
+  },
+  "dialog_op_league_load_hard": {
+    "message": "Hart"
+  },
+  "dialog_op_league_player_focus": {
+    "message": "Den Trainingsschwerpunkt eines Spielers festlegen"
+  },
+  "dialog_op_league_player": {
+    "message": "Spieler"
+  },
+  "dialog_op_league_number": {
+    "message": "Einem Spieler eine Rückennummer geben"
+  },
+  "dialog_op_league_shirt": {
+    "message": "Rückennummer"
+  },
+  "dialog_op_league_bid": {
+    "message": "Für einen Spieler bieten"
+  },
+  "dialog_op_league_fee": {
+    "message": "Ablöse"
+  },
+  "dialog_op_league_coins": {
+    "message": "$1 Münzen"
+  },
+  "dialog_op_league_raise": {
+    "message": "Dein Angebot erhöhen"
+  },
+  "dialog_op_league_terms": {
+    "message": "Einem Spieler einen Vertrag anbieten"
+  },
+  "dialog_op_league_wage": {
+    "message": "Gehalt"
+  },
+  "dialog_op_league_a_week": {
+    "message": "$1 Münzen pro Woche"
+  },
+  "dialog_op_league_length": {
+    "message": "Vertrag"
+  },
+  "dialog_op_league_year": {
+    "message": "1 Jahr"
+  },
+  "dialog_op_league_years": {
+    "message": "$1 Jahre"
+  },
+  "dialog_op_league_status": {
+    "message": "Rolle im Kader"
+  },
+  "dialog_op_league_status_star": {
+    "message": "Star"
+  },
+  "dialog_op_league_status_regular": {
+    "message": "Stammspieler"
+  },
+  "dialog_op_league_status_rotation": {
+    "message": "Rotation"
+  },
+  "dialog_op_league_status_prospect": {
+    "message": "Talent"
+  },
+  "dialog_op_league_withdraw": {
+    "message": "Dein Angebot zurückziehen"
+  },
+  "dialog_op_league_counter": {
+    "message": "Mehr für einen deiner Spieler verlangen"
+  },
+  "dialog_op_league_accept_offer": {
+    "message": "Ein Angebot für einen deiner Spieler annehmen"
+  },
+  "dialog_op_league_refuse_offer": {
+    "message": "Ein Angebot für einen deiner Spieler ablehnen"
+  },
+  "dialog_op_league_renew": {
+    "message": "Den Vertrag eines Spielers verlängern"
+  },
+  "dialog_op_league_list": {
+    "message": "Einen Spieler auf die Transferliste setzen"
+  },
+  "dialog_op_league_unlist": {
+    "message": "Einen Spieler von der Transferliste nehmen"
+  },
+  "dialog_op_league_release": {
+    "message": "Einen Spieler freistellen"
+  },
+  "dialog_op_league_promise": {
+    "message": "Einem Spieler versprechen, worum er gebeten hat"
+  },
+  "dialog_op_league_promise_no": {
+    "message": "Die Bitte eines Spielers ablehnen"
+  },
+  "dialog_op_league_intake": {
+    "message": "Über den Jugendjahrgang entscheiden"
+  },
+  "dialog_op_league_signed": {
+    "message": "Verpflichtet"
+  },
+  "dialog_op_league_nobody": {
+    "message": "Niemand"
+  },
+  "dialog_op_league_build": {
+    "message": "Einen Bau beginnen"
+  },
+  "dialog_op_league_building": {
+    "message": "Gebäude"
+  },
+  "dialog_op_league_building_ground": {
+    "message": "Das Stadion"
+  },
+  "dialog_op_league_building_training": {
+    "message": "Trainingsgelände"
+  },
+  "dialog_op_league_building_academy": {
+    "message": "Akademie"
+  },
+  "dialog_op_league_building_medical": {
+    "message": "Medizinzentrum"
+  },
+  "dialog_op_league_building_shop": {
+    "message": "Fanshop"
+  },
+  "dialog_op_league_building_analysis": {
+    "message": "Analyseraum"
+  },
+  "dialog_op_league_treat": {
+    "message": "Eine Express-Behandlung für einen Spieler bezahlen"
+  },
+  "dialog_op_league_look": {
+    "message": "Das Aussehen deines Stadions ändern"
+  },
+  "dialog_op_league_stand": {
+    "message": "Haupttribüne"
+  },
+  "dialog_op_league_stand_none": {
+    "message": "Kein Name"
+  },
+  "dialog_op_league_dress": {
+    "message": "Trikots und Wappen deines Vereins ändern"
+  },
+  "dialog_op_league_dress_own": {
+    "message": "Zu den eigenen Trikots und dem Wappen deines Vereins zurückkehren"
   },
   "dialog_op_game_camp_mistral": {
     "message": "Mistral Shoals"

@@ -4243,6 +4243,10 @@
     "message": "Pixfield match days",
     "description": "What a saved approval lets a site do. Pixfield is a game's name"
   },
+  "approval_pixfield_league": {
+    "message": "Pixfield league moves",
+    "description": "What a saved approval lets a site do. Pixfield is a game's name"
+  },
   "dialog_op_place_update": {
     "message": "Update your pieces on the world map"
   },
@@ -4365,6 +4369,300 @@
   },
   "dialog_op_field_job": {
     "message": "Job taken"
+  },
+  "dialog_op_field_dress": {
+    "message": "Club colours changed"
+  },
+  "dialog_op_league": {
+    "message": "League",
+    "description": "A Pixfield league, by its number"
+  },
+  "dialog_op_league_take": {
+    "message": "Take charge of $1",
+    "description": "$1 is a football club's name"
+  },
+  "dialog_op_league_name": {
+    "message": "Name your club"
+  },
+  "dialog_op_league_club_name": {
+    "message": "Name"
+  },
+  "dialog_op_league_short": {
+    "message": "Short name"
+  },
+  "dialog_op_league_code": {
+    "message": "Code",
+    "description": "A club's three-letter code on the scoreboard"
+  },
+  "dialog_op_league_ground": {
+    "message": "Ground",
+    "description": "The name of a club's stadium"
+  },
+  "dialog_op_league_sheet": {
+    "message": "Hand in your team"
+  },
+  "dialog_op_league_shape": {
+    "message": "Shape",
+    "description": "A football formation"
+  },
+  "dialog_op_league_shape_value": {
+    "message": "$1 with the ball, $2 without it",
+    "description": "$1 and $2 are football formations, like 4-3-3"
+  },
+  "dialog_op_league_captain": {
+    "message": "Captain"
+  },
+  "dialog_op_league_bench": {
+    "message": "Substitutes",
+    "description": "How many substitutes are on the bench"
+  },
+  "dialog_op_league_leave": {
+    "message": "Leave your club"
+  },
+  "dialog_op_league_use": {
+    "message": "Use something you paid for"
+  },
+  "dialog_op_league_what": {
+    "message": "What"
+  },
+  "dialog_op_league_use_session": {
+    "message": "An extra training session this week"
+  },
+  "dialog_op_league_use_rush": {
+    "message": "Your building finished tomorrow"
+  },
+  "dialog_op_league_use_treat": {
+    "message": "A player fit tomorrow"
+  },
+  "dialog_op_league_challenge": {
+    "message": "Arrange a friendly with $1",
+    "description": "$1 is a football club's name"
+  },
+  "dialog_op_league_when": {
+    "message": "When"
+  },
+  "dialog_op_league_day": {
+    "message": "Day $1",
+    "description": "A day of the league's own calendar, counted from its first"
+  },
+  "dialog_op_league_accept": {
+    "message": "Accept a friendly"
+  },
+  "dialog_op_league_decline": {
+    "message": "Turn down a friendly"
+  },
+  "dialog_op_league_call_off": {
+    "message": "Call off a friendly you asked for"
+  },
+  "dialog_op_league_friendly": {
+    "message": "Friendly"
+  },
+  "dialog_op_league_auto_pick": {
+    "message": "Have your best team picked"
+  },
+  "dialog_op_league_training": {
+    "message": "Set your squad's training"
+  },
+  "dialog_op_league_focus": {
+    "message": "Focus",
+    "description": "What training works on"
+  },
+  "dialog_op_league_load": {
+    "message": "Intensity",
+    "description": "How hard the squad trains"
+  },
+  "dialog_op_league_focus_balanced": {
+    "message": "Balanced"
+  },
+  "dialog_op_league_focus_finishing": {
+    "message": "Finishing"
+  },
+  "dialog_op_league_focus_passing": {
+    "message": "Passing"
+  },
+  "dialog_op_league_focus_defending": {
+    "message": "Defending"
+  },
+  "dialog_op_league_focus_physical": {
+    "message": "Fitness",
+    "description": "What the squad works on in training: pace, stamina, strength"
+  },
+  "dialog_op_league_focus_mind": {
+    "message": "Reading the game"
+  },
+  "dialog_op_league_focus_keeping": {
+    "message": "Goalkeeping"
+  },
+  "dialog_op_league_focus_set_pieces": {
+    "message": "Set pieces"
+  },
+  "dialog_op_league_focus_squad": {
+    "message": "The same as the squad",
+    "description": "A player's training focus taken off, so they train as the squad does"
+  },
+  "dialog_op_league_load_light": {
+    "message": "Light",
+    "description": "A week of training: easy on the legs"
+  },
+  "dialog_op_league_load_normal": {
+    "message": "Normal",
+    "description": "A week of training"
+  },
+  "dialog_op_league_load_hard": {
+    "message": "Hard",
+    "description": "A week of training: tough on the legs"
+  },
+  "dialog_op_league_player_focus": {
+    "message": "Set a player's training focus"
+  },
+  "dialog_op_league_player": {
+    "message": "Player"
+  },
+  "dialog_op_league_number": {
+    "message": "Give a player a shirt number"
+  },
+  "dialog_op_league_shirt": {
+    "message": "Shirt number"
+  },
+  "dialog_op_league_bid": {
+    "message": "Bid for a player"
+  },
+  "dialog_op_league_fee": {
+    "message": "Fee",
+    "description": "A transfer fee"
+  },
+  "dialog_op_league_coins": {
+    "message": "$1 coins",
+    "description": "$1 is an amount of the game's own coins, which are only the game's"
+  },
+  "dialog_op_league_raise": {
+    "message": "Raise your bid"
+  },
+  "dialog_op_league_terms": {
+    "message": "Offer a player a contract"
+  },
+  "dialog_op_league_wage": {
+    "message": "Wage"
+  },
+  "dialog_op_league_a_week": {
+    "message": "$1 coins a week",
+    "description": "$1 is an amount of the game's own coins"
+  },
+  "dialog_op_league_length": {
+    "message": "Contract",
+    "description": "How long a player's contract runs"
+  },
+  "dialog_op_league_year": {
+    "message": "1 year"
+  },
+  "dialog_op_league_years": {
+    "message": "$1 years"
+  },
+  "dialog_op_league_status": {
+    "message": "Place in the squad",
+    "description": "A player's place in the squad: star, regular, rotation or prospect"
+  },
+  "dialog_op_league_status_star": {
+    "message": "Star",
+    "description": "A player's place in the squad"
+  },
+  "dialog_op_league_status_regular": {
+    "message": "Regular",
+    "description": "A player's place in the squad"
+  },
+  "dialog_op_league_status_rotation": {
+    "message": "Rotation",
+    "description": "A player's place in the squad"
+  },
+  "dialog_op_league_status_prospect": {
+    "message": "Prospect",
+    "description": "A player's place in the squad"
+  },
+  "dialog_op_league_withdraw": {
+    "message": "Withdraw your bid"
+  },
+  "dialog_op_league_counter": {
+    "message": "Ask more for one of your players"
+  },
+  "dialog_op_league_accept_offer": {
+    "message": "Accept an offer for one of your players"
+  },
+  "dialog_op_league_refuse_offer": {
+    "message": "Turn down an offer for one of your players"
+  },
+  "dialog_op_league_renew": {
+    "message": "Renew a player's contract"
+  },
+  "dialog_op_league_list": {
+    "message": "Put a player on the transfer list"
+  },
+  "dialog_op_league_unlist": {
+    "message": "Take a player off the transfer list"
+  },
+  "dialog_op_league_release": {
+    "message": "Release a player"
+  },
+  "dialog_op_league_promise": {
+    "message": "Promise a player what they asked for"
+  },
+  "dialog_op_league_promise_no": {
+    "message": "Turn down what a player asked for"
+  },
+  "dialog_op_league_intake": {
+    "message": "Answer the youth intake"
+  },
+  "dialog_op_league_signed": {
+    "message": "Signed",
+    "description": "The youngsters signed from the youth intake"
+  },
+  "dialog_op_league_nobody": {
+    "message": "Nobody"
+  },
+  "dialog_op_league_build": {
+    "message": "Start building"
+  },
+  "dialog_op_league_building": {
+    "message": "Building"
+  },
+  "dialog_op_league_building_ground": {
+    "message": "The ground",
+    "description": "The stadium, as a building a club can make bigger"
+  },
+  "dialog_op_league_building_training": {
+    "message": "Training ground"
+  },
+  "dialog_op_league_building_academy": {
+    "message": "Academy"
+  },
+  "dialog_op_league_building_medical": {
+    "message": "Medical centre"
+  },
+  "dialog_op_league_building_shop": {
+    "message": "Club shop"
+  },
+  "dialog_op_league_building_analysis": {
+    "message": "Analysis room"
+  },
+  "dialog_op_league_treat": {
+    "message": "Pay for a player's express treatment",
+    "description": "Express treatment gets an injured player back sooner, paid from the club's coins"
+  },
+  "dialog_op_league_look": {
+    "message": "Change how your ground looks"
+  },
+  "dialog_op_league_stand": {
+    "message": "Main stand",
+    "description": "The name of the ground's main stand"
+  },
+  "dialog_op_league_stand_none": {
+    "message": "No name",
+    "description": "The main stand is given no name"
+  },
+  "dialog_op_league_dress": {
+    "message": "Change your club's kits and crest"
+  },
+  "dialog_op_league_dress_own": {
+    "message": "Go back to your club's own kits and crest"
   },
   "dialog_op_game_camp_mistral": {
     "message": "Mistral Shoals"

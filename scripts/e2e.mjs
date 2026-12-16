@@ -1292,6 +1292,22 @@ const run = async () => {
         ]),
         'Record a match day in Pixfield',
       ],
+      // And a move in a shared Pixfield league: a friendly arranged with a club nobody manages.
+      [
+        'dialog-pixfield-league',
+        signTx([
+          [
+            'custom_json',
+            {
+              required_auths: [],
+              required_posting_auths: [ACCOUNT],
+              id: 'pixtopia.league',
+              json: JSON.stringify({ v: 1, l: 1, k: 'challenge', club: 'atletico-monteverde', day: 37 }),
+            },
+          ],
+        ]),
+        'Arrange a friendly with Atlético Monteverde',
+      ],
       // Pixa's NFTs, from hardfork 31, as Pixtopia sends them: by the active key, never approved for later.
       [
         'dialog-nft-mint',
