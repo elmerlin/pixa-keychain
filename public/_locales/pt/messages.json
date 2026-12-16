@@ -3594,5 +3594,56 @@
   },
   "dialog_op_game_cloudships": {
     "message": "Naves das nuvens"
+  },
+  "dialog_op_nft_mint": {
+    "message": "Cunhar esta publicação como NFT"
+  },
+  "dialog_op_nft_copies": {
+    "message": "Cópias"
+  },
+  "dialog_op_nft_royalty": {
+    "message": "Royalty de revenda"
+  },
+  "dialog_op_nft_license": {
+    "message": "Licença"
+  },
+  "dialog_op_nft_burned": {
+    "message": "$1, queimados"
+  },
+  "dialog_op_nft_mint_warning": {
+    "message": "Depois de cunhada, esta publicação nunca mais poderá ser editada nem apagada."
+  },
+  "dialog_op_nft_offer": {
+    "message": "Colocar uma cópia de NFT à venda por $1"
+  },
+  "dialog_op_nft_offer_reserve": {
+    "message": "Colocar as cópias do seu NFT à venda por $1 cada"
+  },
+  "dialog_op_nft_copy": {
+    "message": "Cópia"
+  },
+  "dialog_op_nft_reserve": {
+    "message": "Sua reserva, uma de cada vez"
+  },
+  "dialog_op_nft_next": {
+    "message": "A próxima da reserva"
+  },
+  "dialog_op_nft_ends": {
+    "message": "A oferta termina"
+  },
+  "dialog_op_nft_withdraw": {
+    "message": "Retirar uma oferta de NFT"
+  },
+  "dialog_op_nft_buy": {
+    "message": "Comprar uma cópia de NFT por $1"
+  },
+  "dialog_op_nft_give": {
+    "message": "Dar uma cópia de NFT"
+  },
+  "dialog_op_nft_burn": {
+    "message": "Queimar uma cópia de NFT"
+  },
+  "dialog_op_nft_burn_warning": {
+    "message": "Uma cópia queimada desaparece para sempre."
   }
 }

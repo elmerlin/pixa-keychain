@@ -758,5 +758,146 @@
       }
     ],
     "hex": "010002000000000e0e6b0123000108706978746f7069610000017802abcd0000"
+  },
+  "nft/mint": {
+    "operation": [
+      "nft",
+      {
+        "account": "pixtopia",
+        "action": [
+          0,
+          {
+            "permlink": "p-1",
+            "editions": 25,
+            "royalty": 500,
+            "license": "Anyone may share it with credit. ✓",
+            "fee": "25.000 PXS",
+            "extensions": []
+          }
+        ],
+        "extensions": []
+      }
+    ],
+    "hex": "010002000000000e0e6b012508706978746f7069610003702d311900f40124416e796f6e65206d61792073686172652069742077697468206372656469742e20e29c93a861000000000000035058530000000000000000"
+  },
+  "nft/list": {
+    "operation": [
+      "nft",
+      {
+        "account": "pixtopia",
+        "action": [
+          1,
+          {
+            "author": "pixa.team",
+            "permlink": "p-1",
+            "edition": 3,
+            "price": "2.500 PXS",
+            "extensions": []
+          }
+        ],
+        "extensions": []
+      }
+    ],
+    "hex": "010002000000000e0e6b012508706978746f7069610109706978612e7465616d03702d310300c4090000000000000350585300000000ffffffff00000000"
+  },
+  "nft/list-until": {
+    "operation": [
+      "nft",
+      {
+        "account": "pixtopia",
+        "action": [
+          1,
+          {
+            "author": "pixtopia",
+            "permlink": "p-1",
+            "edition": 0,
+            "price": "10.000 PXS",
+            "expiration": "2027-01-01T00:00:00",
+            "extensions": []
+          }
+        ],
+        "extensions": []
+      }
+    ],
+    "hex": "010002000000000e0e6b012508706978746f7069610108706978746f70696103702d3100001027000000000000035058530000000080ec366b00000000"
+  },
+  "nft/unlist": {
+    "operation": [
+      "nft",
+      {
+        "account": "pixtopia",
+        "action": [
+          2,
+          {
+            "author": "pixtopia",
+            "permlink": "p-1",
+            "edition": 0,
+            "extensions": []
+          }
+        ],
+        "extensions": []
+      }
+    ],
+    "hex": "010002000000000e0e6b012508706978746f7069610208706978746f70696103702d31000000000000"
+  },
+  "nft/buy": {
+    "operation": [
+      "nft",
+      {
+        "account": "pixtopia",
+        "action": [
+          3,
+          {
+            "author": "pixa.team",
+            "permlink": "p-1",
+            "edition": 0,
+            "price": "10.000 PXS",
+            "extensions": []
+          }
+        ],
+        "extensions": []
+      }
+    ],
+    "hex": "010002000000000e0e6b012508706978746f7069610309706978612e7465616d03702d3100001027000000000000035058530000000000000000"
+  },
+  "nft/transfer": {
+    "operation": [
+      "nft",
+      {
+        "account": "pixtopia",
+        "action": [
+          4,
+          {
+            "author": "pixa.team",
+            "permlink": "p-1",
+            "edition": 12,
+            "to": "pixa.fund",
+            "extensions": []
+          }
+        ],
+        "extensions": []
+      }
+    ],
+    "hex": "010002000000000e0e6b012508706978746f7069610409706978612e7465616d03702d310c0009706978612e66756e6400000000"
+  },
+  "nft/by-name": {
+    "operation": [
+      "nft",
+      {
+        "account": "pixtopia",
+        "action": [
+          "nft_buy",
+          {
+            "author": "pixa.team",
+            "permlink": "p-1",
+            "edition": 7,
+            "price": "0.001 PXS",
+            "extensions": []
+          }
+        ],
+        "extensions": []
+      }
+    ],
+    "hex": "010002000000000e0e6b012508706978746f7069610309706978612e7465616d03702d3107000100000000000000035058530000000000000000"
   }
 }

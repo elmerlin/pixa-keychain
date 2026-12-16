@@ -1782,6 +1782,172 @@ const createAccount = (v: Fields, fee?: string): Described => {
   };
 };
 
+// Native NFTs, from Pixa's hardfork 31: one operation, whose action is named by its number in the node's
+// order (as Pixtopia sends it) or by the node's own name. Read as strictly as the node checks it.
+const NFT_ACTIONS = ['nft_mint', 'nft_list', 'nft_unlist', 'nft_buy', 'nft_transfer'];
+const NFT_EDITIONS = 10000;
+const NFT_ROYALTY = 2500;
+const NFT_LICENSE_BYTES = 72 * 1024;
+const NFT_PERMLINK_BYTES = 256;
+const NFT_NEVER = '2106-02-07T06:28:15';
+const PXS = /^\d+\.\d{3} PXS$/;
+const CHAIN_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/;
+
+const utf8Bytes = (text: string) => {
+  let bytes = 0;
+  for (const character of text) {
+    const code = character.codePointAt(0)!;
+    bytes += code < 0x80 ? 1 : code < 0x800 ? 2 : code < 0x10000 ? 3 : 4;
+  }
+  return bytes;
+};
+const pxsPrice = (value: unknown) => {
+  const price = matching(PXS, value);
+  if (isZero(price)) throw new Unreadable();
+  return price;
+};
+const nftPermlink = (value: unknown) => {
+  const text = string(value);
+  if (!text || utf8Bytes(text) > NFT_PERMLINK_BYTES) throw new Unreadable();
+  return text;
+};
+// A time as the node writes one, from 1970 to the largest it has.
+const chainTime = (value: unknown) => {
+  const text = matching(CHAIN_TIME, value);
+  const seconds = Date.parse(`${text}Z`) / 1000;
+  if (
+    !Number.isInteger(seconds) ||
+    seconds < 0 ||
+    seconds > 0xffffffff ||
+    new Date(seconds * 1000).toISOString().slice(0, 19) !== text
+  ) {
+    throw new Unreadable();
+  }
+  return text;
+};
+const copyOf = (edition: number, reserve: string) =>
+  edition ? String(edition) : say(reserve);
+
+const nftOperation = (value: Fields): Described => {
+  const v = exactly(value, ['account', 'action', 'extensions']);
+  none(v.extensions);
+  const actor = account(v.account);
+  const [tag, details] = list(v.action);
+  if (list(v.action).length !== 2) throw new Unreadable();
+  const kind =
+    typeof tag === 'number'
+      ? whole(tag, 0, NFT_ACTIONS.length - 1)
+      : NFT_ACTIONS.indexOf(string(tag));
+  if (kind < 0) throw new Unreadable();
+  if (kind === 0) {
+    const a = exactly(details, [
+      'permlink',
+      'editions',
+      'royalty',
+      'license',
+      'fee',
+      'extensions',
+    ]);
+    none(a.extensions);
+    const editions = whole(a.editions, 1, NFT_EDITIONS);
+    const license = string(a.license);
+    if (utf8Bytes(license) > NFT_LICENSE_BYTES) throw new Unreadable();
+    // The node takes exactly 1.000 PXS a copy, and burns it.
+    const fee = matching(PXS, a.fee);
+    if (fee !== `${editions}.000 PXS`) throw new Unreadable();
+    const terms = shown(license, BODY_PREVIEW);
+    return {
+      actor,
+      title: say('dialog_op_nft_mint'),
+      rows: [
+        row('dialog_op_post', postOf(actor, nftPermlink(a.permlink))),
+        row('dialog_op_nft_copies', String(editions)),
+        row(
+          'dialog_op_nft_royalty',
+          percent(whole(a.royalty, 0, NFT_ROYALTY)),
+        ),
+        ...(terms ? [row('dialog_op_nft_license', terms)] : []),
+        row('dialog_op_fee', say('dialog_op_nft_burned', fee)),
+      ],
+      warning: say('dialog_op_nft_mint_warning'),
+    };
+  }
+  const a = exactly(
+    details,
+    [
+      'author',
+      'permlink',
+      'edition',
+      'extensions',
+      ...(kind === 1 || kind === 3 ? ['price'] : []),
+      ...(kind === 4 ? ['to'] : []),
+    ],
+    kind === 1 ? ['expiration'] : [],
+  );
+  none(a.extensions);
+  const edition = whole(a.edition, 0, NFT_EDITIONS);
+  const post = row('dialog_op_post', postOf(a.author, nftPermlink(a.permlink)));
+  switch (kind) {
+    case 1: {
+      const price = pxsPrice(a.price);
+      const ends =
+        a.expiration === undefined ? NFT_NEVER : chainTime(a.expiration);
+      return {
+        actor,
+        title: say(
+          edition ? 'dialog_op_nft_offer' : 'dialog_op_nft_offer_reserve',
+          price,
+        ),
+        rows: [
+          post,
+          row('dialog_op_nft_copy', copyOf(edition, 'dialog_op_nft_reserve')),
+          ...(ends === NFT_NEVER ? [] : [row('dialog_op_nft_ends', ends)]),
+        ],
+      };
+    }
+    case 2:
+      return {
+        actor,
+        title: say('dialog_op_nft_withdraw'),
+        rows: [
+          post,
+          row('dialog_op_nft_copy', copyOf(edition, 'dialog_op_nft_reserve')),
+        ],
+      };
+    case 3:
+      return {
+        actor,
+        title: say('dialog_op_nft_buy', pxsPrice(a.price)),
+        rows: [
+          post,
+          row('dialog_op_nft_copy', copyOf(edition, 'dialog_op_nft_next')),
+        ],
+      };
+    default: {
+      // A copy, never the reserve, goes to someone else. Given to null, it's burned.
+      if (!edition) throw new Unreadable();
+      const to = account(a.to);
+      if (to === actor) throw new Unreadable();
+      return to === 'null'
+        ? {
+            actor,
+            title: say('dialog_op_nft_burn'),
+            rows: [post, row('dialog_op_nft_copy', String(edition))],
+            warning: say('dialog_op_nft_burn_warning'),
+          }
+        : {
+            actor,
+            title: say('dialog_op_nft_give'),
+            rows: [
+              post,
+              row('dialog_op_nft_copy', String(edition)),
+              row('dialog_to', handle(to)),
+            ],
+          };
+    }
+  }
+};
+
 // What each operation does, by the name the chain gives it. Anything else isn't understood.
 const describers = (
   toPower?: ToPower,
@@ -1907,6 +2073,7 @@ const describers = (
         ],
       };
     },
+    nft: nftOperation,
     transfer_to_vesting: (v) => ({
       actor: account(v.from),
       title: say('dialog_op_power_up', liquid(v.amount)),

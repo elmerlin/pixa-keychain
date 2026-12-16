@@ -88,6 +88,13 @@ describe('Pixagram chain', () => {
         'comment',
         'comment_options',
         'custom_json',
+        'nft/mint',
+        'nft/list',
+        'nft/list-until',
+        'nft/unlist',
+        'nft/buy',
+        'nft/transfer',
+        'nft/by-name',
       ]) {
         expect(fixture).toHaveProperty(name);
       }

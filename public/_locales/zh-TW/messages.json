@@ -2645,5 +2645,56 @@
   },
   "dialog_op_game_cloudships": {
     "message": "雲艦"
+  },
+  "dialog_op_nft_mint": {
+    "message": "將這篇貼文鑄造為 NFT"
+  },
+  "dialog_op_nft_copies": {
+    "message": "份數"
+  },
+  "dialog_op_nft_royalty": {
+    "message": "轉售版稅"
+  },
+  "dialog_op_nft_license": {
+    "message": "授權"
+  },
+  "dialog_op_nft_burned": {
+    "message": "$1，會被銷毀"
+  },
+  "dialog_op_nft_mint_warning": {
+    "message": "鑄造之後，這篇貼文將永遠無法編輯或刪除。"
+  },
+  "dialog_op_nft_offer": {
+    "message": "以 $1 出售一份 NFT"
+  },
+  "dialog_op_nft_offer_reserve": {
+    "message": "以每份 $1 出售你的 NFT"
+  },
+  "dialog_op_nft_copy": {
+    "message": "編號"
+  },
+  "dialog_op_nft_reserve": {
+    "message": "你的儲備，逐份出售"
+  },
+  "dialog_op_nft_next": {
+    "message": "儲備中的下一份"
+  },
+  "dialog_op_nft_ends": {
+    "message": "出售截止"
+  },
+  "dialog_op_nft_withdraw": {
+    "message": "撤回 NFT 出售"
+  },
+  "dialog_op_nft_buy": {
+    "message": "以 $1 購買一份 NFT"
+  },
+  "dialog_op_nft_give": {
+    "message": "贈送一份 NFT"
+  },
+  "dialog_op_nft_burn": {
+    "message": "銷毀一份 NFT"
+  },
+  "dialog_op_nft_burn_warning": {
+    "message": "銷毀的那份將永久消失。"
   }
 }

@@ -670,6 +670,77 @@ OperationSerializers.recurrent_transfer = OperationDataSerializer(49, [
     )
   ]])
 
+// Native NFTs, from Pixa's hardfork 31: one operation whose action is a static variant, numbered in the
+// node's order. A site may name the action by its number, as Pixtopia does, or by the node's own name.
+const NftCopyFields = [
+  ['author', StringSerializer],
+  ['permlink', StringSerializer],
+  ['edition', UInt16Serializer]
+]
+
+// An offer with no end leaves the field out, and the node writes the largest time it has.
+const NftExpirationSerializer = (buffer, data) => {
+  if (data === undefined) {
+    buffer.writeUint32(0xffffffff)
+  } else {
+    DateSerializer(buffer, data)
+  }
+}
+
+const NftActions = [
+  ['nft_mint', ObjectSerializer([
+    ['permlink', StringSerializer],
+    ['editions', UInt16Serializer],
+    ['royalty', UInt16Serializer],
+    ['license', StringSerializer],
+    ['fee', AssetSerializer],
+    ['extensions', ArraySerializer(VoidSerializer)]
+  ])],
+  ['nft_list', ObjectSerializer([
+    ...NftCopyFields,
+    ['price', AssetSerializer],
+    ['expiration', NftExpirationSerializer],
+    ['extensions', ArraySerializer(VoidSerializer)]
+  ])],
+  ['nft_unlist', ObjectSerializer([
+    ...NftCopyFields,
+    ['extensions', ArraySerializer(VoidSerializer)]
+  ])],
+  ['nft_buy', ObjectSerializer([
+    ...NftCopyFields,
+    ['price', AssetSerializer],
+    ['extensions', ArraySerializer(VoidSerializer)]
+  ])],
+  ['nft_transfer', ObjectSerializer([
+    ...NftCopyFields,
+    ['to', StringSerializer],
+    ['extensions', ArraySerializer(VoidSerializer)]
+  ])]
+]
+
+const NftActionSerializer = (buffer, data) => {
+  if (!Array.isArray(data) || data.length !== 2) {
+    throw new Error(`Not a valid NFT action: ${data}`)
+  }
+  const [tag, item] = data
+  const index =
+    typeof tag === 'string' ? NftActions.findIndex(([name]) => name === tag) : tag
+  if (!Number.isInteger(index) || index < 0 || index >= NftActions.length) {
+    throw new Error(`Not a valid NFT action: ${tag}`)
+  }
+  if (typeof item !== 'object' || item === null || Array.isArray(item)) {
+    throw new Error(`Not a valid NFT action: ${tag}`)
+  }
+  buffer.writeVarint32(index)
+  NftActions[index][1](buffer, item)
+}
+
+OperationSerializers.nft = OperationDataSerializer(37, [
+  ['account', StringSerializer],
+  ['action', NftActionSerializer],
+  ['extensions', ArraySerializer(VoidSerializer)]
+])
+
 const OperationSerializer = (buffer, operation) => {
   // Its own, so that a name like "toString" isn't taken for one that writes nothing.
   const serializer = Object.prototype.hasOwnProperty.call(OperationSerializers, operation[0])

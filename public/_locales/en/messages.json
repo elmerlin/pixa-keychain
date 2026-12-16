@@ -4422,5 +4422,56 @@
   },
   "dialog_op_game_pick_new": {
     "message": "Least experienced first"
+  },
+  "dialog_op_nft_mint": {
+    "message": "Mint this post as an NFT"
+  },
+  "dialog_op_nft_copies": {
+    "message": "Copies"
+  },
+  "dialog_op_nft_royalty": {
+    "message": "Resale royalty"
+  },
+  "dialog_op_nft_license": {
+    "message": "License"
+  },
+  "dialog_op_nft_burned": {
+    "message": "$1, burned"
+  },
+  "dialog_op_nft_mint_warning": {
+    "message": "Once it's minted, this post can never be edited or deleted."
+  },
+  "dialog_op_nft_offer": {
+    "message": "Offer an NFT copy for $1"
+  },
+  "dialog_op_nft_offer_reserve": {
+    "message": "Offer your NFT's copies for $1 each"
+  },
+  "dialog_op_nft_copy": {
+    "message": "Copy"
+  },
+  "dialog_op_nft_reserve": {
+    "message": "Your reserve, one at a time"
+  },
+  "dialog_op_nft_next": {
+    "message": "The next one from the reserve"
+  },
+  "dialog_op_nft_ends": {
+    "message": "Offer ends"
+  },
+  "dialog_op_nft_withdraw": {
+    "message": "Withdraw an NFT offer"
+  },
+  "dialog_op_nft_buy": {
+    "message": "Buy an NFT copy for $1"
+  },
+  "dialog_op_nft_give": {
+    "message": "Give an NFT copy"
+  },
+  "dialog_op_nft_burn": {
+    "message": "Burn an NFT copy"
+  },
+  "dialog_op_nft_burn_warning": {
+    "message": "A burned copy is gone for good."
   }
 }

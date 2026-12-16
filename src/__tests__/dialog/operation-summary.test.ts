@@ -1568,6 +1568,138 @@ describe('describing what gets signed', () => {
     });
   });
 
+  // Pixa's NFTs, from hardfork 31, as Pixtopia sends them (`src/lib/pixagram/nft-ops.ts` in Pixtopia).
+  describe('NFTs', () => {
+    const nft = (action: unknown, account = 'alice') => [
+      'nft',
+      { account, action, extensions: [] },
+    ];
+    const mint = (changes: Record<string, unknown> = {}) =>
+      nft([
+        0,
+        {
+          permlink: 'harbour-at-dusk',
+          editions: 25,
+          royalty: 500,
+          license: 'Anyone may share it with credit.',
+          fee: '25.000 PXS',
+          extensions: [],
+          ...changes,
+        },
+      ]);
+    const copy = (tag: unknown, changes: Record<string, unknown> = {}) =>
+      nft([
+        tag,
+        { author: 'bobby', permlink: 'harbour-at-dusk', edition: 3, extensions: [], ...changes },
+      ]);
+
+    it('reads every NFT action the node serialized', () => {
+      const shapes = Object.entries(fixture).filter(([name]) => name.startsWith('nft/'));
+      expect(shapes.map(([name]) => name)).toEqual(
+        expect.arrayContaining(['nft/mint', 'nft/list', 'nft/unlist', 'nft/buy', 'nft/transfer']),
+      );
+      for (const [, { operation }] of shapes) {
+        const summary = describeOne(operation, 'pixtopia');
+        expect(summary.understood).toBe(true);
+        expect(summary.actor).toBe('pixtopia');
+      }
+    });
+
+    it('minting says the copies, royalty, license and the fee that is burned, and that it is for good', () => {
+      const summary = describeOne(mint());
+      expect(summary.understood).toBe(true);
+      expect(summary.title).toBe('Mint this post as an NFT');
+      expect(value(summary, 'Post')).toBe('@alice/harbour-at-dusk');
+      expect(value(summary, 'Copies')).toBe('25');
+      expect(value(summary, 'Resale royalty')).toBe('5%');
+      expect(value(summary, 'License')).toBe('Anyone may share it with credit.');
+      expect(value(summary, 'Fee')).toBe('25.000 PXS, burned');
+      expect(summary.warning).toBe("Once it's minted, this post can never be edited or deleted.");
+    });
+
+    it('a mint with no license says nothing of one', () => {
+      expect(value(describeOne(mint({ license: '' })), 'License')).toBeUndefined();
+    });
+
+    it('offering a copy says its price and when the offer ends', () => {
+      const forever = describeOne(copy(1, { price: '2.500 PXS' }));
+      expect(forever.title).toBe('Offer an NFT copy for 2.500 PXS');
+      expect(value(forever, 'Post')).toBe('@bobby/harbour-at-dusk');
+      expect(value(forever, 'Copy')).toBe('3');
+      expect(value(forever, 'Offer ends')).toBeUndefined();
+      const dated = describeOne(copy(1, { price: '2.500 PXS', expiration: '2027-01-01T00:00:00' }));
+      expect(value(dated, 'Offer ends')).toBe('2027-01-01T00:00:00');
+      // The largest time the node has is the same as no end.
+      expect(
+        value(describeOne(copy(1, { price: '2.500 PXS', expiration: '2106-02-07T06:28:15' })), 'Offer ends'),
+      ).toBeUndefined();
+    });
+
+    it('offering the reserve says each copy goes one at a time', () => {
+      const summary = describeOne(copy(1, { author: 'alice', edition: 0, price: '10.000 PXS' }));
+      expect(summary.title).toBe("Offer your NFT's copies for 10.000 PXS each");
+      expect(value(summary, 'Copy')).toBe('Your reserve, one at a time');
+      expect(describeOne(copy(2, { author: 'alice', edition: 0 })).title).toBe('Withdraw an NFT offer');
+    });
+
+    it('buying says the price, and which copy comes from the reserve', () => {
+      const one = describeOne(copy(3, { price: '2.500 PXS' }));
+      expect(one.title).toBe('Buy an NFT copy for 2.500 PXS');
+      expect(value(one, 'Copy')).toBe('3');
+      const next = describeOne(copy(3, { edition: 0, price: '10.000 PXS' }));
+      expect(value(next, 'Copy')).toBe('The next one from the reserve');
+    });
+
+    it('giving a copy names who gets it, and giving it to null says it is burned', () => {
+      const give = describeOne(copy(4, { to: 'carol' }));
+      expect(give.title).toBe('Give an NFT copy');
+      expect(value(give, 'To')).toBe('@carol');
+      expect(give.warning).toBeUndefined();
+      const burn = describeOne(copy(4, { to: 'null' }));
+      expect(burn.title).toBe('Burn an NFT copy');
+      expect(burn.warning).toBe('A burned copy is gone for good.');
+    });
+
+    it('reads the action by the node’s name as well as its number', () => {
+      expect(describeOne(copy('nft_buy', { price: '2.500 PXS' })).title).toBe('Buy an NFT copy for 2.500 PXS');
+      expect(describeOne(copy('nft_unlist')).title).toBe('Withdraw an NFT offer');
+    });
+
+    it('says so when the NFT is acted on for another account', () => {
+      const summary = describeOne(copy(3, { price: '2.500 PXS' }), 'carol');
+      expect(value(summary, 'As')).toBe('@alice');
+    });
+
+    it.each([
+      ['a fee other than 1.000 PXS a copy', mint({ fee: '24.000 PXS' })],
+      ['a fee in PIXA', mint({ fee: '25.000 PIXA' })],
+      ['no copies', mint({ editions: 0, fee: '0.000 PXS' })],
+      ['more copies than the node allows', mint({ editions: 10001, fee: '10001.000 PXS' })],
+      ['a royalty over 25%', mint({ royalty: 2501 })],
+      ['a license over 72 KiB', mint({ license: 'é'.repeat(36 * 1024 + 1) })],
+      ['no post', mint({ permlink: '' })],
+      ['a field the node doesn’t have', mint({ note: 'and also' })],
+      ['an extension', mint({ extensions: [[0, {}]] })],
+      ['a price in PIXA', copy(1, { price: '2.500 PIXA' })],
+      ['a price of nothing', copy(3, { price: '0.000 PXS' })],
+      ['a price with too many decimals', copy(3, { price: '2.5000 PXS' })],
+      ['an end on a purchase', copy(3, { price: '2.500 PXS', expiration: '2027-01-01T00:00:00' })],
+      ['an end that isn’t a date', copy(1, { price: '2.500 PXS', expiration: '2027-02-31T00:00:00' })],
+      ['an end before 1970', copy(1, { price: '2.500 PXS', expiration: '1969-12-31T23:59:59' })],
+      ['a copy past the last', copy(2, { edition: 10001 })],
+      ['giving the reserve', copy(4, { edition: 0, to: 'carol' })],
+      ['giving a copy to yourself', copy(4, { to: 'alice' })],
+      ['giving with no one to give it to', copy(4)],
+      ['an action the node doesn’t have', copy(5)],
+      ['an action by another name', copy('nft_burn')],
+      ['an action as an object', nft({ type: 'nft_buy', value: {} })],
+      ['an action with no details', nft([3])],
+      ['an operation extension', ['nft', { account: 'alice', action: [2, { author: 'bobby', permlink: 'p', edition: 3, extensions: [] }], extensions: [[1, {}]] }]],
+    ])('%s is not understood', (_, operation) => {
+      expectNotUnderstood(describeOne(operation));
+    });
+  });
+
   describe('what a site can try', () => {
     it('says when the operation acts for another account', () => {
       const summary = describeOne(

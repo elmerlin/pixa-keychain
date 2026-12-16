@@ -1101,6 +1101,23 @@ describe('saved approvals', () => {
     ['a share of a post rewards', signTx([rewards])],
     ['the active key', signTx([vote], 'Active')],
     ['the memo key', signTx([vote], 'Memo')],
+    // NFTs move money and need the active key, which no approval covers, whatever the site calls it.
+    ['an NFT bought with the active key', signTx([[
+          'nft',
+          {
+            account: 'alice',
+            action: [3, { author: 'bobby', permlink: 'p', edition: 0, price: '2.500 PXS', extensions: [] }],
+            extensions: [],
+          },
+        ]], 'Active')],
+    ['an NFT sent as if posting', signTx([[
+          'nft',
+          {
+            account: 'alice',
+            action: [3, { author: 'bobby', permlink: 'p', edition: 0, price: '2.500 PXS', extensions: [] }],
+            extensions: [],
+          },
+        ]])],
   ])('never covers %s', (_, request) => {
     expect(approvalFor(request)).toBeNull();
   });

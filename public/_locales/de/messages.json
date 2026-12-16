@@ -3606,5 +3606,56 @@
   },
   "dialog_op_game_cloudships": {
     "message": "Wolkenschiffe"
+  },
+  "dialog_op_nft_mint": {
+    "message": "Diesen Beitrag als NFT prägen"
+  },
+  "dialog_op_nft_copies": {
+    "message": "Exemplare"
+  },
+  "dialog_op_nft_royalty": {
+    "message": "Tantieme beim Weiterverkauf"
+  },
+  "dialog_op_nft_license": {
+    "message": "Lizenz"
+  },
+  "dialog_op_nft_burned": {
+    "message": "$1, verbrannt"
+  },
+  "dialog_op_nft_mint_warning": {
+    "message": "Nach dem Prägen kann dieser Beitrag nie mehr bearbeitet oder gelöscht werden."
+  },
+  "dialog_op_nft_offer": {
+    "message": "Ein NFT-Exemplar für $1 anbieten"
+  },
+  "dialog_op_nft_offer_reserve": {
+    "message": "Die Exemplare deines NFTs für je $1 anbieten"
+  },
+  "dialog_op_nft_copy": {
+    "message": "Exemplar"
+  },
+  "dialog_op_nft_reserve": {
+    "message": "Deine Reserve, eins nach dem anderen"
+  },
+  "dialog_op_nft_next": {
+    "message": "Das nächste aus der Reserve"
+  },
+  "dialog_op_nft_ends": {
+    "message": "Angebot endet"
+  },
+  "dialog_op_nft_withdraw": {
+    "message": "Ein NFT-Angebot zurückziehen"
+  },
+  "dialog_op_nft_buy": {
+    "message": "Ein NFT-Exemplar für $1 kaufen"
+  },
+  "dialog_op_nft_give": {
+    "message": "Ein NFT-Exemplar verschenken"
+  },
+  "dialog_op_nft_burn": {
+    "message": "Ein NFT-Exemplar verbrennen"
+  },
+  "dialog_op_nft_burn_warning": {
+    "message": "Ein verbranntes Exemplar ist für immer weg."
   }
 }

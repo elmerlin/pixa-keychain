@@ -3606,5 +3606,56 @@
   },
   "dialog_op_game_cloudships": {
     "message": "Kapal awan"
+  },
+  "dialog_op_nft_mint": {
+    "message": "Cetak postingan ini sebagai NFT"
+  },
+  "dialog_op_nft_copies": {
+    "message": "Salinan"
+  },
+  "dialog_op_nft_royalty": {
+    "message": "Royalti penjualan ulang"
+  },
+  "dialog_op_nft_license": {
+    "message": "Lisensi"
+  },
+  "dialog_op_nft_burned": {
+    "message": "$1, dibakar"
+  },
+  "dialog_op_nft_mint_warning": {
+    "message": "Setelah dicetak, postingan ini tidak bisa diedit atau dihapus lagi."
+  },
+  "dialog_op_nft_offer": {
+    "message": "Jual satu salinan NFT seharga $1"
+  },
+  "dialog_op_nft_offer_reserve": {
+    "message": "Jual salinan NFT Anda seharga $1 per salinan"
+  },
+  "dialog_op_nft_copy": {
+    "message": "Salinan"
+  },
+  "dialog_op_nft_reserve": {
+    "message": "Cadangan Anda, satu per satu"
+  },
+  "dialog_op_nft_next": {
+    "message": "Salinan berikutnya dari cadangan"
+  },
+  "dialog_op_nft_ends": {
+    "message": "Penawaran berakhir"
+  },
+  "dialog_op_nft_withdraw": {
+    "message": "Tarik penawaran NFT"
+  },
+  "dialog_op_nft_buy": {
+    "message": "Beli satu salinan NFT seharga $1"
+  },
+  "dialog_op_nft_give": {
+    "message": "Berikan satu salinan NFT"
+  },
+  "dialog_op_nft_burn": {
+    "message": "Bakar satu salinan NFT"
+  },
+  "dialog_op_nft_burn_warning": {
+    "message": "Salinan yang dibakar hilang selamanya."
   }
 }

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.3
+
+- **Pixa's NFTs can be signed.** From Pixa's hardfork 31, a post can be minted as numbered copies and each copy offered,
+  bought, given or burned. The wallet now signs all of it and says what each does: minting names the copies, the resale
+  royalty, the license and the fee that's burned, and warns that the post can't be edited or deleted afterwards; an offer
+  or a purchase says its price in PXS and which copy, or the next from the author's reserve; a gift names who gets it.
+  These need the active key, so they're asked about every time.
+
 ## 0.2.2
 
 - **Pixfield's match days can be approved once.** When Pixtopia puts a Pixfield career on Pixa, the wallet now says

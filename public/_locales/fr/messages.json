@@ -2657,5 +2657,56 @@
   },
   "dialog_op_game_cloudships": {
     "message": "Nefs des nuages"
+  },
+  "dialog_op_nft_mint": {
+    "message": "Frapper cette publication en NFT"
+  },
+  "dialog_op_nft_copies": {
+    "message": "Exemplaires"
+  },
+  "dialog_op_nft_royalty": {
+    "message": "Droits à la revente"
+  },
+  "dialog_op_nft_license": {
+    "message": "Licence"
+  },
+  "dialog_op_nft_burned": {
+    "message": "$1, brûlés"
+  },
+  "dialog_op_nft_mint_warning": {
+    "message": "Une fois frappée, cette publication ne pourra plus jamais être modifiée ni supprimée."
+  },
+  "dialog_op_nft_offer": {
+    "message": "Mettre un exemplaire de NFT en vente à $1"
+  },
+  "dialog_op_nft_offer_reserve": {
+    "message": "Mettre les exemplaires de ton NFT en vente à $1 l’unité"
+  },
+  "dialog_op_nft_copy": {
+    "message": "Exemplaire"
+  },
+  "dialog_op_nft_reserve": {
+    "message": "Ta réserve, un à la fois"
+  },
+  "dialog_op_nft_next": {
+    "message": "Le prochain de la réserve"
+  },
+  "dialog_op_nft_ends": {
+    "message": "Fin de l’offre"
+  },
+  "dialog_op_nft_withdraw": {
+    "message": "Retirer une offre de NFT"
+  },
+  "dialog_op_nft_buy": {
+    "message": "Acheter un exemplaire de NFT pour $1"
+  },
+  "dialog_op_nft_give": {
+    "message": "Donner un exemplaire de NFT"
+  },
+  "dialog_op_nft_burn": {
+    "message": "Brûler un exemplaire de NFT"
+  },
+  "dialog_op_nft_burn_warning": {
+    "message": "Un exemplaire brûlé disparaît pour toujours."
   }
 }

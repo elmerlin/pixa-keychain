@@ -1292,6 +1292,27 @@ const run = async () => {
         ]),
         'Record a match day in Pixfield',
       ],
+      // Pixa's NFTs, from hardfork 31, as Pixtopia sends them: by the active key, never approved for later.
+      [
+        'dialog-nft-mint',
+        signTx([['nft', { account: ACCOUNT, action: [0, { permlink: 'p-1', editions: 25, royalty: 500, license: 'Anyone may share it with credit. The artist keeps every right not granted here.', fee: '25.000 PXS', extensions: [] }], extensions: [] }]], 'Active'),
+        'Mint this post as an NFT',
+      ],
+      [
+        'dialog-nft-offer',
+        signTx([['nft', { account: ACCOUNT, action: [1, { author: ACCOUNT, permlink: 'p-1', edition: 0, price: '10.000 PXS', extensions: [] }], extensions: [] }]], 'Active'),
+        'Your reserve, one at a time',
+      ],
+      [
+        'dialog-nft-buy',
+        signTx([['nft', { account: ACCOUNT, action: [3, { author: 'pixtopia', permlink: 'p-1', edition: 3, price: '2.500 PXS', extensions: [] }], extensions: [] }]], 'Active'),
+        'Buy an NFT copy for 2.500 PXS',
+      ],
+      [
+        'dialog-nft-give',
+        signTx([['nft', { account: ACCOUNT, action: [4, { author: 'pixtopia', permlink: 'p-1', edition: 3, to: 'pixtopia', extensions: [] }], extensions: [] }]], 'Active'),
+        'Give an NFT copy',
+      ],
       [
         'dialog-broadcast',
         `window.pixa_keychain.requestBroadcast('${ACCOUNT}', [['vote',{voter:'${ACCOUNT}',author:'pixa.team',permlink:'p-1',weight:10000}]], 'Posting', () => {})`,
@@ -1493,6 +1514,11 @@ const run = async () => {
           !(await dialog.evaluate(() => document.body.innerText.includes("Don't ask again")))
         )
           problems.push(`${name} should offer Don't ask again`);
+        if (
+          name.startsWith('dialog-nft') &&
+          (await dialog.evaluate(() => document.body.innerText.includes("Don't ask again")))
+        )
+          problems.push(`${name} shouldn't offer Don't ask again`);
         if (await dialog.$('.collapsible-title')) {
           for (const title of await dialog.$$('.collapsible-title'))
             await title.click();

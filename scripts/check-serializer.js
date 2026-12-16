@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Compares vendor/hive-tx's bytes with the node's own serialization of every operation, using
 // condenser_api.get_transaction_hex. Read-only: nothing here signs or broadcasts.
-// Run with --write to refresh the fixture that `npm test` checks offline.
+// Run with --write to refresh the fixture that `npm test` checks offline, and --node <url> to ask
+// another node (NFTs need one on Pixa 1.31 or later).
 const fs = require('fs');
 const path = require('path');
 const ByteBuffer = require('bytebuffer');
@@ -9,6 +10,8 @@ const { PrivateKey, Transaction, config } = require('../vendor/hive-tx');
 const serializer = require('../vendor/hive-tx/helpers/serializer');
 
 const FIXTURE = path.join(__dirname, '../src/__tests__/chain/serializer.fixture.json');
+const nodeAt = process.argv.indexOf('--node');
+const NODE = nodeAt > -1 ? process.argv[nodeAt + 1] : config.node;
 
 const key = (role) => PrivateKey.fromLogin('fixture', 'not-a-real-password', role).createPublic().toString();
 const authority = (role) => ({ weight_threshold: 1, account_auths: [['pixa.team', 1]], key_auths: [[key(role), 1]] });
@@ -63,6 +66,17 @@ const samples = {
   custom_binary: { required_owner_auths: [], required_active_auths: [A], required_posting_auths: [], required_auths: [], id: 'x', data: 'abcd' },
 };
 
+// One operation can take several shapes: each is checked under a name of its own.
+const shapes = {
+  'nft/mint': ['nft', { account: A, action: [0, { permlink: 'p-1', editions: 25, royalty: 500, license: 'Anyone may share it with credit. ✓', fee: '25.000 PXS', extensions: [] }], extensions: [] }],
+  'nft/list': ['nft', { account: A, action: [1, { author: B, permlink: 'p-1', edition: 3, price: '2.500 PXS', extensions: [] }], extensions: [] }],
+  'nft/list-until': ['nft', { account: A, action: [1, { author: A, permlink: 'p-1', edition: 0, price: '10.000 PXS', expiration: '2027-01-01T00:00:00', extensions: [] }], extensions: [] }],
+  'nft/unlist': ['nft', { account: A, action: [2, { author: A, permlink: 'p-1', edition: 0, extensions: [] }], extensions: [] }],
+  'nft/buy': ['nft', { account: A, action: [3, { author: B, permlink: 'p-1', edition: 0, price: '10.000 PXS', extensions: [] }], extensions: [] }],
+  'nft/transfer': ['nft', { account: A, action: [4, { author: B, permlink: 'p-1', edition: 12, to: 'pixa.fund', extensions: [] }], extensions: [] }],
+  'nft/by-name': ['nft', { account: A, action: ['nft_buy', { author: B, permlink: 'p-1', edition: 7, price: '0.001 PXS', extensions: [] }], extensions: [] }],
+};
+
 const transaction = (operation) => ({ ref_block_num: 1, ref_block_prefix: 2, expiration: '2026-12-01T00:00:00', operations: [operation], extensions: [] });
 
 const ours = (operation) => {
@@ -74,7 +88,7 @@ const ours = (operation) => {
 };
 
 const theirs = async (operation) => {
-  const response = await fetch(config.node, {
+  const response = await fetch(NODE, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'condenser_api.get_transaction_hex', params: [{ ...transaction(operation), signatures: [] }] }),
@@ -87,8 +101,11 @@ const theirs = async (operation) => {
 (async () => {
   const fixture = {};
   let bad = 0;
-  for (const [name, data] of Object.entries(samples)) {
-    const operation = [name, data];
+  const operations = [
+    ...Object.entries(samples).map(([name, data]) => [name, [name, data]]),
+    ...Object.entries(shapes),
+  ];
+  for (const [name, operation] of operations) {
     let local;
     let remote;
     try { local = ours(operation); } catch (error) { local = `serializer threw: ${error.message}`; }
@@ -107,7 +124,7 @@ const theirs = async (operation) => {
   // names the keys it recovered from the signature. That shows the signature is over Pixagram's chain ID.
   const throwaway = PrivateKey.fromSeed(`throwaway-${Date.now()}`);
   const signed = new Transaction(transaction(['transfer', samples.transfer])).sign(throwaway);
-  const refusal = await (await fetch(config.node, {
+  const refusal = await (await fetch(NODE, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'condenser_api.verify_authority', params: [signed] }),
