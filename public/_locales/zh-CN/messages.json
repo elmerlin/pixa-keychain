@@ -2208,6 +2208,21 @@
   "dialog_op_field_treat": {
     "message": "快速治疗"
   },
+  "dialog_op_field_drill": {
+    "message": "训练课"
+  },
+  "dialog_op_field_word": {
+    "message": "与球员谈话"
+  },
+  "dialog_op_field_rest": {
+    "message": "理疗次数"
+  },
+  "dialog_op_field_way": {
+    "message": "比赛"
+  },
+  "dialog_op_field_way_value": {
+    "message": "从现在起按最新规则进行"
+  },
   "dialog_op_field_look": {
     "message": "更改球场外观"
   },
@@ -2465,6 +2480,48 @@
   },
   "dialog_op_league_treat": {
     "message": "为一名球员支付快速治疗"
+  },
+  "dialog_op_league_drill": {
+    "message": "带一名球员训练"
+  },
+  "dialog_op_league_drill_kind": {
+    "message": "训练内容"
+  },
+  "dialog_op_league_drill_shooting": {
+    "message": "射门"
+  },
+  "dialog_op_league_drill_passing": {
+    "message": "传球"
+  },
+  "dialog_op_league_drill_dribbling": {
+    "message": "盘带"
+  },
+  "dialog_op_league_drill_defending": {
+    "message": "抢断"
+  },
+  "dialog_op_league_drill_keeping": {
+    "message": "扑救"
+  },
+  "dialog_op_league_drill_fitness": {
+    "message": "跑步"
+  },
+  "dialog_op_league_word": {
+    "message": "找一名球员谈话"
+  },
+  "dialog_op_league_word_said": {
+    "message": "你说"
+  },
+  "dialog_op_league_word_praise": {
+    "message": "表扬"
+  },
+  "dialog_op_league_word_push": {
+    "message": "鞭策"
+  },
+  "dialog_op_league_word_reassure": {
+    "message": "安抚"
+  },
+  "dialog_op_league_rest": {
+    "message": "送一名球员去理疗"
   },
   "dialog_op_league_look": {
     "message": "更改你的球场外观"

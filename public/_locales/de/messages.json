@@ -3169,6 +3169,21 @@
   "dialog_op_field_treat": {
     "message": "Express-Behandlungen"
   },
+  "dialog_op_field_drill": {
+    "message": "Trainingseinheiten"
+  },
+  "dialog_op_field_word": {
+    "message": "Gespräche mit Spielern"
+  },
+  "dialog_op_field_rest": {
+    "message": "Besuche beim Physio"
+  },
+  "dialog_op_field_way": {
+    "message": "Spiele"
+  },
+  "dialog_op_field_way_value": {
+    "message": "Ab hier nach den neuesten Regeln"
+  },
   "dialog_op_field_look": {
     "message": "Aussehen des Stadions geändert"
   },
@@ -3426,6 +3441,48 @@
   },
   "dialog_op_league_treat": {
     "message": "Eine Express-Behandlung für einen Spieler bezahlen"
+  },
+  "dialog_op_league_drill": {
+    "message": "Mit einem Spieler trainieren"
+  },
+  "dialog_op_league_drill_kind": {
+    "message": "Training"
+  },
+  "dialog_op_league_drill_shooting": {
+    "message": "Torschuss"
+  },
+  "dialog_op_league_drill_passing": {
+    "message": "Passen"
+  },
+  "dialog_op_league_drill_dribbling": {
+    "message": "Dribbling"
+  },
+  "dialog_op_league_drill_defending": {
+    "message": "Zweikampf"
+  },
+  "dialog_op_league_drill_keeping": {
+    "message": "Paraden"
+  },
+  "dialog_op_league_drill_fitness": {
+    "message": "Laufen"
+  },
+  "dialog_op_league_word": {
+    "message": "Mit einem Spieler reden"
+  },
+  "dialog_op_league_word_said": {
+    "message": "Du sagst"
+  },
+  "dialog_op_league_word_praise": {
+    "message": "Loben"
+  },
+  "dialog_op_league_word_push": {
+    "message": "Fordern"
+  },
+  "dialog_op_league_word_reassure": {
+    "message": "Mut machen"
+  },
+  "dialog_op_league_rest": {
+    "message": "Einen Spieler zum Physio schicken"
   },
   "dialog_op_league_look": {
     "message": "Das Aussehen deines Stadions ändern"

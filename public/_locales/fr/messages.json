@@ -2220,6 +2220,21 @@
   "dialog_op_field_treat": {
     "message": "Soins express"
   },
+  "dialog_op_field_drill": {
+    "message": "Séances d’entraînement"
+  },
+  "dialog_op_field_word": {
+    "message": "Discussions avec des joueurs"
+  },
+  "dialog_op_field_rest": {
+    "message": "Visites chez le kiné"
+  },
+  "dialog_op_field_way": {
+    "message": "Matchs"
+  },
+  "dialog_op_field_way_value": {
+    "message": "Joués avec les règles les plus récentes à partir d’ici"
+  },
   "dialog_op_field_look": {
     "message": "Allure du stade changée"
   },
@@ -2477,6 +2492,48 @@
   },
   "dialog_op_league_treat": {
     "message": "Payer des soins express à un joueur"
+  },
+  "dialog_op_league_drill": {
+    "message": "Entraîner un joueur"
+  },
+  "dialog_op_league_drill_kind": {
+    "message": "Séance"
+  },
+  "dialog_op_league_drill_shooting": {
+    "message": "Tirs"
+  },
+  "dialog_op_league_drill_passing": {
+    "message": "Passes"
+  },
+  "dialog_op_league_drill_dribbling": {
+    "message": "Dribbles"
+  },
+  "dialog_op_league_drill_defending": {
+    "message": "Tacles"
+  },
+  "dialog_op_league_drill_keeping": {
+    "message": "Arrêts"
+  },
+  "dialog_op_league_drill_fitness": {
+    "message": "Course"
+  },
+  "dialog_op_league_word": {
+    "message": "Parler à un joueur"
+  },
+  "dialog_op_league_word_said": {
+    "message": "Tu dis"
+  },
+  "dialog_op_league_word_praise": {
+    "message": "Féliciter"
+  },
+  "dialog_op_league_word_push": {
+    "message": "Pousser"
+  },
+  "dialog_op_league_word_reassure": {
+    "message": "Rassurer"
+  },
+  "dialog_op_league_rest": {
+    "message": "Envoyer un joueur chez le kiné"
   },
   "dialog_op_league_look": {
     "message": "Changer l’allure de ton stade"

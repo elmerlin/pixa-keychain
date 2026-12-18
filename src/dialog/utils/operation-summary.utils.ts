@@ -1454,6 +1454,25 @@ const clubDress = (value: unknown) => {
   return true;
 };
 
+// A training session a manager played by hand (`readPresses` in the game's `drills.ts`): one press a go, when and where, in
+// whole numbers, or null for a go let by. What it came to is never said: the game marks the presses itself.
+const FIELD_GOES: Record<string, number> = { shooting: 5, passing: 5, dribbling: 8, defending: 5, keeping: 5, fitness: 5 };
+const FIELD_SAYS = ['praise', 'push', 'reassure'];
+const drill = (v: Fields) => {
+  account(v.player);
+  const goes = oneOf(FIELD_GOES, v.drill);
+  const presses = list(v.presses);
+  if (presses.length > goes) throw new Unreadable();
+  presses.forEach((press) => {
+    if (press === null) return;
+    const p = list(press);
+    if (p.length !== 3) throw new Unreadable();
+    whole(p[0], 0, 6000);
+    whole(p[1], -1200, 1200);
+    whole(p[2], -1200, 1200);
+  });
+};
+
 // What each order says, in the order the dialog lists them, and how its fields are read.
 const FIELD_ORDERS: Record<string, { says: string; read: (v: Fields) => void; keys: string[]; optional?: string[] }> = {
   tactic: { says: 'dialog_op_field_tactic', keys: ['tactic'], read: (v) => tactic(v.tactic) },
@@ -1572,6 +1591,16 @@ const FIELD_ORDERS: Record<string, { says: string; read: (v: Fields) => void; ke
   },
   build: { says: 'dialog_op_field_build', keys: ['what'], read: (v) => oneIn(FIELD_BUILDINGS, v.what) },
   treat: { says: 'dialog_op_field_treat', keys: ['player'], read: (v) => account(v.player) },
+  drill: { says: 'dialog_op_field_drill', keys: ['player', 'drill', 'presses'], read: drill },
+  word: {
+    says: 'dialog_op_field_word',
+    keys: ['player', 'say'],
+    read: (v) => {
+      account(v.player);
+      oneIn(FIELD_SAYS, v.say);
+    },
+  },
+  rest: { says: 'dialog_op_field_rest', keys: ['player'], read: (v) => account(v.player) },
   look: { says: 'dialog_op_field_look', keys: ['look'], read: (v) => groundLook(v.look) },
   dress: { says: 'dialog_op_field_dress', keys: ['dress'], read: (v) => void clubDress(v.dress) },
   read: { says: 'dialog_op_field_read', keys: ['message'], read: (v) => matching(FIELD_MESSAGE, v.message) },
@@ -1632,6 +1661,8 @@ const matchDay = (actor: string, json: unknown): Described => {
   for (const act of acts) {
     const [kind, ...rest] = list(act);
     if (kind === 'g' && rest.length === 0) add('g');
+    // Which way of playing a match the career's matches are played by from here: said once, by the game itself.
+    else if (kind === 'v' && rest.length === 1 && rest[0] === 2) add('v');
     else if (kind === 'q' && rest.length === 1) {
       matching(FIELD_FIXTURE, rest[0]);
       add('q');
@@ -1669,6 +1700,7 @@ const matchDay = (actor: string, json: unknown): Described => {
   countRow('m', 'dialog_op_field_watched');
   countRow('changes', 'dialog_op_field_changes');
   countRow('q', 'dialog_op_field_quick');
+  if (counts.v) rows.push(row('dialog_op_field_way', say('dialog_op_field_way_value')));
   for (const [kind, { says }] of Object.entries(FIELD_ORDERS)) {
     if (kind === 'take-job') {
       if (jobs.length) rows.push(row(says, jobs.join(', ')));
@@ -1734,6 +1766,21 @@ const LEAGUE_USES: Record<string, string> = {
   session: 'dialog_op_league_use_session',
   rush: 'dialog_op_league_use_rush',
   treat: 'dialog_op_league_use_treat',
+};
+
+// A manager's own hours (`career/coaching.ts` there): a session with one player, or what was said to them.
+const LEAGUE_DRILLS: Record<string, string> = {
+  shooting: 'dialog_op_league_drill_shooting',
+  passing: 'dialog_op_league_drill_passing',
+  dribbling: 'dialog_op_league_drill_dribbling',
+  defending: 'dialog_op_league_drill_defending',
+  keeping: 'dialog_op_league_drill_keeping',
+  fitness: 'dialog_op_league_drill_fitness',
+};
+const LEAGUE_SAYS: Record<string, string> = {
+  praise: 'dialog_op_league_word_praise',
+  push: 'dialog_op_league_word_push',
+  reassure: 'dialog_op_league_word_reassure',
 };
 
 type Said = { title: string; rows?: SummaryRow[] };
@@ -1880,6 +1927,24 @@ const LEAGUE_ORDERS: Record<string, { keys: string[]; optional?: string[]; read:
     }),
   },
   treat: { keys: ['player'], read: (v) => ({ title: say('dialog_op_league_treat'), rows: [playerRow(v.player)] }) },
+  drill: {
+    keys: ['player', 'drill', 'presses'],
+    read: (v) => {
+      drill(v);
+      return {
+        title: say('dialog_op_league_drill'),
+        rows: [playerRow(v.player), row('dialog_op_league_drill_kind', say(oneOf(LEAGUE_DRILLS, v.drill)))],
+      };
+    },
+  },
+  word: {
+    keys: ['player', 'say'],
+    read: (v) => ({
+      title: say('dialog_op_league_word'),
+      rows: [playerRow(v.player), row('dialog_op_league_word_said', say(oneOf(LEAGUE_SAYS, v.say)))],
+    }),
+  },
+  rest: { keys: ['player'], read: (v) => ({ title: say('dialog_op_league_rest'), rows: [playerRow(v.player)] }) },
   look: {
     keys: ['look'],
     read: (v) => {

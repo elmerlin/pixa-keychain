@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.5
+
+- **Pixfield's training sessions, words and the physio can be approved once.** A manager now has hours of their own to
+  spend: a training session played by hand with one player, a word with them, or the physio. In a league each says who
+  it's for and what it is, and a match day from a career of one's own counts them. They used to show the raw data and
+  ask every time.
+- A Pixfield match day also reads when it says its matches are played by the game's newest rules from then on.
+
 ## 0.2.4
 
 - **Pixfield's shared leagues can be approved once.** Each move a manager makes in a league now says what it does:

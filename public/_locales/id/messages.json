@@ -3169,6 +3169,21 @@
   "dialog_op_field_treat": {
     "message": "Perawatan kilat"
   },
+  "dialog_op_field_drill": {
+    "message": "Sesi latihan"
+  },
+  "dialog_op_field_word": {
+    "message": "Obrolan dengan pemain"
+  },
+  "dialog_op_field_rest": {
+    "message": "Kunjungan ke fisioterapis"
+  },
+  "dialog_op_field_way": {
+    "message": "Pertandingan"
+  },
+  "dialog_op_field_way_value": {
+    "message": "Dimainkan dengan aturan terbaru mulai sekarang"
+  },
   "dialog_op_field_look": {
     "message": "Tampilan stadion diubah"
   },
@@ -3426,6 +3441,48 @@
   },
   "dialog_op_league_treat": {
     "message": "Bayar perawatan kilat untuk seorang pemain"
+  },
+  "dialog_op_league_drill": {
+    "message": "Berlatih dengan seorang pemain"
+  },
+  "dialog_op_league_drill_kind": {
+    "message": "Sesi"
+  },
+  "dialog_op_league_drill_shooting": {
+    "message": "Menembak"
+  },
+  "dialog_op_league_drill_passing": {
+    "message": "Mengoper"
+  },
+  "dialog_op_league_drill_dribbling": {
+    "message": "Menggiring bola"
+  },
+  "dialog_op_league_drill_defending": {
+    "message": "Merebut bola"
+  },
+  "dialog_op_league_drill_keeping": {
+    "message": "Penyelamatan"
+  },
+  "dialog_op_league_drill_fitness": {
+    "message": "Lari"
+  },
+  "dialog_op_league_word": {
+    "message": "Bicara dengan seorang pemain"
+  },
+  "dialog_op_league_word_said": {
+    "message": "Kamu bilang"
+  },
+  "dialog_op_league_word_praise": {
+    "message": "Memuji"
+  },
+  "dialog_op_league_word_push": {
+    "message": "Mendorong"
+  },
+  "dialog_op_league_word_reassure": {
+    "message": "Menenangkan"
+  },
+  "dialog_op_league_rest": {
+    "message": "Kirim pemain ke fisioterapis"
   },
   "dialog_op_league_look": {
     "message": "Ubah tampilan stadionmu"

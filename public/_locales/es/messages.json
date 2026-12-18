@@ -3169,6 +3169,21 @@
   "dialog_op_field_treat": {
     "message": "Tratamientos exprés"
   },
+  "dialog_op_field_drill": {
+    "message": "Sesiones de entrenamiento"
+  },
+  "dialog_op_field_word": {
+    "message": "Charlas con jugadores"
+  },
+  "dialog_op_field_rest": {
+    "message": "Visitas al fisio"
+  },
+  "dialog_op_field_way": {
+    "message": "Partidos"
+  },
+  "dialog_op_field_way_value": {
+    "message": "Se juegan con las reglas más nuevas desde aquí"
+  },
   "dialog_op_field_look": {
     "message": "Aspecto del estadio cambiado"
   },
@@ -3426,6 +3441,48 @@
   },
   "dialog_op_league_treat": {
     "message": "Pagar un tratamiento exprés a un jugador"
+  },
+  "dialog_op_league_drill": {
+    "message": "Entrenar con un jugador"
+  },
+  "dialog_op_league_drill_kind": {
+    "message": "Sesión"
+  },
+  "dialog_op_league_drill_shooting": {
+    "message": "Disparos"
+  },
+  "dialog_op_league_drill_passing": {
+    "message": "Pases"
+  },
+  "dialog_op_league_drill_dribbling": {
+    "message": "Regates"
+  },
+  "dialog_op_league_drill_defending": {
+    "message": "Entradas"
+  },
+  "dialog_op_league_drill_keeping": {
+    "message": "Paradas"
+  },
+  "dialog_op_league_drill_fitness": {
+    "message": "Carrera"
+  },
+  "dialog_op_league_word": {
+    "message": "Hablar con un jugador"
+  },
+  "dialog_op_league_word_said": {
+    "message": "Le dices"
+  },
+  "dialog_op_league_word_praise": {
+    "message": "Felicitar"
+  },
+  "dialog_op_league_word_push": {
+    "message": "Exigir más"
+  },
+  "dialog_op_league_word_reassure": {
+    "message": "Dar confianza"
+  },
+  "dialog_op_league_rest": {
+    "message": "Mandar a un jugador al fisio"
   },
   "dialog_op_league_look": {
     "message": "Cambiar el aspecto de tu estadio"

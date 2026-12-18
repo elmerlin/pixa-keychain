@@ -4361,6 +4361,26 @@
   "dialog_op_field_treat": {
     "message": "Express treatments"
   },
+  "dialog_op_field_drill": {
+    "message": "Training sessions",
+    "description": "How many sessions with one player the manager played by hand"
+  },
+  "dialog_op_field_word": {
+    "message": "Words with players",
+    "description": "How many times the manager talked to a player about how they're doing"
+  },
+  "dialog_op_field_rest": {
+    "message": "Visits to the physio",
+    "description": "How many players were sent to the physio"
+  },
+  "dialog_op_field_way": {
+    "message": "Matches",
+    "description": "Label for which version of the match rules a career's matches are played by"
+  },
+  "dialog_op_field_way_value": {
+    "message": "Played by the newest rules from here",
+    "description": "Said once in a career, when its matches begin to be played by a newer version of the game's match rules"
+  },
   "dialog_op_field_look": {
     "message": "Ground's look changed"
   },
@@ -4646,6 +4666,62 @@
   "dialog_op_league_treat": {
     "message": "Pay for a player's express treatment",
     "description": "Express treatment gets an injured player back sooner, paid from the club's coins"
+  },
+  "dialog_op_league_drill": {
+    "message": "Train with a player",
+    "description": "A training session the manager played by hand with one player"
+  },
+  "dialog_op_league_drill_kind": {
+    "message": "Session",
+    "description": "Label for what the session worked on"
+  },
+  "dialog_op_league_drill_shooting": {
+    "message": "Shooting",
+    "description": "A football training drill"
+  },
+  "dialog_op_league_drill_passing": {
+    "message": "Passing",
+    "description": "A football training drill"
+  },
+  "dialog_op_league_drill_dribbling": {
+    "message": "Dribbling",
+    "description": "A football training drill"
+  },
+  "dialog_op_league_drill_defending": {
+    "message": "Tackling",
+    "description": "A football training drill: winning the ball"
+  },
+  "dialog_op_league_drill_keeping": {
+    "message": "Saving",
+    "description": "A football training drill for goalkeepers"
+  },
+  "dialog_op_league_drill_fitness": {
+    "message": "Running",
+    "description": "A football training drill for fitness"
+  },
+  "dialog_op_league_word": {
+    "message": "Have a word with a player",
+    "description": "The manager talks to a player about how they're doing"
+  },
+  "dialog_op_league_word_said": {
+    "message": "You say",
+    "description": "Label for what the manager says to the player"
+  },
+  "dialog_op_league_word_praise": {
+    "message": "Praise them",
+    "description": "What the manager does: praises the player"
+  },
+  "dialog_op_league_word_push": {
+    "message": "Push them",
+    "description": "What the manager does: asks the player for more"
+  },
+  "dialog_op_league_word_reassure": {
+    "message": "Reassure them",
+    "description": "What the manager does: reassures the player"
+  },
+  "dialog_op_league_rest": {
+    "message": "Send a player to the physio",
+    "description": "An hour with the physio gives a tired player some of their fitness back"
   },
   "dialog_op_league_look": {
     "message": "Change how your ground looks"
