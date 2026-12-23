@@ -1207,6 +1207,124 @@ describe('describing what gets signed', () => {
   // As Pixtopia sends a move in a shared league (`move` in `src/components/pixfield/screens/shared-league.tsx`, the store's
   // `leagueOrder`, the friendly and shop screens), one message a move. The fixture is real: a league played with the game's own
   // code (`newLeague`, `applyMove`), every kind of move and order in it, each one the game's own reader takes.
+  describe('PixAce, PixKart and Pixfield fantasy', () => {
+    const operation = (id: string, body: unknown, auths = {}, json = JSON.stringify(body)) => [
+      'custom_json', { id, required_auths: [], required_posting_auths: ['alice'], json, ...auths },
+    ];
+    // A block's ID begins with its number: 3174880 is 003071e0.
+    const b = [3174880, '003071e090d3bef8'];
+    const g = 'e45d9559af9e3e1ae3d8618e3ff72de1';
+    const fly = { v: 1, a: 'fly', s: 'mallow#10', l: 'blossom', w: 'gale', k: '115151412222', b, r: [10230125, 3, 3232], g };
+    const life = { v: 1, a: 'life', s: 'sprout', b, r: [88230125, 9, 12000], g };
+    const yard = { v: 1, a: 'yard', s: 'mallow#10', o: '1000000000001000110002222', k: '115151412222', d: 'rose.blush.cream.plain.gloss.gold.rose.petals' };
+    const run = { v: 1, a: 'run', k: 'trial', t: 'petal', p: 'storm', c: 'zeph#7', m: '01230110', b, r: [83450, 1, 27004], i: 'AAECAwQF_-9' };
+    const { i, ...unpressed } = run;
+    const live = { ...unpressed, k: 'live', r: [183450, 3, 0], g };
+    const work = { v: 1, a: 'work', c: '', o: '012301', m: '01230110', d: ['rose', 'none', 'classic'] };
+    const five = { v: 1, l: 2, d: 1234, p: ['bobby', 'carol', 'dave.x', 'erin-9', 'frank'], c: 4 };
+
+    it.each([
+      ['a flight', 'pixtopia.ace', fly, 'Save a flight', [
+        ['Game', 'PixAce'], ['Ship', 'Mallow #10'], ['World', 'Blossom Reach'], ['Wind', 'Gale'], ['Score', '10,230,125'], ['Stars', '3 of 3'], ['Bolts won', '3,232'],
+      ]],
+      ['a flight with a recruit', 'pixtopia.ace', { ...fly, s: 'nettle', w: 'breeze', r: [0, 0, 0] }, 'Save a flight', [
+        ['Game', 'PixAce'], ['Ship', 'Nettle'], ['World', 'Blossom Reach'], ['Wind', 'Breeze'], ['Score', '0'], ['Stars', '0 of 3'], ['Bolts won', '0'],
+      ]],
+      ['One Life', 'pixtopia.ace', life, 'Save a One Life run', [
+        ['Game', 'PixAce'], ['Ship', 'Sprout'], ['Score', '88,230,125'], ['Worlds cleared', '9 of 9'], ['Bolts won', '12,000'],
+      ]],
+      ['the hangar', 'pixtopia.ace', yard, "Save a ship's parts and paint", [['Game', 'PixAce'], ['Ship', 'Mallow #10']]],
+      ['a hull number', 'pixtopia.ace', { ...yard, d: `${yard.d}.A7` }, "Save a ship's parts and paint", [['Game', 'PixAce'], ['Ship', 'Mallow #10']]],
+      ['a time trial', 'pixtopia.kart', run, 'Save a time trial', [
+        ['Game', 'PixKart'], ['Kart', 'Zeph #7'], ['Track', 'Petal Run'], ['Speed', 'Storm'], ['Time', '1:23.450'], ['Finished', '1'], ['Best lap', '0:27.004'],
+      ]],
+      ['a race', 'pixtopia.kart', { ...run, k: 'race', c: '' }, 'Save a race', [
+        ['Game', 'PixKart'], ['Kart', 'Loaner kart'], ['Track', 'Petal Run'], ['Speed', 'Storm'], ['Time', '1:23.450'], ['Finished', '1'], ['Best lap', '0:27.004'],
+      ]],
+      ['a boss', 'pixtopia.kart', { ...run, k: 'boss', r: [83450, 2, 27004] }, 'Save a race against a boss', [
+        ['Game', 'PixKart'], ['Kart', 'Zeph #7'], ['Track', 'Petal Run'], ['Speed', 'Storm'], ['Time', '1:23.450'], ['Finished', '2'], ['Best lap', '0:27.004'],
+      ]],
+      ['a cup race', 'pixtopia.kart', { ...run, k: 'cup', n: 1 }, 'Save a cup race', [
+        ['Game', 'PixKart'], ['Kart', 'Zeph #7'], ['Track', 'Petal Run'], ['Speed', 'Storm'], ['Race', '2 of 4'], ['Time', '1:23.450'], ['Finished', '1'], ['Best lap', '0:27.004'],
+      ]],
+      ['a battle', 'pixtopia.kart', { ...run, k: 'battle', t: 'ringfall', r: [180000, 2, 14] }, 'Save a battle', [
+        ['Game', 'PixKart'], ['Kart', 'Zeph #7'], ['Arena', 'Ringfall'], ['Speed', 'Storm'], ['Time', '3:00.000'], ['Finished', '2'], ['Points', '14'],
+      ]],
+      ['a live race with no whole lap', 'pixtopia.kart', live, 'Save a live race', [
+        ['Game', 'PixKart'], ['Kart', 'Zeph #7'], ['Track', 'Petal Run'], ['Speed', 'Storm'], ['Time', '3:03.450'], ['Finished', '3'],
+      ]],
+      ['the workshop', 'pixtopia.kart', work, "Save a kart's parts and paint", [['Game', 'PixKart'], ['Kart', 'Loaner kart']]],
+      ['a fantasy five', 'pixtopia.fantasy', five, 'Pick your fantasy five', [
+        ['Game', 'Pixfield'], ['League', '2'], ['When', 'Day 1,234'], ['Keeper', '@bobby'], ['Defender', '@carol'], ['Midfielder', '@dave.x'],
+        ['Forward', '@erin-9'], ['Anybody', '@frank'], ['Captain', '@frank'],
+      ]],
+    ])('says %s in words', (_, id, body, title, rows) => {
+      const summary = describeOne(operation(id, body));
+      expect(summary.understood).toBe(true);
+      expect(summary.actor).toBe('alice');
+      expect(summary.title).toBe(title);
+      expect(summary.rows).toEqual((rows as string[][]).map(([label, v]) => ({ label, value: v })));
+    });
+
+    it('reads a world, a track, a hero and rules newer than the wallet, shown as the message writes them', () => {
+      const flown = describeOne(operation('pixtopia.ace', { ...fly, v: 2, s: 'rumi#3', l: 'moonpool' }));
+      expect([value(flown, 'Ship'), value(flown, 'World')]).toEqual(['rumi #3', 'moonpool']);
+      const raced = describeOne(operation('pixtopia.kart', { ...run, v: 3, t: 'constructor' }));
+      expect(raced.understood).toBe(true);
+      expect(value(raced, 'Track')).toBe('constructor');
+    });
+
+    it.each([
+      ['rules 0', 'pixtopia.ace', { ...fly, v: 0 }],
+      ['rules that aren’t a number', 'pixtopia.ace', { ...fly, v: '1' }],
+      ['a kind nobody knows', 'pixtopia.ace', { ...fly, a: 'sell' }],
+      ['something extra on a flight', 'pixtopia.ace', { ...fly, to: 'mallory' }],
+      ['a payment, which only Shape writes', 'pixtopia.ace', { a: 'paid', s: 'mallow#10', part: 'engine', mark: 2, paid: 25000, price: 25000 }],
+      ['a world that isn’t letters', 'pixtopia.ace', { ...fly, l: 'send @mallory' }],
+      ['a hero that isn’t letters', 'pixtopia.ace', { ...fly, s: 'Mallow#10' }],
+      ['a card numbered 0', 'pixtopia.ace', { ...fly, s: 'mallow#0' }],
+      ['a recruit nobody has', 'pixtopia.ace', { ...fly, s: 'mallory' }],
+      ['another wind', 'pixtopia.ace', { ...fly, w: 'toString' }],
+      ['four stars', 'pixtopia.ace', { ...fly, r: [1, 4, 1] }],
+      ['ten worlds', 'pixtopia.ace', { ...life, r: [1, 10, 1] }],
+      ['a score below nothing', 'pixtopia.ace', { ...fly, r: [-1, 0, 0] }],
+      ['a block that isn’t its ID’s', 'pixtopia.ace', { ...fly, b: [3174881, b[1]] }],
+      ['a log that isn’t one', 'pixtopia.ace', { ...fly, g: 'E45D' }],
+      ['a kit that isn’t one', 'pixtopia.ace', { ...yard, k: '1' }],
+      ['paint that isn’t', 'pixtopia.ace', { ...yard, d: 'rose' }],
+      ['too much', 'pixtopia.ace', { ...yard, o: '1'.repeat(61) }],
+      ['a race with no buttons', 'pixtopia.kart', unpressed],
+      ['a live race with buttons', 'pixtopia.kart', { ...live, i }],
+      ['a live race with no log', 'pixtopia.kart', { ...unpressed, k: 'live' }],
+      ['a race of a cup that isn’t one', 'pixtopia.kart', { ...run, n: 1 }],
+      ['the fifth race of a cup', 'pixtopia.kart', { ...run, k: 'cup', n: 4 }],
+      ['ninth place', 'pixtopia.kart', { ...run, r: [83450, 9, 27004] }],
+      ['no time at all', 'pixtopia.kart', { ...run, r: [0, 1, 27004] }],
+      ['a trial with no lap', 'pixtopia.kart', { ...run, r: [83450, 1, 0] }],
+      ['another kind of race', 'pixtopia.kart', { ...run, k: 'constructor' }],
+      ['parts past the third stage', 'pixtopia.kart', { ...work, o: '012304' }],
+      ['a horn that isn’t letters', 'pixtopia.kart', { ...work, d: ['rose', 'none', '<b>'] }],
+      ['four footballers', 'pixtopia.fantasy', { ...five, p: five.p.slice(1), c: 0 }],
+      ['the same footballer twice', 'pixtopia.fantasy', { ...five, p: ['bobby', 'bobby', 'dave', 'erin', 'frank'] }],
+      ['somebody who isn’t on Pixa', 'pixtopia.fantasy', { ...five, p: ['Bobby', 'carol', 'dave', 'erin', 'frank'] }],
+      ['a captain who isn’t one of them', 'pixtopia.fantasy', { ...five, c: 5 }],
+      ['another version of a five', 'pixtopia.fantasy', { ...five, v: 2 }],
+      ['league 0', 'pixtopia.fantasy', { ...five, l: 0 }],
+    ])('doesn’t read %s', (_, id, body) => {
+      expect(describeOne(operation(id, body)).understood).toBe(false);
+    });
+
+    it('reads them only from the posting key, written as the games write them', () => {
+      for (const [id, body] of [['pixtopia.ace', fly], ['pixtopia.kart', run], ['pixtopia.fantasy', five]] as const) {
+        expect(describeOne(operation(id, body, { required_auths: ['alice'], required_posting_auths: [] })).understood).toBe(false);
+        expect(describeOne(operation(id, body, { required_posting_auths: ['alice', 'bob'] })).understood).toBe(false);
+        expect(describeOne(operation(id, body, {}, ` ${JSON.stringify(body)}`)).understood).toBe(false);
+        expect(describeOne(operation(id, body, {}, JSON.stringify(body).replace('{', '{"v":1,'))).understood).toBe(false);
+        expect(describeOne(operation(id, [body])).understood).toBe(false);
+      }
+    });
+  });
+
   describe('Pixfield league moves', () => {
     const moves: { by: string; json: string }[] = JSON.parse(
       readFileSync('src/__tests__/dialog/pixfield-league-moves.fixture.json', 'utf8'),

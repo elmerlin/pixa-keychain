@@ -4247,6 +4247,18 @@
     "message": "Pixfield league moves",
     "description": "What a saved approval lets a site do. Pixfield is a game's name"
   },
+  "approval_pixfield_fantasy": {
+    "message": "Pixfield fantasy fives",
+    "description": "What a saved approval lets a site do. Pixfield is a game's name"
+  },
+  "approval_pixace": {
+    "message": "PixAce flights and hangar work",
+    "description": "What a saved approval lets a site do. PixAce is a game's name"
+  },
+  "approval_pixkart": {
+    "message": "PixKart races and workshop work",
+    "description": "What a saved approval lets a site do. PixKart is a game's name"
+  },
   "dialog_op_place_update": {
     "message": "Update your pieces on the world map"
   },
@@ -4739,6 +4751,137 @@
   },
   "dialog_op_league_dress_own": {
     "message": "Go back to your club's own kits and crest"
+  },
+  "dialog_op_fantasy_pick": {
+    "message": "Pick your fantasy five",
+    "description": "Naming five footballers to score points in a round of a league"
+  },
+  "dialog_op_fantasy_keeper": {
+    "message": "Keeper",
+    "description": "A goalkeeper"
+  },
+  "dialog_op_fantasy_defender": {
+    "message": "Defender"
+  },
+  "dialog_op_fantasy_midfielder": {
+    "message": "Midfielder"
+  },
+  "dialog_op_fantasy_forward": {
+    "message": "Forward",
+    "description": "A footballer who plays in attack"
+  },
+  "dialog_op_fantasy_anybody": {
+    "message": "Anybody",
+    "description": "The fifth place in the team, open to a footballer of any position"
+  },
+  "dialog_op_out_of": {
+    "message": "$1 of $2",
+    "description": "$1 is a count and $2 the most it could be, as in 2 of 3 stars"
+  },
+  "dialog_op_ace_pixace": {
+    "message": "PixAce",
+    "description": "A game's name"
+  },
+  "dialog_op_ace_fly": {
+    "message": "Save a flight",
+    "description": "Putting the result of a flight in a game on the chain"
+  },
+  "dialog_op_ace_life": {
+    "message": "Save a One Life run",
+    "description": "One Life is a way to play: every world in a row with one ship"
+  },
+  "dialog_op_ace_yard": {
+    "message": "Save a ship's parts and paint",
+    "description": "The parts fitted to a ship in a game, and its paint"
+  },
+  "dialog_op_ace_ship": {
+    "message": "Ship",
+    "description": "A label: whose ship is flown"
+  },
+  "dialog_op_ace_world": {
+    "message": "World",
+    "description": "A label: the level a flight was over"
+  },
+  "dialog_op_ace_wind": {
+    "message": "Wind",
+    "description": "A label: how hard it was, from Breeze to Storm"
+  },
+  "dialog_op_ace_score": {
+    "message": "Score"
+  },
+  "dialog_op_ace_stars": {
+    "message": "Stars"
+  },
+  "dialog_op_ace_worlds": {
+    "message": "Worlds cleared"
+  },
+  "dialog_op_ace_bolts": {
+    "message": "Bolts won",
+    "description": "What is won in the game and spent on parts, like nuts and bolts"
+  },
+  "dialog_op_kart_pixkart": {
+    "message": "PixKart",
+    "description": "A game's name"
+  },
+  "dialog_op_kart_race": {
+    "message": "Save a race",
+    "description": "Putting the result of a race in a game on the chain"
+  },
+  "dialog_op_kart_trial": {
+    "message": "Save a time trial"
+  },
+  "dialog_op_kart_cup": {
+    "message": "Save a cup race"
+  },
+  "dialog_op_kart_boss": {
+    "message": "Save a race against a boss"
+  },
+  "dialog_op_kart_live": {
+    "message": "Save a live race",
+    "description": "A race against other people at the same time"
+  },
+  "dialog_op_kart_battle": {
+    "message": "Save a battle",
+    "description": "A fight between karts in an arena"
+  },
+  "dialog_op_kart_work": {
+    "message": "Save a kart's parts and paint",
+    "description": "The parts fitted to a kart in a game, and its paint"
+  },
+  "dialog_op_kart_kart": {
+    "message": "Kart",
+    "description": "A label: whose kart is driven"
+  },
+  "dialog_op_kart_loaner": {
+    "message": "Loaner kart",
+    "description": "The kart lent to anyone with no hero card"
+  },
+  "dialog_op_kart_track": {
+    "message": "Track"
+  },
+  "dialog_op_kart_arena": {
+    "message": "Arena"
+  },
+  "dialog_op_kart_pace": {
+    "message": "Speed",
+    "description": "A label: how fast it was, from Breeze to Storm"
+  },
+  "dialog_op_kart_leg": {
+    "message": "Race",
+    "description": "A label: which race of a cup this was, as in 2 of 4"
+  },
+  "dialog_op_kart_time": {
+    "message": "Time"
+  },
+  "dialog_op_kart_place": {
+    "message": "Finished",
+    "description": "A label: where someone finished, 1 being first"
+  },
+  "dialog_op_kart_points": {
+    "message": "Points"
+  },
+  "dialog_op_kart_lap": {
+    "message": "Best lap"
   },
   "dialog_op_game_camp_mistral": {
     "message": "Mistral Shoals"

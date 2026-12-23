@@ -2054,6 +2054,185 @@ const leagueMove = (actor: string, json: unknown): Described => {
   };
 };
 
+// A fantasy five for a round of a Pixfield league (`pixtopia.fantasy`, Pixtopia's `src/lib/pixfield/fantasy/move.ts`): who's
+// in each place, in the game's own order, and which of them is captain.
+const FANTASY_ID = 'pixtopia.fantasy';
+const FANTASY_BYTES = 400;
+const FANTASY_PLACES = [
+  'dialog_op_fantasy_keeper',
+  'dialog_op_fantasy_defender',
+  'dialog_op_fantasy_midfielder',
+  'dialog_op_fantasy_forward',
+  'dialog_op_fantasy_anybody',
+];
+const fantasyFive = (actor: string, json: unknown): Described => {
+  if (string(json).length > FANTASY_BYTES) throw new Unreadable();
+  const v = exactly(canonical(json), ['v', 'l', 'd', 'p', 'c']);
+  if (v.v !== 1) throw new Unreadable();
+  const five = list(v.p).map(handle);
+  if (five.length !== FANTASY_PLACES.length || new Set(five).size !== five.length) throw new Unreadable();
+  const captain = five[whole(v.c, 0, five.length - 1)];
+  return {
+    actor,
+    title: say('dialog_op_fantasy_pick'),
+    rows: [
+      row('dialog_op_game', say('dialog_op_field_pixfield')),
+      row('dialog_op_league', String(whole(v.l, 1, MOST_LEAGUES))),
+      row('dialog_op_league_when', say('dialog_op_league_day', counted(whole(v.d, 0, LEAGUE_DAYS)))),
+      ...five.map((player, place) => row(FANTASY_PLACES[place], player)),
+      row('dialog_op_league_captain', captain),
+    ],
+  };
+};
+
+// PixAce and PixKart, Pixtopia's two hero card games. Each flight, race and visit to the hangar or the workshop is one app
+// message from the player's own account, read here as strictly as the games read them (Pixtopia's
+// `src/lib/pixace/ace-move.ts` and `src/lib/pixkart/kart-move.ts`). None of it spends anything but what's won in the game: a
+// part bought with PIXA is a transfer, which is always asked about. `v` isn't how the message is written but which rules it was
+// played by, which the games change whenever flying or driving does, so any is read; and a world, a track or a hero the wallet
+// has no name for yet is shown as the message writes it, a few plain letters.
+const ACE_ID = 'pixtopia.ace';
+const ACE_BYTES = 2048;
+const KART_ID = 'pixtopia.kart';
+const KART_BYTES = 8192;
+const MOST_RULES = 999;
+// Names, so never translated.
+const HEROES: Record<string, string> = {
+  mallow: 'Mallow', zeph: 'Zeph', orlo: 'Orlo', ottoline: 'Ottoline', pyra: 'Pyra', fenwick: 'Fenwick', lyra: 'Lyra', rook: 'Rook', nona: 'Nona',
+};
+const ACE_RECRUITS: Record<string, string> = { sprout: 'Sprout', bean: 'Bean', nettle: 'Nettle' };
+const ACE_WORLDS: Record<string, string> = {
+  blossom: 'Blossom Reach', thunder: 'The Thunderhead', wreck: 'The Wreckyards', bells: 'The Drowned Bells', cinder: 'Cinder Maw',
+  hedge: 'The Last Hedge', palace: 'The Palace of Strings', forts: 'The Star Forts', lamps: 'The Long Lamplight',
+};
+const KART_TRACKS: Record<string, string> = {
+  petal: 'Petal Run', cinder: 'Cinder Deep', glowcap: 'Glowcap Hollow', whaleback: 'Whaleback', cascade: 'Cascade Arches',
+  saltglass: 'Saltglass Flats', rootway: 'Rootway Market', eclipse: 'Eclipse Way', ringfall: 'Ringfall', emberbowl: 'Emberbowl',
+};
+const PACES: Record<string, string> = { breeze: 'Breeze', gale: 'Gale', storm: 'Storm' };
+const named = (table: Record<string, string>, id: string) => (hasOwn(table, id) ? table[id] : id);
+// A hero card is its hero and its number.
+const heroCard = (value: unknown) => {
+  const [hero, serial] = matching(/^[a-z]{3,12}#[1-9][0-9]{0,3}$/, value).split('#');
+  return `${named(HEROES, hero)} #${serial}`;
+};
+// The Pixa block it began in and the start of that block's ID, which begins with the block's own number.
+const beganIn = (value: unknown) => {
+  const block = list(value);
+  if (block.length !== 2) throw new Unreadable();
+  const id = matching(/^[0-9a-f]{16}$/, block[1]);
+  if (parseInt(id.slice(0, 8), 16) !== whole(block[0], 1, 0xffffffff)) throw new Unreadable();
+};
+const three = (value: unknown) => {
+  const figures = list(value);
+  if (figures.length !== 3) throw new Unreadable();
+  return figures;
+};
+const outOf = (value: number, most: number) => say('dialog_op_out_of', String(value), String(most));
+const LOG = /^[0-9a-f]{32}$/;
+
+const ACE_KIT = /^[1-9][1-3](?:00|[1-9][1-3]){3}[1-3]{4}$/;
+const ACE_LOOK = /^[a-z]{2,12}(?:\.[a-z]{2,12}){7}(?:\.[A-Z0-9]{1,3})?$/;
+const aceMove = (actor: string, json: unknown): Described => {
+  if (string(json).length > ACE_BYTES) throw new Unreadable();
+  const v = fields(canonical(json));
+  whole(v.v, 1, MOST_RULES);
+  const ship = row(
+    'dialog_op_ace_ship',
+    typeof v.s === 'string' && hasOwn(ACE_RECRUITS, v.s) ? ACE_RECRUITS[v.s] : heroCard(v.s),
+  );
+  const game = row('dialog_op_game', say('dialog_op_ace_pixace'));
+  if (v.a === 'yard') {
+    exactly(v, ['v', 'a', 's', 'o', 'k', 'd']);
+    matching(/^[0-3]{25,60}$/, v.o);
+    matching(ACE_KIT, v.k);
+    matching(ACE_LOOK, v.d);
+    return { actor, title: say('dialog_op_ace_yard'), rows: [game, ship] };
+  }
+  const life = v.a === 'life';
+  if (!life && v.a !== 'fly') throw new Unreadable();
+  exactly(v, life ? ['v', 'a', 's', 'b', 'r', 'g'] : ['v', 'a', 's', 'l', 'w', 'k', 'b', 'r', 'g']);
+  beganIn(v.b);
+  matching(LOG, v.g);
+  const [score, got, bolts] = three(v.r);
+  const most = life ? 9 : 3;
+  const where = life
+    ? []
+    : [
+        row('dialog_op_ace_world', named(ACE_WORLDS, matching(/^[a-z]{3,12}$/, v.l))),
+        row('dialog_op_ace_wind', oneOf(PACES, v.w)),
+      ];
+  if (!life) matching(ACE_KIT, v.k);
+  return {
+    actor,
+    title: say(life ? 'dialog_op_ace_life' : 'dialog_op_ace_fly'),
+    rows: [
+      game,
+      ship,
+      ...where,
+      row('dialog_op_ace_score', counted(whole(score, 0, 2_000_000_000))),
+      row(life ? 'dialog_op_ace_worlds' : 'dialog_op_ace_stars', outOf(whole(got, 0, most), most)),
+      row('dialog_op_ace_bolts', counted(whole(bolts, 0, 1_000_000))),
+    ],
+  };
+};
+
+const KART_RUNS: Record<string, string> = {
+  race: 'dialog_op_kart_race',
+  trial: 'dialog_op_kart_trial',
+  cup: 'dialog_op_kart_cup',
+  boss: 'dialog_op_kart_boss',
+  live: 'dialog_op_kart_live',
+  battle: 'dialog_op_kart_battle',
+};
+const KART_FITTED = /^[0-3]{6}[01]{2}$/;
+const MOST_RACE_MS = 600_000;
+// 83450 is 1:23.450.
+const raceTime = (ms: number) =>
+  `${Math.floor(ms / 60000)}:${String(Math.floor((ms % 60000) / 1000)).padStart(2, '0')}.${String(ms % 1000).padStart(3, '0')}`;
+const kartMove = (actor: string, json: unknown): Described => {
+  if (string(json).length > KART_BYTES) throw new Unreadable();
+  const v = fields(canonical(json));
+  whole(v.v, 1, MOST_RULES);
+  const kart = row('dialog_op_kart_kart', v.c === '' ? say('dialog_op_kart_loaner') : heroCard(v.c));
+  const game = row('dialog_op_game', say('dialog_op_kart_pixkart'));
+  if (v.a === 'work') {
+    exactly(v, ['v', 'a', 'c', 'o', 'm', 'd']);
+    matching(/^[0-3]{6}$/, v.o);
+    matching(KART_FITTED, v.m);
+    three(v.d).forEach((look) => matching(/^[a-z]{2,16}$/, look));
+    return { actor, title: say('dialog_op_kart_work'), rows: [game, kart] };
+  }
+  if (v.a !== 'run') throw new Unreadable();
+  const title = say(oneOf(KART_RUNS, v.k));
+  // A race against other people says where its log is kept; every other run carries the buttons it was driven with.
+  const live = v.k === 'live';
+  const cup = v.k === 'cup';
+  const battle = v.k === 'battle';
+  exactly(v, ['v', 'a', 'k', 't', 'p', 'c', 'm', 'b', 'r', ...(cup ? ['n'] : []), live ? 'g' : 'i']);
+  matching(KART_FITTED, v.m);
+  beganIn(v.b);
+  if (live) matching(LOG, v.g);
+  else matching(/^[A-Za-z0-9_-]{2,8000}$/, v.i);
+  const [time, place, last] = three(v.r);
+  const lap = battle ? 0 : whole(last, live ? 0 : 1, MOST_RACE_MS);
+  return {
+    actor,
+    title,
+    rows: [
+      game,
+      kart,
+      row(battle ? 'dialog_op_kart_arena' : 'dialog_op_kart_track', named(KART_TRACKS, matching(/^[a-z]{3,16}$/, v.t))),
+      row('dialog_op_kart_pace', oneOf(PACES, v.p)),
+      ...(cup ? [row('dialog_op_kart_leg', outOf(whole(v.n, 0, 3) + 1, 4))] : []),
+      row('dialog_op_kart_time', raceTime(whole(time, 1, MOST_RACE_MS))),
+      row('dialog_op_kart_place', String(whole(place, 1, 8))),
+      ...(battle ? [row('dialog_op_kart_points', String(whole(last, 0, 999)))] : []),
+      ...(lap ? [row('dialog_op_kart_lap', raceTime(lap))] : []),
+    ],
+  };
+};
+
 const gameMove = (actor: string, payload: unknown): Described => {
   const move = exactly(payload, ['v', 'do']);
   if (move.v !== 1) throw new Unreadable();
@@ -2095,6 +2274,9 @@ const customJson = (v: Fields): Described => {
     v.id === PLACE_ID ||
     v.id === FIELD_ID ||
     v.id === LEAGUE_ID ||
+    v.id === FANTASY_ID ||
+    v.id === ACE_ID ||
+    v.id === KART_ID ||
     v.id === 'rc'
   ) {
     exactly(v, ['id', 'json', 'required_auths', 'required_posting_auths']);
@@ -2102,6 +2284,9 @@ const customJson = (v: Fields): Described => {
     if (v.id === PLACE_ID) return mapPins(actor, v.json);
     if (v.id === FIELD_ID) return matchDay(actor, v.json);
     if (v.id === LEAGUE_ID) return leagueMove(actor, v.json);
+    if (v.id === FANTASY_ID) return fantasyFive(actor, v.json);
+    if (v.id === ACE_ID) return aceMove(actor, v.json);
+    if (v.id === KART_ID) return kartMove(actor, v.json);
     const payload = canonical(v.json);
     if (v.id === GAME_ID) return gameMove(actor, payload);
     if (v.id === CREW_CALL_ID) return crewCall(actor, payload);

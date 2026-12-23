@@ -1308,6 +1308,52 @@ const run = async () => {
         ]),
         'Arrange a friendly with Atlético Monteverde',
       ],
+      // A flight in PixAce, a race in PixKart and a fantasy five in Pixfield, each saved as it ends.
+      [
+        'dialog-pixace-flight',
+        signTx([
+          [
+            'custom_json',
+            {
+              required_auths: [],
+              required_posting_auths: [ACCOUNT],
+              id: 'pixtopia.ace',
+              json: JSON.stringify({ v: 1, a: 'fly', s: 'mallow#10', l: 'blossom', w: 'gale', k: '115151412222', b: [3174880, '003071e090d3bef8'], r: [10230125, 3, 3232], g: 'e45d9559af9e3e1ae3d8618e3ff72de1' }),
+            },
+          ],
+        ]),
+        'Save a flight',
+      ],
+      [
+        'dialog-pixkart-race',
+        signTx([
+          [
+            'custom_json',
+            {
+              required_auths: [],
+              required_posting_auths: [ACCOUNT],
+              id: 'pixtopia.kart',
+              json: JSON.stringify({ v: 1, a: 'run', k: 'cup', t: 'petal', p: 'storm', c: 'zeph#7', m: '01230110', b: [3174880, '003071e090d3bef8'], n: 1, r: [83450, 1, 27004], i: 'AAECAwQF' }),
+            },
+          ],
+        ]),
+        'Save a cup race',
+      ],
+      [
+        'dialog-pixfield-fantasy',
+        signTx([
+          [
+            'custom_json',
+            {
+              required_auths: [],
+              required_posting_auths: [ACCOUNT],
+              id: 'pixtopia.fantasy',
+              json: JSON.stringify({ v: 1, l: 2, d: 33, p: ['bobby', 'carol', 'dave', 'erin', 'frank'], c: 3 }),
+            },
+          ],
+        ]),
+        'Pick your fantasy five',
+      ],
       // Pixa's NFTs, from hardfork 31, as Pixtopia sends them: by the active key, never approved for later.
       [
         'dialog-nft-mint',
@@ -1526,7 +1572,7 @@ const run = async () => {
             problems.push("an unknown operation shouldn't offer Don't ask again");
         }
         if (
-          (name.startsWith('dialog-pixholm') || name.startsWith('dialog-pixfield')) &&
+          /^dialog-pix(holm|field|ace|kart)/.test(name) &&
           !(await dialog.evaluate(() => document.body.innerText.includes("Don't ask again")))
         )
           problems.push(`${name} should offer Don't ask again`);

@@ -3043,6 +3043,15 @@
   "approval_pixfield_league": {
     "message": "jogadas nas ligas do Pixfield"
   },
+  "approval_pixfield_fantasy": {
+    "message": "cincos de fantasia do Pixfield"
+  },
+  "approval_pixace": {
+    "message": "voos e trabalhos de hangar do PixAce"
+  },
+  "approval_pixkart": {
+    "message": "corridas e trabalhos de oficina do PixKart"
+  },
   "dialog_op_place_update": {
     "message": "Atualizar suas obras no mapa do mundo"
   },
@@ -3486,6 +3495,114 @@
   },
   "dialog_op_league_dress_own": {
     "message": "Voltar aos uniformes e ao escudo originais do seu clube"
+  },
+  "dialog_op_fantasy_pick": {
+    "message": "Escolher seu cinco de fantasia"
+  },
+  "dialog_op_fantasy_keeper": {
+    "message": "Goleiro"
+  },
+  "dialog_op_fantasy_defender": {
+    "message": "Defensor"
+  },
+  "dialog_op_fantasy_midfielder": {
+    "message": "Meio-campista"
+  },
+  "dialog_op_fantasy_forward": {
+    "message": "Atacante"
+  },
+  "dialog_op_fantasy_anybody": {
+    "message": "Qualquer posição"
+  },
+  "dialog_op_out_of": {
+    "message": "$1 de $2"
+  },
+  "dialog_op_ace_pixace": {
+    "message": "PixAce"
+  },
+  "dialog_op_ace_fly": {
+    "message": "Salvar um voo"
+  },
+  "dialog_op_ace_life": {
+    "message": "Salvar uma partida de One Life"
+  },
+  "dialog_op_ace_yard": {
+    "message": "Salvar as peças e a pintura de uma nave"
+  },
+  "dialog_op_ace_ship": {
+    "message": "Nave"
+  },
+  "dialog_op_ace_world": {
+    "message": "Mundo"
+  },
+  "dialog_op_ace_wind": {
+    "message": "Vento"
+  },
+  "dialog_op_ace_score": {
+    "message": "Pontuação"
+  },
+  "dialog_op_ace_stars": {
+    "message": "Estrelas"
+  },
+  "dialog_op_ace_worlds": {
+    "message": "Mundos vencidos"
+  },
+  "dialog_op_ace_bolts": {
+    "message": "Parafusos ganhos"
+  },
+  "dialog_op_kart_pixkart": {
+    "message": "PixKart"
+  },
+  "dialog_op_kart_race": {
+    "message": "Salvar uma corrida"
+  },
+  "dialog_op_kart_trial": {
+    "message": "Salvar uma prova contra o relógio"
+  },
+  "dialog_op_kart_cup": {
+    "message": "Salvar uma corrida de copa"
+  },
+  "dialog_op_kart_boss": {
+    "message": "Salvar uma corrida contra um chefe"
+  },
+  "dialog_op_kart_live": {
+    "message": "Salvar uma corrida ao vivo"
+  },
+  "dialog_op_kart_battle": {
+    "message": "Salvar uma batalha"
+  },
+  "dialog_op_kart_work": {
+    "message": "Salvar as peças e a pintura de um kart"
+  },
+  "dialog_op_kart_kart": {
+    "message": "Kart"
+  },
+  "dialog_op_kart_loaner": {
+    "message": "Kart emprestado"
+  },
+  "dialog_op_kart_track": {
+    "message": "Pista"
+  },
+  "dialog_op_kart_arena": {
+    "message": "Arena"
+  },
+  "dialog_op_kart_pace": {
+    "message": "Velocidade"
+  },
+  "dialog_op_kart_leg": {
+    "message": "Corrida"
+  },
+  "dialog_op_kart_time": {
+    "message": "Tempo"
+  },
+  "dialog_op_kart_place": {
+    "message": "Posição"
+  },
+  "dialog_op_kart_points": {
+    "message": "Pontos"
+  },
+  "dialog_op_kart_lap": {
+    "message": "Melhor volta"
   },
   "dialog_op_game_camp_mistral": {
     "message": "Mistral Shoals"

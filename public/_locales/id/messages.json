@@ -3055,6 +3055,15 @@
   "approval_pixfield_league": {
     "message": "langkah di liga Pixfield"
   },
+  "approval_pixfield_fantasy": {
+    "message": "tim fantasi Pixfield"
+  },
+  "approval_pixace": {
+    "message": "penerbangan dan pekerjaan hanggar PixAce"
+  },
+  "approval_pixkart": {
+    "message": "balapan dan pekerjaan bengkel PixKart"
+  },
   "dialog_op_place_update": {
     "message": "Perbarui karyamu di peta dunia"
   },
@@ -3498,6 +3507,114 @@
   },
   "dialog_op_league_dress_own": {
     "message": "Kembali ke seragam dan lambang asli klubmu"
+  },
+  "dialog_op_fantasy_pick": {
+    "message": "Pilih tim fantasimu"
+  },
+  "dialog_op_fantasy_keeper": {
+    "message": "Kiper"
+  },
+  "dialog_op_fantasy_defender": {
+    "message": "Bek"
+  },
+  "dialog_op_fantasy_midfielder": {
+    "message": "Gelandang"
+  },
+  "dialog_op_fantasy_forward": {
+    "message": "Penyerang"
+  },
+  "dialog_op_fantasy_anybody": {
+    "message": "Bebas"
+  },
+  "dialog_op_out_of": {
+    "message": "$1 dari $2"
+  },
+  "dialog_op_ace_pixace": {
+    "message": "PixAce"
+  },
+  "dialog_op_ace_fly": {
+    "message": "Simpan penerbangan"
+  },
+  "dialog_op_ace_life": {
+    "message": "Simpan permainan One Life"
+  },
+  "dialog_op_ace_yard": {
+    "message": "Simpan suku cadang dan cat pesawat"
+  },
+  "dialog_op_ace_ship": {
+    "message": "Pesawat"
+  },
+  "dialog_op_ace_world": {
+    "message": "Dunia"
+  },
+  "dialog_op_ace_wind": {
+    "message": "Angin"
+  },
+  "dialog_op_ace_score": {
+    "message": "Skor"
+  },
+  "dialog_op_ace_stars": {
+    "message": "Bintang"
+  },
+  "dialog_op_ace_worlds": {
+    "message": "Dunia yang ditaklukkan"
+  },
+  "dialog_op_ace_bolts": {
+    "message": "Baut yang didapat"
+  },
+  "dialog_op_kart_pixkart": {
+    "message": "PixKart"
+  },
+  "dialog_op_kart_race": {
+    "message": "Simpan balapan"
+  },
+  "dialog_op_kart_trial": {
+    "message": "Simpan balapan waktu"
+  },
+  "dialog_op_kart_cup": {
+    "message": "Simpan balapan piala"
+  },
+  "dialog_op_kart_boss": {
+    "message": "Simpan balapan melawan bos"
+  },
+  "dialog_op_kart_live": {
+    "message": "Simpan balapan langsung"
+  },
+  "dialog_op_kart_battle": {
+    "message": "Simpan pertempuran"
+  },
+  "dialog_op_kart_work": {
+    "message": "Simpan suku cadang dan cat gokar"
+  },
+  "dialog_op_kart_kart": {
+    "message": "Gokar"
+  },
+  "dialog_op_kart_loaner": {
+    "message": "Gokar pinjaman"
+  },
+  "dialog_op_kart_track": {
+    "message": "Lintasan"
+  },
+  "dialog_op_kart_arena": {
+    "message": "Arena"
+  },
+  "dialog_op_kart_pace": {
+    "message": "Kecepatan"
+  },
+  "dialog_op_kart_leg": {
+    "message": "Balapan"
+  },
+  "dialog_op_kart_time": {
+    "message": "Waktu"
+  },
+  "dialog_op_kart_place": {
+    "message": "Peringkat"
+  },
+  "dialog_op_kart_points": {
+    "message": "Poin"
+  },
+  "dialog_op_kart_lap": {
+    "message": "Putaran terbaik"
   },
   "dialog_op_game_camp_mistral": {
     "message": "Mistral Shoals"

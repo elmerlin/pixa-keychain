@@ -1304,6 +1304,34 @@ describe('saved approvals', () => {
     expect(approvalFor({ ...(custom as object), method: 'Active' } as never)).toBeNull();
   });
 
+  it.each([
+    ['pixtopia.ace', 'approval_pixace', { v: 1, a: 'yard', s: 'sprout', o: '1'.repeat(25), k: '110000001111', d: 'rose.blush.cream.plain.gloss.gold.rose.petals' }, { s: 'mallow#10' }, { a: 'paid' }],
+    ['pixtopia.kart', 'approval_pixkart', { v: 1, a: 'work', c: '', o: '000000', m: '00000000', d: ['rose', 'none', 'classic'] }, { c: 'zeph#7' }, { a: 'paid' }],
+    ['pixtopia.fantasy', 'approval_pixfield_fantasy', { v: 1, l: 1, d: 3, p: ['bobby', 'carol', 'dave', 'erin', 'frank'], c: 0 }, { c: 2 }, { v: 2 }],
+  ])('can save a %s move, and that covers nothing but its game', (id, words, body, other, broken) => {
+    const move = (more = {}, by = 'alice') => [
+      'custom_json',
+      { id, required_auths: [], required_posting_auths: [by], json: JSON.stringify({ ...body, ...more }) },
+    ];
+    const approval = approvalFor(signTx([move()]))!;
+    expect(approval).toBe(`signTx:custom_json/${id}`);
+    expect(approvalWords(approval)).toBe(words);
+    expect(isWhitelisted(saved(approval), signTx([move()]), 'site.test', rpc)).toBe(true);
+    // Another of the same game's is the same kind of request, and so are a few of them signed together, as they're sent.
+    expect(isWhitelisted(saved(approval), signTx([move(other)]), 'site.test', rpc)).toBe(true);
+    expect(isWhitelisted(saved(approval), signTx([move(), move(other)]), 'site.test', rpc)).toBe(true);
+    // Nothing else rides along, and no other game's approval covers it.
+    expect(isWhitelisted(saved(approval), signTx([move(), follow]), 'site.test', rpc)).toBe(false);
+    expect(isWhitelisted(saved(approval), signTx([move(), vote]), 'site.test', rpc)).toBe(false);
+    for (const game of ['game', 'league', 'field', 'ace', 'kart', 'fantasy'].filter((name) => `pixtopia.${name}` !== id))
+      expect(isWhitelisted(saved(`signTx:custom_json/pixtopia.${game}`), signTx([move()]), 'site.test', rpc)).toBe(false);
+    // Nor another site, what doesn't read, or someone else's.
+    expect(isWhitelisted(saved(approval), signTx([move()]), 'other.test', rpc)).toBe(false);
+    expect(approvalFor(signTx([move(broken)]))).toBeNull();
+    expect(isWhitelisted(saved(approval), signTx([move(), move(broken)]), 'site.test', rpc)).toBe(false);
+    expect(approvalFor(signTx([move({}, 'bob')]))).toBeNull();
+  });
+
   it('keeps one custom_json apart from another', () => {
     const custom = (id: string, json = '{}') =>
       ({

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.6
+
+- **PixAce can be approved once.** A flight now says whose ship it was, the world, the wind, the score, the stars and the
+  bolts won, a One Life run how many worlds it cleared, and work in the hangar which ship it's for. It used to show the raw
+  data and ask after every flight.
+- **PixKart can be approved once.** Races, time trials, cups, bosses, live races and battles say the kart, the track, the
+  time and where you finished, and work in the workshop which kart it's for.
+- **Pixfield's fantasy fives can be approved once,** apart from league moves: who's in each place, the captain, and which
+  round of which league it's for.
+- A world, a track, a hero or a new set of rules added to PixAce or PixKart later is read without a new version of the
+  wallet. Buying a part with PIXA is a transfer, so it's still asked about every time.
+
 ## 0.2.5
 
 - **Pixfield's training sessions, words and the physio can be approved once.** A manager now has hours of their own to

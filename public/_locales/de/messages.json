@@ -3055,6 +3055,15 @@
   "approval_pixfield_league": {
     "message": "Züge in Pixfield-Ligen"
   },
+  "approval_pixfield_fantasy": {
+    "message": "Pixfield-Fantasy-Fünfer"
+  },
+  "approval_pixace": {
+    "message": "PixAce-Flüge und Hangararbeiten"
+  },
+  "approval_pixkart": {
+    "message": "PixKart-Rennen und Werkstattarbeiten"
+  },
   "dialog_op_place_update": {
     "message": "Deine Werke auf der Weltkarte aktualisieren"
   },
@@ -3498,6 +3507,114 @@
   },
   "dialog_op_league_dress_own": {
     "message": "Zu den eigenen Trikots und dem Wappen deines Vereins zurückkehren"
+  },
+  "dialog_op_fantasy_pick": {
+    "message": "Deinen Fantasy-Fünfer aufstellen"
+  },
+  "dialog_op_fantasy_keeper": {
+    "message": "Torwart"
+  },
+  "dialog_op_fantasy_defender": {
+    "message": "Verteidiger"
+  },
+  "dialog_op_fantasy_midfielder": {
+    "message": "Mittelfeldspieler"
+  },
+  "dialog_op_fantasy_forward": {
+    "message": "Stürmer"
+  },
+  "dialog_op_fantasy_anybody": {
+    "message": "Beliebig"
+  },
+  "dialog_op_out_of": {
+    "message": "$1 von $2"
+  },
+  "dialog_op_ace_pixace": {
+    "message": "PixAce"
+  },
+  "dialog_op_ace_fly": {
+    "message": "Einen Flug speichern"
+  },
+  "dialog_op_ace_life": {
+    "message": "Einen One-Life-Lauf speichern"
+  },
+  "dialog_op_ace_yard": {
+    "message": "Teile und Lackierung eines Schiffs speichern"
+  },
+  "dialog_op_ace_ship": {
+    "message": "Schiff"
+  },
+  "dialog_op_ace_world": {
+    "message": "Welt"
+  },
+  "dialog_op_ace_wind": {
+    "message": "Wind"
+  },
+  "dialog_op_ace_score": {
+    "message": "Punkte"
+  },
+  "dialog_op_ace_stars": {
+    "message": "Sterne"
+  },
+  "dialog_op_ace_worlds": {
+    "message": "Geschaffte Welten"
+  },
+  "dialog_op_ace_bolts": {
+    "message": "Gewonnene Bolzen"
+  },
+  "dialog_op_kart_pixkart": {
+    "message": "PixKart"
+  },
+  "dialog_op_kart_race": {
+    "message": "Ein Rennen speichern"
+  },
+  "dialog_op_kart_trial": {
+    "message": "Ein Zeitfahren speichern"
+  },
+  "dialog_op_kart_cup": {
+    "message": "Ein Pokalrennen speichern"
+  },
+  "dialog_op_kart_boss": {
+    "message": "Ein Rennen gegen einen Boss speichern"
+  },
+  "dialog_op_kart_live": {
+    "message": "Ein Live-Rennen speichern"
+  },
+  "dialog_op_kart_battle": {
+    "message": "Einen Kampf speichern"
+  },
+  "dialog_op_kart_work": {
+    "message": "Teile und Lackierung eines Karts speichern"
+  },
+  "dialog_op_kart_kart": {
+    "message": "Kart"
+  },
+  "dialog_op_kart_loaner": {
+    "message": "Leihkart"
+  },
+  "dialog_op_kart_track": {
+    "message": "Strecke"
+  },
+  "dialog_op_kart_arena": {
+    "message": "Arena"
+  },
+  "dialog_op_kart_pace": {
+    "message": "Tempo"
+  },
+  "dialog_op_kart_leg": {
+    "message": "Rennen"
+  },
+  "dialog_op_kart_time": {
+    "message": "Zeit"
+  },
+  "dialog_op_kart_place": {
+    "message": "Platz"
+  },
+  "dialog_op_kart_points": {
+    "message": "Punkte"
+  },
+  "dialog_op_kart_lap": {
+    "message": "Beste Runde"
   },
   "dialog_op_game_camp_mistral": {
     "message": "Mistral Shoals"

@@ -2094,6 +2094,15 @@
   "approval_pixfield_league": {
     "message": "Pixfield 联赛操作"
   },
+  "approval_pixfield_fantasy": {
+    "message": "Pixfield 梦幻五人组"
+  },
+  "approval_pixace": {
+    "message": "PixAce 飞行和机库改装"
+  },
+  "approval_pixkart": {
+    "message": "PixKart 比赛和工坊改装"
+  },
   "dialog_op_place_update": {
     "message": "更新世界地图上的作品"
   },
@@ -2537,6 +2546,114 @@
   },
   "dialog_op_league_dress_own": {
     "message": "恢复你的俱乐部原有的球衣和队徽"
+  },
+  "dialog_op_fantasy_pick": {
+    "message": "选择你的梦幻五人组"
+  },
+  "dialog_op_fantasy_keeper": {
+    "message": "门将"
+  },
+  "dialog_op_fantasy_defender": {
+    "message": "后卫"
+  },
+  "dialog_op_fantasy_midfielder": {
+    "message": "中场"
+  },
+  "dialog_op_fantasy_forward": {
+    "message": "前锋"
+  },
+  "dialog_op_fantasy_anybody": {
+    "message": "任意位置"
+  },
+  "dialog_op_out_of": {
+    "message": "$1 / $2"
+  },
+  "dialog_op_ace_pixace": {
+    "message": "PixAce"
+  },
+  "dialog_op_ace_fly": {
+    "message": "保存一次飞行"
+  },
+  "dialog_op_ace_life": {
+    "message": "保存一次 One Life 挑战"
+  },
+  "dialog_op_ace_yard": {
+    "message": "保存飞船的部件和涂装"
+  },
+  "dialog_op_ace_ship": {
+    "message": "飞船"
+  },
+  "dialog_op_ace_world": {
+    "message": "世界"
+  },
+  "dialog_op_ace_wind": {
+    "message": "风力"
+  },
+  "dialog_op_ace_score": {
+    "message": "得分"
+  },
+  "dialog_op_ace_stars": {
+    "message": "星星"
+  },
+  "dialog_op_ace_worlds": {
+    "message": "通过的世界"
+  },
+  "dialog_op_ace_bolts": {
+    "message": "赢得的螺栓"
+  },
+  "dialog_op_kart_pixkart": {
+    "message": "PixKart"
+  },
+  "dialog_op_kart_race": {
+    "message": "保存一场比赛"
+  },
+  "dialog_op_kart_trial": {
+    "message": "保存一次计时赛"
+  },
+  "dialog_op_kart_cup": {
+    "message": "保存一场杯赛"
+  },
+  "dialog_op_kart_boss": {
+    "message": "保存一场首领赛"
+  },
+  "dialog_op_kart_live": {
+    "message": "保存一场实时比赛"
+  },
+  "dialog_op_kart_battle": {
+    "message": "保存一场对战"
+  },
+  "dialog_op_kart_work": {
+    "message": "保存卡丁车的部件和涂装"
+  },
+  "dialog_op_kart_kart": {
+    "message": "卡丁车"
+  },
+  "dialog_op_kart_loaner": {
+    "message": "借用的卡丁车"
+  },
+  "dialog_op_kart_track": {
+    "message": "赛道"
+  },
+  "dialog_op_kart_arena": {
+    "message": "竞技场"
+  },
+  "dialog_op_kart_pace": {
+    "message": "速度"
+  },
+  "dialog_op_kart_leg": {
+    "message": "场次"
+  },
+  "dialog_op_kart_time": {
+    "message": "用时"
+  },
+  "dialog_op_kart_place": {
+    "message": "名次"
+  },
+  "dialog_op_kart_points": {
+    "message": "积分"
+  },
+  "dialog_op_kart_lap": {
+    "message": "最快单圈"
   },
   "dialog_op_game_camp_mistral": {
     "message": "Mistral Shoals"

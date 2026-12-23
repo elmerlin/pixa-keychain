@@ -20,6 +20,9 @@ const READABLE_IDS = [
   'pixtopia.place',
   'pixtopia.field',
   'pixtopia.league',
+  'pixtopia.fantasy',
+  'pixtopia.ace',
+  'pixtopia.kart',
   'rc',
 ];
 const ACCOUNT = /^[a-z][a-z0-9.-]{2,15}$/;
@@ -198,6 +201,9 @@ const KIND_WORDS: Record<string, string> = {
   'custom_json/pixtopia.place': 'approval_world_map',
   'custom_json/pixtopia.field': 'approval_pixfield',
   'custom_json/pixtopia.league': 'approval_pixfield_league',
+  'custom_json/pixtopia.fantasy': 'approval_pixfield_fantasy',
+  'custom_json/pixtopia.ace': 'approval_pixace',
+  'custom_json/pixtopia.kart': 'approval_pixkart',
   'custom_json/rc': 'approval_rc',
 };
 const TYPE_WORDS: Record<string, string> = {
