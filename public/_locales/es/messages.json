@@ -3064,6 +3064,12 @@
   "approval_pixkart": {
     "message": "carreras y trabajos de taller de PixKart"
   },
+  "approval_pixdraft": {
+    "message": "Partidas de Pixdraft"
+  },
+  "approval_pixfray": {
+    "message": "Partidas de Pixfray"
+  },
   "dialog_op_place_update": {
     "message": "Actualizar tus obras en el mapa del mundo"
   },
@@ -3612,6 +3618,63 @@
   },
   "dialog_op_kart_points": {
     "message": "Puntos"
+  },
+  "dialog_op_draft_pixdraft": {
+    "message": "Pixdraft"
+  },
+  "dialog_op_draft_ladder": {
+    "message": "Guardar una partida clasificatoria"
+  },
+  "dialog_op_draft_day": {
+    "message": "Guardar la partida de hoy"
+  },
+  "dialog_op_draft_leader": {
+    "message": "Al frente"
+  },
+  "dialog_op_draft_won": {
+    "message": "Rondas ganadas"
+  },
+  "dialog_op_draft_hearts": {
+    "message": "Corazones restantes"
+  },
+  "dialog_op_draft_rounds": {
+    "message": "Rondas jugadas"
+  },
+  "dialog_op_fray_pixfray": {
+    "message": "Pixfray"
+  },
+  "dialog_op_fray_ladder": {
+    "message": "Guardar una partida"
+  },
+  "dialog_op_fray_day": {
+    "message": "Guardar la partida de hoy"
+  },
+  "dialog_op_fray_friends": {
+    "message": "Guardar una partida con amigos"
+  },
+  "dialog_op_fray_hero": {
+    "message": "Héroe"
+  },
+  "dialog_op_fray_result": {
+    "message": "Resultado"
+  },
+  "dialog_op_fray_won": {
+    "message": "Victoria"
+  },
+  "dialog_op_fray_lost": {
+    "message": "Sin victoria"
+  },
+  "dialog_op_fray_kos": {
+    "message": "Rivales derribados"
+  },
+  "dialog_op_fray_falls": {
+    "message": "Veces fuera"
+  },
+  "dialog_op_fray_helps": {
+    "message": "Ayudas"
+  },
+  "dialog_op_fray_towers": {
+    "message": "Torres"
   },
   "dialog_op_kart_lap": {
     "message": "Mejor vuelta"

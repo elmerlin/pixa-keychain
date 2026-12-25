@@ -1207,6 +1207,70 @@ describe('describing what gets signed', () => {
   // As Pixtopia sends a move in a shared league (`move` in `src/components/pixfield/screens/shared-league.tsx`, the store's
   // `leagueOrder`, the friendly and shop screens), one message a move. The fixture is real: a league played with the game's own
   // code (`newLeague`, `applyMove`), every kind of move and order in it, each one the game's own reader takes.
+  describe('Pixdraft and Pixfray', () => {
+    const operation = (id: string, body: unknown, auths = {}, json = JSON.stringify(body)) => [
+      'custom_json', { id, required_auths: [], required_posting_auths: ['alice'], json, ...auths },
+    ];
+    const g = 'e45d9559af9e3e1ae3d8618e3ff72de1';
+    const run = { v: 1, a: 'run', id: 'k3v9q0z1x8ab', k: 'ladder', h: 'mallow#10', r: [10, 2, 13], g };
+    const match = { v: 1, a: 'match', id: 'k3v9q0z1x8ab', k: 'ladder', h: 'pyra', r: [1, 415, 7, 3, 5, 2], g };
+    const matchRows = (result: string) => [
+      ['Game', 'Pixfray'], ['Hero', 'Pyra'], ['Result', result], ['Time', '6:55'], ['Knockouts', '7'], ['Times knocked out', '3'], ['Helps', '5'], ['Towers', '2'],
+    ];
+
+    it.each([
+      ['a ranked run', 'pixtopia.draft', run, 'Save a ranked run', [
+        ['Game', 'Pixdraft'], ['Led by', 'Mallow #10'], ['Rounds won', '10 of 10'], ['Hearts left', '2 of 5'], ['Rounds played', '13'],
+      ]],
+      ["the day's run", 'pixtopia.draft', { ...run, k: 'day', h: 'nona', r: [0, 0, 5] }, "Save today's run", [
+        ['Game', 'Pixdraft'], ['Led by', 'Nona'], ['Rounds won', '0 of 10'], ['Hearts left', '0 of 5'], ['Rounds played', '5'],
+      ]],
+      ['a match', 'pixtopia.fray', match, 'Save a match', matchRows('Won')],
+      ["the day's match", 'pixtopia.fray', { ...match, k: 'day' }, "Save today's match", matchRows('Won')],
+      ['a match with friends', 'pixtopia.fray', { ...match, k: 'friends', r: [0, 415, 7, 3, 5, 2] }, 'Save a match with friends', matchRows('Not won')],
+    ])('says %s in words', (_, id, body, title, rows) => {
+      const summary = describeOne(operation(id, body));
+      expect(summary.understood).toBe(true);
+      expect(summary.actor).toBe('alice');
+      expect(summary.title).toBe(title);
+      expect(summary.rows).toEqual((rows as string[][]).map(([label, v]) => ({ label, value: v })));
+    });
+
+    it('reads a hero newer than the wallet, shown as the message writes them', () => {
+      expect(value(describeOne(operation('pixtopia.draft', { ...run, h: 'rumi#3' })), 'Led by')).toBe('rumi #3');
+    });
+
+    it.each([
+      ['another version', 'pixtopia.draft', { ...run, v: 2 }],
+      ['another act', 'pixtopia.draft', { ...run, a: 'match' }],
+      ['something extra', 'pixtopia.draft', { ...run, to: 'mallory' }],
+      ['another kind of run', 'pixtopia.draft', { ...run, k: 'constructor' }],
+      ['a run that isn’t one', 'pixtopia.draft', { ...run, id: 'K3V9' }],
+      ['a hero that isn’t letters', 'pixtopia.draft', { ...run, h: 'send @mallory' }],
+      ['a card numbered 0', 'pixtopia.draft', { ...run, h: 'mallow#0' }],
+      ['eleven rounds won', 'pixtopia.draft', { ...run, r: [11, 2, 13] }],
+      ['six hearts', 'pixtopia.draft', { ...run, r: [10, 6, 13] }],
+      ['no rounds at all', 'pixtopia.draft', { ...run, r: [0, 0, 0] }],
+      ['a hash that isn’t one', 'pixtopia.draft', { ...run, g: 'E45D' }],
+      ['another kind of match', 'pixtopia.fray', { ...match, k: 'duel' }],
+      ['half a win', 'pixtopia.fray', { ...match, r: [0.5, 415, 7, 3, 5, 2] }],
+      ['a match past its ten minutes', 'pixtopia.fray', { ...match, r: [1, 601, 7, 3, 5, 2] }],
+      ['a figure missing', 'pixtopia.fray', { ...match, r: [1, 415, 7, 3, 5] }],
+      ['fewer than no knockouts', 'pixtopia.fray', { ...match, r: [1, 415, -7, 3, 5, 2] }],
+    ])('doesn’t read %s', (_, id, body) => {
+      expect(describeOne(operation(id, body)).understood).toBe(false);
+    });
+
+    it('reads them only from the posting key, written as the games write them', () => {
+      for (const [id, body] of [['pixtopia.draft', run], ['pixtopia.fray', match]] as const) {
+        expect(describeOne(operation(id, body, { required_auths: ['alice'], required_posting_auths: [] })).understood).toBe(false);
+        expect(describeOne(operation(id, body, { required_posting_auths: ['alice', 'bob'] })).understood).toBe(false);
+        expect(describeOne(operation(id, body, {}, ` ${JSON.stringify(body)}`)).understood).toBe(false);
+        expect(describeOne(operation(id, [body])).understood).toBe(false);
+      }
+    });
+  });
+
   describe('PixAce, PixKart and Pixfield fantasy', () => {
     const operation = (id: string, body: unknown, auths = {}, json = JSON.stringify(body)) => [
       'custom_json', { id, required_auths: [], required_posting_auths: ['alice'], json, ...auths },

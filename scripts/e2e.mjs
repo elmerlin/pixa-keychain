@@ -1308,6 +1308,17 @@ const run = async () => {
         ]),
         'Arrange a friendly with Atlético Monteverde',
       ],
+      // A ranked run in Pixdraft and a match in Pixfray, each saved as it ends.
+      [
+        'dialog-pixdraft-run',
+        signTx([['custom_json', { required_auths: [], required_posting_auths: [ACCOUNT], id: 'pixtopia.draft', json: JSON.stringify({ v: 1, a: 'run', id: 'k3v9q0z1x8ab', k: 'ladder', h: 'mallow#10', r: [10, 2, 13], g: 'e45d9559af9e3e1ae3d8618e3ff72de1' }) }]]),
+        'Save a ranked run',
+      ],
+      [
+        'dialog-pixfray-match',
+        signTx([['custom_json', { required_auths: [], required_posting_auths: [ACCOUNT], id: 'pixtopia.fray', json: JSON.stringify({ v: 1, a: 'match', id: 'k3v9q0z1x8ab', k: 'ladder', h: 'pyra', r: [1, 415, 7, 3, 5, 2], g: 'e45d9559af9e3e1ae3d8618e3ff72de1' }) }]]),
+        'Save a match',
+      ],
       // A flight in PixAce, a race in PixKart and a fantasy five in Pixfield, each saved as it ends.
       [
         'dialog-pixace-flight',
@@ -1572,7 +1583,7 @@ const run = async () => {
             problems.push("an unknown operation shouldn't offer Don't ask again");
         }
         if (
-          /^dialog-pix(holm|field|ace|kart)/.test(name) &&
+          /^dialog-pix(holm|field|ace|kart|draft|fray)/.test(name) &&
           !(await dialog.evaluate(() => document.body.innerText.includes("Don't ask again")))
         )
           problems.push(`${name} should offer Don't ask again`);

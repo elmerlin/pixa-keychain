@@ -2103,6 +2103,12 @@
   "approval_pixkart": {
     "message": "PixKart 比賽和工坊改裝"
   },
+  "approval_pixdraft": {
+    "message": "Pixdraft 對局"
+  },
+  "approval_pixfray": {
+    "message": "Pixfray 比賽"
+  },
   "dialog_op_place_update": {
     "message": "更新世界地圖上的作品"
   },
@@ -2651,6 +2657,63 @@
   },
   "dialog_op_kart_points": {
     "message": "積分"
+  },
+  "dialog_op_draft_pixdraft": {
+    "message": "Pixdraft"
+  },
+  "dialog_op_draft_ladder": {
+    "message": "儲存一局排位賽"
+  },
+  "dialog_op_draft_day": {
+    "message": "儲存今日對局"
+  },
+  "dialog_op_draft_leader": {
+    "message": "領隊"
+  },
+  "dialog_op_draft_won": {
+    "message": "獲勝回合"
+  },
+  "dialog_op_draft_hearts": {
+    "message": "剩餘紅心"
+  },
+  "dialog_op_draft_rounds": {
+    "message": "總回合"
+  },
+  "dialog_op_fray_pixfray": {
+    "message": "Pixfray"
+  },
+  "dialog_op_fray_ladder": {
+    "message": "儲存一場比賽"
+  },
+  "dialog_op_fray_day": {
+    "message": "儲存今日比賽"
+  },
+  "dialog_op_fray_friends": {
+    "message": "儲存與好友的比賽"
+  },
+  "dialog_op_fray_hero": {
+    "message": "英雄"
+  },
+  "dialog_op_fray_result": {
+    "message": "結果"
+  },
+  "dialog_op_fray_won": {
+    "message": "勝利"
+  },
+  "dialog_op_fray_lost": {
+    "message": "未獲勝"
+  },
+  "dialog_op_fray_kos": {
+    "message": "擊倒"
+  },
+  "dialog_op_fray_falls": {
+    "message": "被擊倒"
+  },
+  "dialog_op_fray_helps": {
+    "message": "助攻"
+  },
+  "dialog_op_fray_towers": {
+    "message": "防禦塔"
   },
   "dialog_op_kart_lap": {
     "message": "最快單圈"

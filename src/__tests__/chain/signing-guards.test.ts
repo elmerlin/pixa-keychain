@@ -1307,6 +1307,8 @@ describe('saved approvals', () => {
   it.each([
     ['pixtopia.ace', 'approval_pixace', { v: 1, a: 'yard', s: 'sprout', o: '1'.repeat(25), k: '110000001111', d: 'rose.blush.cream.plain.gloss.gold.rose.petals' }, { s: 'mallow#10' }, { a: 'paid' }],
     ['pixtopia.kart', 'approval_pixkart', { v: 1, a: 'work', c: '', o: '000000', m: '00000000', d: ['rose', 'none', 'classic'] }, { c: 'zeph#7' }, { a: 'paid' }],
+    ['pixtopia.draft', 'approval_pixdraft', { v: 1, a: 'run', id: 'k3v9q0z1x8ab', k: 'ladder', h: 'orlo', r: [7, 0, 12], g: 'e45d9559af9e3e1ae3d8618e3ff72de1' }, { k: 'day' }, { v: 2 }],
+    ['pixtopia.fray', 'approval_pixfray', { v: 1, a: 'match', id: 'k3v9q0z1x8ab', k: 'ladder', h: 'pyra', r: [1, 415, 7, 3, 5, 2], g: 'e45d9559af9e3e1ae3d8618e3ff72de1' }, { k: 'friends' }, { a: 'run' }],
     ['pixtopia.fantasy', 'approval_pixfield_fantasy', { v: 1, l: 1, d: 3, p: ['bobby', 'carol', 'dave', 'erin', 'frank'], c: 0 }, { c: 2 }, { v: 2 }],
   ])('can save a %s move, and that covers nothing but its game', (id, words, body, other, broken) => {
     const move = (more = {}, by = 'alice') => [
@@ -1323,7 +1325,7 @@ describe('saved approvals', () => {
     // Nothing else rides along, and no other game's approval covers it.
     expect(isWhitelisted(saved(approval), signTx([move(), follow]), 'site.test', rpc)).toBe(false);
     expect(isWhitelisted(saved(approval), signTx([move(), vote]), 'site.test', rpc)).toBe(false);
-    for (const game of ['game', 'league', 'field', 'ace', 'kart', 'fantasy'].filter((name) => `pixtopia.${name}` !== id))
+    for (const game of ['game', 'league', 'field', 'ace', 'kart', 'fantasy', 'draft', 'fray'].filter((name) => `pixtopia.${name}` !== id))
       expect(isWhitelisted(saved(`signTx:custom_json/pixtopia.${game}`), signTx([move()]), 'site.test', rpc)).toBe(false);
     // Nor another site, what doesn't read, or someone else's.
     expect(isWhitelisted(saved(approval), signTx([move()]), 'other.test', rpc)).toBe(false);

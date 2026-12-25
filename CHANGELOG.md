@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.7
+
+- **Pixdraft can be approved once.** A ranked run or today's run now says who led it, the rounds won, the hearts left and the
+  rounds played, where it would have shown the raw data and asked after every run.
+- **Pixfray can be approved once.** A match says the hero, the result, the time, and the player's knockouts, helps and towers.
+- A hero added to either game later is read without a new version of the wallet.
+
 ## 0.2.6
 
 - **PixAce can be approved once.** A flight now says whose ship it was, the world, the wind, the score, the stars and the

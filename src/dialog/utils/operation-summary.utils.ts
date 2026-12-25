@@ -2233,6 +2233,70 @@ const kartMove = (actor: string, json: unknown): Described => {
   };
 };
 
+// Pixdraft and Pixfray, Pixtopia's two battle games: one app message as a ranked run or a match ends, read here as strictly as
+// the games read them (Pixtopia's `src/lib/pixdraft/draft-move.ts` and `src/lib/pixfray/fray-move.ts`). The run or match itself
+// is kept by the game, and what's here is what it came to and the start of its hash. A hero the wallet has no name for yet is
+// shown as the message writes it.
+const DRAFT_ID = 'pixtopia.draft';
+const FRAY_ID = 'pixtopia.fray';
+const BATTLE_BYTES = 512;
+const BATTLE = /^[a-z0-9]{12}$/;
+const leader = (value: unknown) => {
+  const written = matching(/^[a-z]{3,12}(?:#[1-9][0-9]{0,3})?$/, value);
+  return written.includes('#') ? heroCard(written) : named(HEROES, written);
+};
+const battleOf = (json: unknown, what: string) => {
+  if (string(json).length > BATTLE_BYTES) throw new Unreadable();
+  const v = exactly(canonical(json), ['v', 'a', 'id', 'k', 'h', 'r', 'g']);
+  if (v.v !== 1 || v.a !== what) throw new Unreadable();
+  matching(BATTLE, v.id);
+  matching(LOG, v.g);
+  return v;
+};
+const DRAFT_RUNS: Record<string, string> = { ladder: 'dialog_op_draft_ladder', day: 'dialog_op_draft_day' };
+const draftMove = (actor: string, json: unknown): Described => {
+  const v = battleOf(json, 'run');
+  const [won, hearts, rounds] = three(v.r);
+  return {
+    actor,
+    title: say(oneOf(DRAFT_RUNS, v.k)),
+    rows: [
+      row('dialog_op_game', say('dialog_op_draft_pixdraft')),
+      row('dialog_op_draft_leader', leader(v.h)),
+      row('dialog_op_draft_won', outOf(whole(won, 0, 10), 10)),
+      row('dialog_op_draft_hearts', outOf(whole(hearts, 0, 5), 5)),
+      row('dialog_op_draft_rounds', String(whole(rounds, 1, 30))),
+    ],
+  };
+};
+const FRAY_MATCHES: Record<string, string> = {
+  ladder: 'dialog_op_fray_ladder',
+  day: 'dialog_op_fray_day',
+  friends: 'dialog_op_fray_friends',
+};
+const frayMove = (actor: string, json: unknown): Described => {
+  const v = battleOf(json, 'match');
+  const figures = list(v.r);
+  if (figures.length !== 6) throw new Unreadable();
+  const [won, seconds, ...did] = figures;
+  const took = whole(seconds, 1, 600);
+  const [kos, falls, helps, towers] = did.map((figure) => String(whole(figure, 0, 200)));
+  return {
+    actor,
+    title: say(oneOf(FRAY_MATCHES, v.k)),
+    rows: [
+      row('dialog_op_game', say('dialog_op_fray_pixfray')),
+      row('dialog_op_fray_hero', leader(v.h)),
+      row('dialog_op_fray_result', say(whole(won, 0, 1) ? 'dialog_op_fray_won' : 'dialog_op_fray_lost')),
+      row('dialog_op_kart_time', `${Math.floor(took / 60)}:${String(took % 60).padStart(2, '0')}`),
+      row('dialog_op_fray_kos', kos),
+      row('dialog_op_fray_falls', falls),
+      row('dialog_op_fray_helps', helps),
+      row('dialog_op_fray_towers', towers),
+    ],
+  };
+};
+
 const gameMove = (actor: string, payload: unknown): Described => {
   const move = exactly(payload, ['v', 'do']);
   if (move.v !== 1) throw new Unreadable();
@@ -2277,6 +2341,8 @@ const customJson = (v: Fields): Described => {
     v.id === FANTASY_ID ||
     v.id === ACE_ID ||
     v.id === KART_ID ||
+    v.id === DRAFT_ID ||
+    v.id === FRAY_ID ||
     v.id === 'rc'
   ) {
     exactly(v, ['id', 'json', 'required_auths', 'required_posting_auths']);
@@ -2287,6 +2353,8 @@ const customJson = (v: Fields): Described => {
     if (v.id === FANTASY_ID) return fantasyFive(actor, v.json);
     if (v.id === ACE_ID) return aceMove(actor, v.json);
     if (v.id === KART_ID) return kartMove(actor, v.json);
+    if (v.id === DRAFT_ID) return draftMove(actor, v.json);
+    if (v.id === FRAY_ID) return frayMove(actor, v.json);
     const payload = canonical(v.json);
     if (v.id === GAME_ID) return gameMove(actor, payload);
     if (v.id === CREW_CALL_ID) return crewCall(actor, payload);

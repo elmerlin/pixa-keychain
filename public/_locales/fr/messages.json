@@ -2115,6 +2115,12 @@
   "approval_pixkart": {
     "message": "courses et travaux d’atelier de PixKart"
   },
+  "approval_pixdraft": {
+    "message": "Parties de Pixdraft"
+  },
+  "approval_pixfray": {
+    "message": "Matchs de Pixfray"
+  },
   "dialog_op_place_update": {
     "message": "Mettre à jour tes œuvres sur la carte du monde"
   },
@@ -2663,6 +2669,63 @@
   },
   "dialog_op_kart_points": {
     "message": "Points"
+  },
+  "dialog_op_draft_pixdraft": {
+    "message": "Pixdraft"
+  },
+  "dialog_op_draft_ladder": {
+    "message": "Enregistrer une partie classée"
+  },
+  "dialog_op_draft_day": {
+    "message": "Enregistrer la partie du jour"
+  },
+  "dialog_op_draft_leader": {
+    "message": "Menée par"
+  },
+  "dialog_op_draft_won": {
+    "message": "Manches gagnées"
+  },
+  "dialog_op_draft_hearts": {
+    "message": "Cœurs restants"
+  },
+  "dialog_op_draft_rounds": {
+    "message": "Manches jouées"
+  },
+  "dialog_op_fray_pixfray": {
+    "message": "Pixfray"
+  },
+  "dialog_op_fray_ladder": {
+    "message": "Enregistrer un match"
+  },
+  "dialog_op_fray_day": {
+    "message": "Enregistrer le match du jour"
+  },
+  "dialog_op_fray_friends": {
+    "message": "Enregistrer un match entre amis"
+  },
+  "dialog_op_fray_hero": {
+    "message": "Héros"
+  },
+  "dialog_op_fray_result": {
+    "message": "Résultat"
+  },
+  "dialog_op_fray_won": {
+    "message": "Victoire"
+  },
+  "dialog_op_fray_lost": {
+    "message": "Pas gagné"
+  },
+  "dialog_op_fray_kos": {
+    "message": "K.-O. infligés"
+  },
+  "dialog_op_fray_falls": {
+    "message": "K.-O. subis"
+  },
+  "dialog_op_fray_helps": {
+    "message": "Aides"
+  },
+  "dialog_op_fray_towers": {
+    "message": "Tours"
   },
   "dialog_op_kart_lap": {
     "message": "Meilleur tour"

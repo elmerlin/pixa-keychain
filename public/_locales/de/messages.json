@@ -3064,6 +3064,12 @@
   "approval_pixkart": {
     "message": "PixKart-Rennen und Werkstattarbeiten"
   },
+  "approval_pixdraft": {
+    "message": "Pixdraft-Läufe"
+  },
+  "approval_pixfray": {
+    "message": "Pixfray-Spiele"
+  },
   "dialog_op_place_update": {
     "message": "Deine Werke auf der Weltkarte aktualisieren"
   },
@@ -3612,6 +3618,63 @@
   },
   "dialog_op_kart_points": {
     "message": "Punkte"
+  },
+  "dialog_op_draft_pixdraft": {
+    "message": "Pixdraft"
+  },
+  "dialog_op_draft_ladder": {
+    "message": "Einen Ranglistenlauf speichern"
+  },
+  "dialog_op_draft_day": {
+    "message": "Den heutigen Lauf speichern"
+  },
+  "dialog_op_draft_leader": {
+    "message": "Angeführt von"
+  },
+  "dialog_op_draft_won": {
+    "message": "Gewonnene Runden"
+  },
+  "dialog_op_draft_hearts": {
+    "message": "Herzen übrig"
+  },
+  "dialog_op_draft_rounds": {
+    "message": "Gespielte Runden"
+  },
+  "dialog_op_fray_pixfray": {
+    "message": "Pixfray"
+  },
+  "dialog_op_fray_ladder": {
+    "message": "Ein Spiel speichern"
+  },
+  "dialog_op_fray_day": {
+    "message": "Das heutige Spiel speichern"
+  },
+  "dialog_op_fray_friends": {
+    "message": "Ein Spiel mit Freunden speichern"
+  },
+  "dialog_op_fray_hero": {
+    "message": "Held"
+  },
+  "dialog_op_fray_result": {
+    "message": "Ergebnis"
+  },
+  "dialog_op_fray_won": {
+    "message": "Gewonnen"
+  },
+  "dialog_op_fray_lost": {
+    "message": "Nicht gewonnen"
+  },
+  "dialog_op_fray_kos": {
+    "message": "Ausgeschaltet"
+  },
+  "dialog_op_fray_falls": {
+    "message": "Selbst ausgeschaltet"
+  },
+  "dialog_op_fray_helps": {
+    "message": "Hilfen"
+  },
+  "dialog_op_fray_towers": {
+    "message": "Türme"
   },
   "dialog_op_kart_lap": {
     "message": "Beste Runde"

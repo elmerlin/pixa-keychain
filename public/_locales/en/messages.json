@@ -4259,6 +4259,14 @@
     "message": "PixKart races and workshop work",
     "description": "What a saved approval lets a site do. PixKart is a game's name"
   },
+  "approval_pixdraft": {
+    "message": "Pixdraft runs",
+    "description": "What a saved approval lets a site do. Pixdraft is a game's name"
+  },
+  "approval_pixfray": {
+    "message": "Pixfray matches",
+    "description": "What a saved approval lets a site do. Pixfray is a game's name"
+  },
   "dialog_op_place_update": {
     "message": "Update your pieces on the world map"
   },
@@ -4879,6 +4887,82 @@
   },
   "dialog_op_kart_points": {
     "message": "Points"
+  },
+  "dialog_op_draft_pixdraft": {
+    "message": "Pixdraft",
+    "description": "A game's name"
+  },
+  "dialog_op_draft_ladder": {
+    "message": "Save a ranked run",
+    "description": "Putting the result of a ranked game on the chain. A run is a whole game of up to ten won rounds"
+  },
+  "dialog_op_draft_day": {
+    "message": "Save today's run",
+    "description": "Putting the result of the day's game on the chain. Everybody plays the same one that day"
+  },
+  "dialog_op_draft_leader": {
+    "message": "Led by",
+    "description": "A label: the hero who led the player's team"
+  },
+  "dialog_op_draft_won": {
+    "message": "Rounds won",
+    "description": "A label over a figure such as 7 of 10"
+  },
+  "dialog_op_draft_hearts": {
+    "message": "Hearts left",
+    "description": "A label over a figure such as 2 of 5. Hearts are the player's lives"
+  },
+  "dialog_op_draft_rounds": {
+    "message": "Rounds played",
+    "description": "A label: how many rounds were played"
+  },
+  "dialog_op_fray_pixfray": {
+    "message": "Pixfray",
+    "description": "A game's name"
+  },
+  "dialog_op_fray_ladder": {
+    "message": "Save a match",
+    "description": "Putting the result of a ranked match on the chain"
+  },
+  "dialog_op_fray_day": {
+    "message": "Save today's match",
+    "description": "Putting the result of the day's match on the chain. Everybody plays the same one that day"
+  },
+  "dialog_op_fray_friends": {
+    "message": "Save a match with friends",
+    "description": "Putting the result of a match against friends on the chain"
+  },
+  "dialog_op_fray_hero": {
+    "message": "Hero",
+    "description": "A label: the hero the player played"
+  },
+  "dialog_op_fray_result": {
+    "message": "Result",
+    "description": "A label over Won or Lost"
+  },
+  "dialog_op_fray_won": {
+    "message": "Won",
+    "description": "The result of a match"
+  },
+  "dialog_op_fray_lost": {
+    "message": "Not won",
+    "description": "The result of a match that wasn't won"
+  },
+  "dialog_op_fray_kos": {
+    "message": "Knockouts",
+    "description": "A label: how many rivals the player knocked out"
+  },
+  "dialog_op_fray_falls": {
+    "message": "Times knocked out",
+    "description": "A label: how many times the player was knocked out"
+  },
+  "dialog_op_fray_helps": {
+    "message": "Helps",
+    "description": "A label: knockouts by friends the player helped with"
+  },
+  "dialog_op_fray_towers": {
+    "message": "Towers",
+    "description": "A label: how many towers the player took"
   },
   "dialog_op_kart_lap": {
     "message": "Best lap"

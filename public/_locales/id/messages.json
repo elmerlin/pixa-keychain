@@ -3064,6 +3064,12 @@
   "approval_pixkart": {
     "message": "balapan dan pekerjaan bengkel PixKart"
   },
+  "approval_pixdraft": {
+    "message": "Permainan Pixdraft"
+  },
+  "approval_pixfray": {
+    "message": "Pertandingan Pixfray"
+  },
   "dialog_op_place_update": {
     "message": "Perbarui karyamu di peta dunia"
   },
@@ -3612,6 +3618,63 @@
   },
   "dialog_op_kart_points": {
     "message": "Poin"
+  },
+  "dialog_op_draft_pixdraft": {
+    "message": "Pixdraft"
+  },
+  "dialog_op_draft_ladder": {
+    "message": "Simpan permainan peringkat"
+  },
+  "dialog_op_draft_day": {
+    "message": "Simpan permainan hari ini"
+  },
+  "dialog_op_draft_leader": {
+    "message": "Dipimpin oleh"
+  },
+  "dialog_op_draft_won": {
+    "message": "Ronde dimenangkan"
+  },
+  "dialog_op_draft_hearts": {
+    "message": "Hati tersisa"
+  },
+  "dialog_op_draft_rounds": {
+    "message": "Ronde dimainkan"
+  },
+  "dialog_op_fray_pixfray": {
+    "message": "Pixfray"
+  },
+  "dialog_op_fray_ladder": {
+    "message": "Simpan pertandingan"
+  },
+  "dialog_op_fray_day": {
+    "message": "Simpan pertandingan hari ini"
+  },
+  "dialog_op_fray_friends": {
+    "message": "Simpan pertandingan dengan teman"
+  },
+  "dialog_op_fray_hero": {
+    "message": "Pahlawan"
+  },
+  "dialog_op_fray_result": {
+    "message": "Hasil"
+  },
+  "dialog_op_fray_won": {
+    "message": "Menang"
+  },
+  "dialog_op_fray_lost": {
+    "message": "Tidak menang"
+  },
+  "dialog_op_fray_kos": {
+    "message": "Lawan dijatuhkan"
+  },
+  "dialog_op_fray_falls": {
+    "message": "Kali dijatuhkan"
+  },
+  "dialog_op_fray_helps": {
+    "message": "Bantuan"
+  },
+  "dialog_op_fray_towers": {
+    "message": "Menara"
   },
   "dialog_op_kart_lap": {
     "message": "Putaran terbaik"
