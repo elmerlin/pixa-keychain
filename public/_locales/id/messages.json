@@ -3193,6 +3193,15 @@
   "dialog_op_field_rest": {
     "message": "Kunjungan ke fisioterapis"
   },
+  "dialog_op_field_ways": {
+    "message": "Bangunan yang dipilih arahnya"
+  },
+  "dialog_op_field_jobs": {
+    "message": "Tugas mingguan ditetapkan"
+  },
+  "dialog_op_field_events": {
+    "message": "Hal di klub yang dijawab"
+  },
   "dialog_op_field_way": {
     "message": "Pertandingan"
   },
@@ -3264,6 +3273,9 @@
   },
   "dialog_op_league_use_treat": {
     "message": "Seorang pemain pulih besok"
+  },
+  "dialog_op_league_use_hours": {
+    "message": "Dua jam tambahan untuk harimu"
   },
   "dialog_op_league_challenge": {
     "message": "Atur laga persahabatan dengan $1"
@@ -3513,6 +3525,150 @@
   },
   "dialog_op_league_dress_own": {
     "message": "Kembali ke seragam dan lambang asli klubmu"
+  },
+  "dialog_op_league_way": {
+    "message": "Pilih arah sebuah bangunan"
+  },
+  "dialog_op_league_way_chosen": {
+    "message": "Arah"
+  },
+  "dialog_op_league_way_end": {
+    "message": "Tribun suporter"
+  },
+  "dialog_op_league_way_family": {
+    "message": "Tribun keluarga"
+  },
+  "dialog_op_league_way_roof": {
+    "message": "Atap"
+  },
+  "dialog_op_league_way_boxes": {
+    "message": "Boks VIP"
+  },
+  "dialog_op_league_way_gym": {
+    "message": "Ruang kekuatan"
+  },
+  "dialog_op_league_way_hall": {
+    "message": "Aula bola"
+  },
+  "dialog_op_league_way_science": {
+    "message": "Mandi es"
+  },
+  "dialog_op_league_way_coaches": {
+    "message": "Lebih banyak pelatih"
+  },
+  "dialog_op_league_way_house": {
+    "message": "Asrama"
+  },
+  "dialog_op_league_way_network": {
+    "message": "Pemandu bakat di mana-mana"
+  },
+  "dialog_op_league_way_reserves": {
+    "message": "Tim cadangan"
+  },
+  "dialog_op_league_way_window": {
+    "message": "Etalase pemain muda"
+  },
+  "dialog_op_league_way_rehab": {
+    "message": "Ruang rehabilitasi"
+  },
+  "dialog_op_league_way_strap": {
+    "message": "Ruang balut"
+  },
+  "dialog_op_league_way_wing": {
+    "message": "Sayap pemulihan"
+  },
+  "dialog_op_league_way_clinic": {
+    "message": "Klinik kota"
+  },
+  "dialog_op_league_way_store": {
+    "message": "Toko besar"
+  },
+  "dialog_op_league_way_corner": {
+    "message": "Pojok suporter"
+  },
+  "dialog_op_league_way_names": {
+    "message": "Nama di jersei"
+  },
+  "dialog_op_league_way_world": {
+    "message": "Jersei lewat pos"
+  },
+  "dialog_op_league_way_film": {
+    "message": "Ruang video"
+  },
+  "dialog_op_league_way_desk": {
+    "message": "Meja transfer"
+  },
+  "dialog_op_league_way_bench": {
+    "message": "Layar di bangku cadangan"
+  },
+  "dialog_op_league_way_dossier": {
+    "message": "Berkas laga tandang"
+  },
+  "dialog_op_league_job": {
+    "message": "Tetapkan tugas mingguan sebuah bangunan"
+  },
+  "dialog_op_league_job_chosen": {
+    "message": "Tugas"
+  },
+  "dialog_op_league_job_ticket": {
+    "message": "Tiket seharga $1 koin"
+  },
+  "dialog_op_league_job_any": {
+    "message": "Cari siapa pun yang bagus"
+  },
+  "dialog_op_league_job_keepers": {
+    "message": "Cari kiper"
+  },
+  "dialog_op_league_job_defenders": {
+    "message": "Cari bek"
+  },
+  "dialog_op_league_job_midfielders": {
+    "message": "Cari gelandang"
+  },
+  "dialog_op_league_job_forwards": {
+    "message": "Cari penyerang"
+  },
+  "dialog_op_league_job_legs": {
+    "message": "Rawat kaki yang lelah"
+  },
+  "dialog_op_league_job_injured": {
+    "message": "Rawat yang cedera"
+  },
+  "dialog_op_league_job_checks": {
+    "message": "Periksa semua pemain"
+  },
+  "dialog_op_league_job_shirts": {
+    "message": "Toko menjual jersei"
+  },
+  "dialog_op_league_job_scarves": {
+    "message": "Toko menjual syal"
+  },
+  "dialog_op_league_job_children": {
+    "message": "Toko menjual untuk anak-anak"
+  },
+  "dialog_op_league_job_rival": {
+    "message": "Analisis lawan berikutnya"
+  },
+  "dialog_op_league_job_us": {
+    "message": "Analisis tim sendiri"
+  },
+  "dialog_op_league_job_market": {
+    "message": "Analisis bursa transfer"
+  },
+  "dialog_op_league_event": {
+    "message": "Jawab sesuatu yang terjadi di klubmu"
+  },
+  "dialog_op_league_event_answer": {
+    "message": "Jawaban"
+  },
+  "dialog_op_league_event_a": {
+    "message": "Yang pertama"
+  },
+  "dialog_op_league_event_b": {
+    "message": "Yang kedua"
+  },
+  "dialog_op_league_event_c": {
+    "message": "Yang ketiga"
   },
   "dialog_op_fantasy_pick": {
     "message": "Pilih tim fantasimu"

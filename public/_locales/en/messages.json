@@ -4393,6 +4393,18 @@
     "message": "Visits to the physio",
     "description": "How many players were sent to the physio"
   },
+  "dialog_op_field_ways": {
+    "message": "Buildings given a way to go",
+    "description": "How many buildings were given one of their two ways to go"
+  },
+  "dialog_op_field_jobs": {
+    "message": "Weekly work set",
+    "description": "How many times a building's people were told what to work on"
+  },
+  "dialog_op_field_events": {
+    "message": "Things answered at the club",
+    "description": "How many times the manager answered something that came up at the club"
+  },
   "dialog_op_field_way": {
     "message": "Matches",
     "description": "Label for which version of the match rules a career's matches are played by"
@@ -4473,6 +4485,10 @@
   },
   "dialog_op_league_use_treat": {
     "message": "A player fit tomorrow"
+  },
+  "dialog_op_league_use_hours": {
+    "message": "Two more hours for your day",
+    "description": "Extra time for the club's manager to train with players or talk to them, on one day of the game"
   },
   "dialog_op_league_challenge": {
     "message": "Arrange a friendly with $1",
@@ -4759,6 +4775,173 @@
   },
   "dialog_op_league_dress_own": {
     "message": "Go back to your club's own kits and crest"
+  },
+  "dialog_op_league_way": {
+    "message": "Choose which way a building goes",
+    "description": "A building of the club can go one of two ways, and gives up the other"
+  },
+  "dialog_op_league_way_chosen": {
+    "message": "Way",
+    "description": "The way chosen for a building"
+  },
+  "dialog_op_league_way_end": {
+    "message": "Singing end",
+    "description": "A stand for the loudest supporters"
+  },
+  "dialog_op_league_way_family": {
+    "message": "Family stand",
+    "description": "A stand for families"
+  },
+  "dialog_op_league_way_roof": {
+    "message": "A roof",
+    "description": "A roof over a football ground"
+  },
+  "dialog_op_league_way_boxes": {
+    "message": "Boxes",
+    "description": "The best seats at a football ground"
+  },
+  "dialog_op_league_way_gym": {
+    "message": "Strength room"
+  },
+  "dialog_op_league_way_hall": {
+    "message": "Ball hall",
+    "description": "A hall for training with the ball"
+  },
+  "dialog_op_league_way_science": {
+    "message": "Ice baths"
+  },
+  "dialog_op_league_way_coaches": {
+    "message": "More coaches"
+  },
+  "dialog_op_league_way_house": {
+    "message": "Boarding house",
+    "description": "Where a club's young players live"
+  },
+  "dialog_op_league_way_network": {
+    "message": "Scouts everywhere"
+  },
+  "dialog_op_league_way_reserves": {
+    "message": "Reserve side",
+    "description": "The club's second team"
+  },
+  "dialog_op_league_way_window": {
+    "message": "Shop window",
+    "description": "An academy that shows its young players to buyers"
+  },
+  "dialog_op_league_way_rehab": {
+    "message": "Rehab gym"
+  },
+  "dialog_op_league_way_strap": {
+    "message": "Strapping room",
+    "description": "Where knocks are strapped up"
+  },
+  "dialog_op_league_way_wing": {
+    "message": "Recovery wing"
+  },
+  "dialog_op_league_way_clinic": {
+    "message": "Town clinic"
+  },
+  "dialog_op_league_way_store": {
+    "message": "Big store"
+  },
+  "dialog_op_league_way_corner": {
+    "message": "Supporters’ corner"
+  },
+  "dialog_op_league_way_names": {
+    "message": "Names on shirts"
+  },
+  "dialog_op_league_way_world": {
+    "message": "Shirts by post"
+  },
+  "dialog_op_league_way_film": {
+    "message": "Film room"
+  },
+  "dialog_op_league_way_desk": {
+    "message": "Transfer desk"
+  },
+  "dialog_op_league_way_bench": {
+    "message": "Screens in the dugout",
+    "description": "Where the substitutes and staff sit"
+  },
+  "dialog_op_league_way_dossier": {
+    "message": "Away dossier",
+    "description": "What's known of a side before playing at their ground"
+  },
+  "dialog_op_league_job": {
+    "message": "Set a building’s work for the week",
+    "description": "What a building's people do this week"
+  },
+  "dialog_op_league_job_chosen": {
+    "message": "Work",
+    "description": "What a building's people will work on"
+  },
+  "dialog_op_league_job_ticket": {
+    "message": "Tickets at $1 coins",
+    "description": "$1 is a number of the game's own coins: the price of a ticket to a match"
+  },
+  "dialog_op_league_job_any": {
+    "message": "Scouts look for anybody good",
+    "description": "What the club's scouts look for"
+  },
+  "dialog_op_league_job_keepers": {
+    "message": "Scouts look for keepers"
+  },
+  "dialog_op_league_job_defenders": {
+    "message": "Scouts look for defenders"
+  },
+  "dialog_op_league_job_midfielders": {
+    "message": "Scouts look for midfielders"
+  },
+  "dialog_op_league_job_forwards": {
+    "message": "Scouts look for forwards"
+  },
+  "dialog_op_league_job_legs": {
+    "message": "Physios work on tired legs",
+    "description": "What the club's physios work on"
+  },
+  "dialog_op_league_job_injured": {
+    "message": "Physios work on the injured"
+  },
+  "dialog_op_league_job_checks": {
+    "message": "Physios check everybody over"
+  },
+  "dialog_op_league_job_shirts": {
+    "message": "The shop sells shirts",
+    "description": "What the club shop sells this week"
+  },
+  "dialog_op_league_job_scarves": {
+    "message": "The shop sells scarves"
+  },
+  "dialog_op_league_job_children": {
+    "message": "The shop sells to children"
+  },
+  "dialog_op_league_job_rival": {
+    "message": "Analysts study the next opponent",
+    "description": "What the club's analysts work on"
+  },
+  "dialog_op_league_job_us": {
+    "message": "Analysts study your own side"
+  },
+  "dialog_op_league_job_market": {
+    "message": "Analysts study the transfer market"
+  },
+  "dialog_op_league_event": {
+    "message": "Answer something that came up at your club",
+    "description": "Something came up at the club, and the manager says what to do"
+  },
+  "dialog_op_league_event_answer": {
+    "message": "Answer",
+    "description": "Which of the answers offered was chosen"
+  },
+  "dialog_op_league_event_a": {
+    "message": "The first",
+    "description": "Which of the answers offered was chosen"
+  },
+  "dialog_op_league_event_b": {
+    "message": "The second"
+  },
+  "dialog_op_league_event_c": {
+    "message": "The third"
   },
   "dialog_op_fantasy_pick": {
     "message": "Pick your fantasy five",

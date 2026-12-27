@@ -1473,6 +1473,42 @@ const drill = (v: Fields) => {
   });
 };
 
+// Which rules a career is played by goes up as the game grows, and says nothing a person needs to weigh: any later one is read.
+const MOST_WAYS = 999;
+
+// What a manager says goes on in their buildings (`WAYS` and `JOBS` in the game's `career/way-ids.ts`): at levels 3 and 5 each goes
+// one of two ways and gives up the other, and once a week its people are told what to work on. The training ground's work is the
+// week's training, which is an order of its own.
+const FIELD_WAYS: Record<string, string[]> = {
+  ground: ['end', 'family', 'roof', 'boxes'],
+  training: ['gym', 'hall', 'science', 'coaches'],
+  academy: ['house', 'network', 'reserves', 'window'],
+  medical: ['rehab', 'strap', 'wing', 'clinic'],
+  shop: ['store', 'corner', 'names', 'world'],
+  analysis: ['film', 'desk', 'bench', 'dossier'],
+};
+const FIELD_JOBS: Record<string, string[]> = {
+  ground: ['t7', 't9', 't11', 't13', 't16'],
+  academy: ['any', 'keepers', 'defenders', 'midfielders', 'forwards'],
+  medical: ['legs', 'injured', 'checks'],
+  shop: ['shirts', 'scarves', 'children'],
+  analysis: ['rival', 'us', 'market'],
+};
+/** Whose way it is, and which. */
+const buildingWay = (value: unknown) => {
+  const way = string(value);
+  const building = Object.keys(FIELD_WAYS).find((what) => FIELD_WAYS[what].includes(way));
+  if (!building) throw new Unreadable();
+  return { building, way };
+};
+const buildingJob = (v: Fields) => oneIn(oneOf(FIELD_JOBS, v.what), v.job);
+// Something that came up at the club, by the day it did and what it was, and which of its answers is given.
+const FIELD_EVENT = /^[0-9]{1,6}\.[a-z-]{2,20}$/;
+const eventAnswer = (v: Fields) => {
+  matching(FIELD_EVENT, v.event);
+  return oneIn(['a', 'b', 'c'], v.say);
+};
+
 // What each order says, in the order the dialog lists them, and how its fields are read.
 const FIELD_ORDERS: Record<string, { says: string; read: (v: Fields) => void; keys: string[]; optional?: string[] }> = {
   tactic: { says: 'dialog_op_field_tactic', keys: ['tactic'], read: (v) => tactic(v.tactic) },
@@ -1590,6 +1626,9 @@ const FIELD_ORDERS: Record<string, { says: string; read: (v: Fields) => void; ke
     },
   },
   build: { says: 'dialog_op_field_build', keys: ['what'], read: (v) => oneIn(FIELD_BUILDINGS, v.what) },
+  way: { says: 'dialog_op_field_ways', keys: ['way'], read: (v) => void buildingWay(v.way) },
+  job: { says: 'dialog_op_field_jobs', keys: ['what', 'job'], read: buildingJob },
+  'answer-event': { says: 'dialog_op_field_events', keys: ['event', 'say'], read: eventAnswer },
   treat: { says: 'dialog_op_field_treat', keys: ['player'], read: (v) => account(v.player) },
   drill: { says: 'dialog_op_field_drill', keys: ['player', 'drill', 'presses'], read: drill },
   word: {
@@ -1662,7 +1701,10 @@ const matchDay = (actor: string, json: unknown): Described => {
     const [kind, ...rest] = list(act);
     if (kind === 'g' && rest.length === 0) add('g');
     // Which way of playing a match the career's matches are played by from here: said once, by the game itself.
-    else if (kind === 'v' && rest.length === 1 && rest[0] === 2) add('v');
+    else if (kind === 'v' && rest.length === 1) {
+      whole(rest[0], 2, MOST_WAYS);
+      add('v');
+    }
     else if (kind === 'q' && rest.length === 1) {
       matching(FIELD_FIXTURE, rest[0]);
       add('q');
@@ -1766,6 +1808,56 @@ const LEAGUE_USES: Record<string, string> = {
   session: 'dialog_op_league_use_session',
   rush: 'dialog_op_league_use_rush',
   treat: 'dialog_op_league_use_treat',
+  hours: 'dialog_op_league_use_hours',
+};
+
+// Which way a building goes, what its people do this week and which answer was given, in words.
+const LEAGUE_WAYS: Record<string, string> = {
+  end: 'dialog_op_league_way_end',
+  family: 'dialog_op_league_way_family',
+  roof: 'dialog_op_league_way_roof',
+  boxes: 'dialog_op_league_way_boxes',
+  gym: 'dialog_op_league_way_gym',
+  hall: 'dialog_op_league_way_hall',
+  science: 'dialog_op_league_way_science',
+  coaches: 'dialog_op_league_way_coaches',
+  house: 'dialog_op_league_way_house',
+  network: 'dialog_op_league_way_network',
+  reserves: 'dialog_op_league_way_reserves',
+  window: 'dialog_op_league_way_window',
+  rehab: 'dialog_op_league_way_rehab',
+  strap: 'dialog_op_league_way_strap',
+  wing: 'dialog_op_league_way_wing',
+  clinic: 'dialog_op_league_way_clinic',
+  store: 'dialog_op_league_way_store',
+  corner: 'dialog_op_league_way_corner',
+  names: 'dialog_op_league_way_names',
+  world: 'dialog_op_league_way_world',
+  film: 'dialog_op_league_way_film',
+  desk: 'dialog_op_league_way_desk',
+  bench: 'dialog_op_league_way_bench',
+  dossier: 'dialog_op_league_way_dossier',
+};
+const LEAGUE_JOBS: Record<string, string> = {
+  any: 'dialog_op_league_job_any',
+  keepers: 'dialog_op_league_job_keepers',
+  defenders: 'dialog_op_league_job_defenders',
+  midfielders: 'dialog_op_league_job_midfielders',
+  forwards: 'dialog_op_league_job_forwards',
+  legs: 'dialog_op_league_job_legs',
+  injured: 'dialog_op_league_job_injured',
+  checks: 'dialog_op_league_job_checks',
+  shirts: 'dialog_op_league_job_shirts',
+  scarves: 'dialog_op_league_job_scarves',
+  children: 'dialog_op_league_job_children',
+  rival: 'dialog_op_league_job_rival',
+  us: 'dialog_op_league_job_us',
+  market: 'dialog_op_league_job_market',
+};
+const LEAGUE_ANSWERS: Record<string, string> = {
+  a: 'dialog_op_league_event_a',
+  b: 'dialog_op_league_event_b',
+  c: 'dialog_op_league_event_c',
 };
 
 // A manager's own hours (`career/coaching.ts` there): a session with one player, or what was said to them.
@@ -1924,6 +2016,37 @@ const LEAGUE_ORDERS: Record<string, { keys: string[]; optional?: string[]; read:
     read: (v) => ({
       title: say('dialog_op_league_build'),
       rows: [row('dialog_op_league_building', say(oneOf(LEAGUE_BUILDINGS, v.what)))],
+    }),
+  },
+  way: {
+    keys: ['way'],
+    read: (v) => {
+      const { building, way } = buildingWay(v.way);
+      return {
+        title: say('dialog_op_league_way'),
+        rows: [
+          row('dialog_op_league_building', say(LEAGUE_BUILDINGS[building])),
+          row('dialog_op_league_way_chosen', say(LEAGUE_WAYS[way])),
+        ],
+      };
+    },
+  },
+  job: {
+    keys: ['what', 'job'],
+    read: (v) => {
+      const job = buildingJob(v);
+      const work = v.what === 'ground' ? say('dialog_op_league_job_ticket', job.slice(1)) : say(LEAGUE_JOBS[job]);
+      return {
+        title: say('dialog_op_league_job'),
+        rows: [row('dialog_op_league_building', say(oneOf(LEAGUE_BUILDINGS, v.what))), row('dialog_op_league_job_chosen', work)],
+      };
+    },
+  },
+  'answer-event': {
+    keys: ['event', 'say'],
+    read: (v) => ({
+      title: say('dialog_op_league_event'),
+      rows: [row('dialog_op_league_event_answer', say(LEAGUE_ANSWERS[eventAnswer(v)]))],
     }),
   },
   treat: { keys: ['player'], read: (v) => ({ title: say('dialog_op_league_treat'), rows: [playerRow(v.player)] }) },

@@ -2232,6 +2232,15 @@
   "dialog_op_field_rest": {
     "message": "理疗次数"
   },
+  "dialog_op_field_ways": {
+    "message": "选定路线的建筑"
+  },
+  "dialog_op_field_jobs": {
+    "message": "安排的每周工作"
+  },
+  "dialog_op_field_events": {
+    "message": "俱乐部事务答复"
+  },
   "dialog_op_field_way": {
     "message": "比赛"
   },
@@ -2303,6 +2312,9 @@
   },
   "dialog_op_league_use_treat": {
     "message": "一名球员明天痊愈"
+  },
+  "dialog_op_league_use_hours": {
+    "message": "今天多两个小时"
   },
   "dialog_op_league_challenge": {
     "message": "与 $1 约一场友谊赛"
@@ -2552,6 +2564,150 @@
   },
   "dialog_op_league_dress_own": {
     "message": "恢复你的俱乐部原有的球衣和队徽"
+  },
+  "dialog_op_league_way": {
+    "message": "选择建筑的发展路线"
+  },
+  "dialog_op_league_way_chosen": {
+    "message": "路线"
+  },
+  "dialog_op_league_way_end": {
+    "message": "死忠看台"
+  },
+  "dialog_op_league_way_family": {
+    "message": "家庭看台"
+  },
+  "dialog_op_league_way_roof": {
+    "message": "顶棚"
+  },
+  "dialog_op_league_way_boxes": {
+    "message": "包厢"
+  },
+  "dialog_op_league_way_gym": {
+    "message": "力量房"
+  },
+  "dialog_op_league_way_hall": {
+    "message": "控球馆"
+  },
+  "dialog_op_league_way_science": {
+    "message": "冰浴"
+  },
+  "dialog_op_league_way_coaches": {
+    "message": "更多教练"
+  },
+  "dialog_op_league_way_house": {
+    "message": "宿舍"
+  },
+  "dialog_op_league_way_network": {
+    "message": "遍地球探"
+  },
+  "dialog_op_league_way_reserves": {
+    "message": "预备队"
+  },
+  "dialog_op_league_way_window": {
+    "message": "新秀橱窗"
+  },
+  "dialog_op_league_way_rehab": {
+    "message": "康复健身房"
+  },
+  "dialog_op_league_way_strap": {
+    "message": "包扎室"
+  },
+  "dialog_op_league_way_wing": {
+    "message": "恢复病房"
+  },
+  "dialog_op_league_way_clinic": {
+    "message": "社区诊所"
+  },
+  "dialog_op_league_way_store": {
+    "message": "大商店"
+  },
+  "dialog_op_league_way_corner": {
+    "message": "球迷角"
+  },
+  "dialog_op_league_way_names": {
+    "message": "球衣印名"
+  },
+  "dialog_op_league_way_world": {
+    "message": "邮购球衣"
+  },
+  "dialog_op_league_way_film": {
+    "message": "录像室"
+  },
+  "dialog_op_league_way_desk": {
+    "message": "转会办公桌"
+  },
+  "dialog_op_league_way_bench": {
+    "message": "替补席屏幕"
+  },
+  "dialog_op_league_way_dossier": {
+    "message": "客场档案"
+  },
+  "dialog_op_league_job": {
+    "message": "安排建筑本周的工作"
+  },
+  "dialog_op_league_job_chosen": {
+    "message": "工作"
+  },
+  "dialog_op_league_job_ticket": {
+    "message": "门票 $1 金币"
+  },
+  "dialog_op_league_job_any": {
+    "message": "寻找任何好球员"
+  },
+  "dialog_op_league_job_keepers": {
+    "message": "寻找门将"
+  },
+  "dialog_op_league_job_defenders": {
+    "message": "寻找后卫"
+  },
+  "dialog_op_league_job_midfielders": {
+    "message": "寻找中场"
+  },
+  "dialog_op_league_job_forwards": {
+    "message": "寻找前锋"
+  },
+  "dialog_op_league_job_legs": {
+    "message": "照顾疲劳的双腿"
+  },
+  "dialog_op_league_job_injured": {
+    "message": "照顾伤员"
+  },
+  "dialog_op_league_job_checks": {
+    "message": "给全队体检"
+  },
+  "dialog_op_league_job_shirts": {
+    "message": "商店卖球衣"
+  },
+  "dialog_op_league_job_scarves": {
+    "message": "商店卖围巾"
+  },
+  "dialog_op_league_job_children": {
+    "message": "商店卖儿童用品"
+  },
+  "dialog_op_league_job_rival": {
+    "message": "分析下一个对手"
+  },
+  "dialog_op_league_job_us": {
+    "message": "分析自己的球队"
+  },
+  "dialog_op_league_job_market": {
+    "message": "分析转会市场"
+  },
+  "dialog_op_league_event": {
+    "message": "答复俱乐部里发生的事"
+  },
+  "dialog_op_league_event_answer": {
+    "message": "答复"
+  },
+  "dialog_op_league_event_a": {
+    "message": "第一个"
+  },
+  "dialog_op_league_event_b": {
+    "message": "第二个"
+  },
+  "dialog_op_league_event_c": {
+    "message": "第三个"
   },
   "dialog_op_fantasy_pick": {
     "message": "选择你的梦幻五人组"

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.8
+
+- **Pixfield's new club orders can be approved once.** Which way a building goes now says the building and the way, the week's
+  work says what it is, and an answer to something that came up says which one, where all three would have shown the raw data and
+  asked every time.
+- **Practice careers are read again.** Since 25 December a match day said its matches are played by newer rules, which the wallet
+  took for something it didn't know. Any later rules are read from now on.
+- More hours for a manager's day, bought in a league and used later, are read too.
+
 ## 0.2.7
 
 - **Pixdraft can be approved once.** A ranked run or today's run now says who led it, the rounds won, the hearts left and the

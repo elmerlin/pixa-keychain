@@ -3193,6 +3193,15 @@
   "dialog_op_field_rest": {
     "message": "Visitas al fisio"
   },
+  "dialog_op_field_ways": {
+    "message": "Edificios con camino elegido"
+  },
+  "dialog_op_field_jobs": {
+    "message": "Tareas semanales fijadas"
+  },
+  "dialog_op_field_events": {
+    "message": "Respuestas en el club"
+  },
   "dialog_op_field_way": {
     "message": "Partidos"
   },
@@ -3264,6 +3273,9 @@
   },
   "dialog_op_league_use_treat": {
     "message": "Un jugador recuperado mañana"
+  },
+  "dialog_op_league_use_hours": {
+    "message": "Dos horas más para tu día"
   },
   "dialog_op_league_challenge": {
     "message": "Concertar un amistoso con $1"
@@ -3513,6 +3525,150 @@
   },
   "dialog_op_league_dress_own": {
     "message": "Volver a las equipaciones y el escudo propios de tu club"
+  },
+  "dialog_op_league_way": {
+    "message": "Elegir el camino de un edificio"
+  },
+  "dialog_op_league_way_chosen": {
+    "message": "Camino"
+  },
+  "dialog_op_league_way_end": {
+    "message": "Grada de animación"
+  },
+  "dialog_op_league_way_family": {
+    "message": "Grada familiar"
+  },
+  "dialog_op_league_way_roof": {
+    "message": "Un techo"
+  },
+  "dialog_op_league_way_boxes": {
+    "message": "Palcos"
+  },
+  "dialog_op_league_way_gym": {
+    "message": "Sala de fuerza"
+  },
+  "dialog_op_league_way_hall": {
+    "message": "Sala de balón"
+  },
+  "dialog_op_league_way_science": {
+    "message": "Baños de hielo"
+  },
+  "dialog_op_league_way_coaches": {
+    "message": "Más técnicos"
+  },
+  "dialog_op_league_way_house": {
+    "message": "Residencia"
+  },
+  "dialog_op_league_way_network": {
+    "message": "Ojeo en todas partes"
+  },
+  "dialog_op_league_way_reserves": {
+    "message": "Filial"
+  },
+  "dialog_op_league_way_window": {
+    "message": "Escaparate"
+  },
+  "dialog_op_league_way_rehab": {
+    "message": "Gimnasio de recuperación"
+  },
+  "dialog_op_league_way_strap": {
+    "message": "Sala de vendajes"
+  },
+  "dialog_op_league_way_wing": {
+    "message": "Ala de recuperación"
+  },
+  "dialog_op_league_way_clinic": {
+    "message": "Clínica del barrio"
+  },
+  "dialog_op_league_way_store": {
+    "message": "Gran tienda"
+  },
+  "dialog_op_league_way_corner": {
+    "message": "Rincón de la afición"
+  },
+  "dialog_op_league_way_names": {
+    "message": "Nombres en camisetas"
+  },
+  "dialog_op_league_way_world": {
+    "message": "Camisetas por correo"
+  },
+  "dialog_op_league_way_film": {
+    "message": "Sala de vídeo"
+  },
+  "dialog_op_league_way_desk": {
+    "message": "Mesa de fichajes"
+  },
+  "dialog_op_league_way_bench": {
+    "message": "Pantallas en el banquillo"
+  },
+  "dialog_op_league_way_dossier": {
+    "message": "Dosier de visitante"
+  },
+  "dialog_op_league_job": {
+    "message": "Fijar el trabajo semanal de un edificio"
+  },
+  "dialog_op_league_job_chosen": {
+    "message": "Trabajo"
+  },
+  "dialog_op_league_job_ticket": {
+    "message": "Entradas a $1 monedas"
+  },
+  "dialog_op_league_job_any": {
+    "message": "Buscar a cualquiera bueno"
+  },
+  "dialog_op_league_job_keepers": {
+    "message": "Buscar porteros"
+  },
+  "dialog_op_league_job_defenders": {
+    "message": "Buscar defensas"
+  },
+  "dialog_op_league_job_midfielders": {
+    "message": "Buscar centrocampistas"
+  },
+  "dialog_op_league_job_forwards": {
+    "message": "Buscar delanteros"
+  },
+  "dialog_op_league_job_legs": {
+    "message": "Cuidar las piernas cansadas"
+  },
+  "dialog_op_league_job_injured": {
+    "message": "Cuidar a los lesionados"
+  },
+  "dialog_op_league_job_checks": {
+    "message": "Revisar a toda la plantilla"
+  },
+  "dialog_op_league_job_shirts": {
+    "message": "La tienda vende camisetas"
+  },
+  "dialog_op_league_job_scarves": {
+    "message": "La tienda vende bufandas"
+  },
+  "dialog_op_league_job_children": {
+    "message": "La tienda vende para niños"
+  },
+  "dialog_op_league_job_rival": {
+    "message": "Analizar al próximo rival"
+  },
+  "dialog_op_league_job_us": {
+    "message": "Analizar tu propio equipo"
+  },
+  "dialog_op_league_job_market": {
+    "message": "Analizar el mercado de fichajes"
+  },
+  "dialog_op_league_event": {
+    "message": "Responder a algo que surgió en tu club"
+  },
+  "dialog_op_league_event_answer": {
+    "message": "Respuesta"
+  },
+  "dialog_op_league_event_a": {
+    "message": "La primera"
+  },
+  "dialog_op_league_event_b": {
+    "message": "La segunda"
+  },
+  "dialog_op_league_event_c": {
+    "message": "La tercera"
   },
   "dialog_op_fantasy_pick": {
     "message": "Elegir tu cinco de fantasía"
