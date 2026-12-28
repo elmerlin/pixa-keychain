@@ -2377,6 +2377,10 @@ const battleOf = (json: unknown, what: string) => {
   return v;
 };
 const DRAFT_RUNS: Record<string, string> = { ladder: 'dialog_op_draft_ladder', day: 'dialog_op_draft_day' };
+// The most a run can come to: rounds won, hearts left and rounds played (`MOST` in Pixtopia's draft-move.ts). A run was ten wins
+// and five hearts until the bigger game made it twenty and ten, and the message doesn't say which it was of, so each is said as
+// a number by itself, never "of" a total.
+const DRAFT_MOST = [20, 10, 40] as const;
 const draftMove = (actor: string, json: unknown): Described => {
   const v = battleOf(json, 'run');
   const [won, hearts, rounds] = three(v.r);
@@ -2386,9 +2390,9 @@ const draftMove = (actor: string, json: unknown): Described => {
     rows: [
       row('dialog_op_game', say('dialog_op_draft_pixdraft')),
       row('dialog_op_draft_leader', leader(v.h)),
-      row('dialog_op_draft_won', outOf(whole(won, 0, 10), 10)),
-      row('dialog_op_draft_hearts', outOf(whole(hearts, 0, 5), 5)),
-      row('dialog_op_draft_rounds', String(whole(rounds, 1, 30))),
+      row('dialog_op_draft_won', String(whole(won, 0, DRAFT_MOST[0]))),
+      row('dialog_op_draft_hearts', String(whole(hearts, 0, DRAFT_MOST[1]))),
+      row('dialog_op_draft_rounds', String(whole(rounds, 1, DRAFT_MOST[2]))),
     ],
   };
 };

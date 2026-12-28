@@ -1227,10 +1227,13 @@ describe('describing what gets signed', () => {
 
     it.each([
       ['a ranked run', 'pixtopia.draft', run, 'Save a ranked run', [
-        ['Game', 'Pixdraft'], ['Led by', 'Mallow #10'], ['Rounds won', '10 of 10'], ['Hearts left', '2 of 5'], ['Rounds played', '13'],
+        ['Game', 'Pixdraft'], ['Led by', 'Mallow #10'], ['Rounds won', '10'], ['Hearts left', '2'], ['Rounds played', '13'],
       ]],
       ["the day's run", 'pixtopia.draft', { ...run, k: 'day', h: 'nona', r: [0, 0, 5] }, "Save today's run", [
-        ['Game', 'Pixdraft'], ['Led by', 'Nona'], ['Rounds won', '0 of 10'], ['Hearts left', '0 of 5'], ['Rounds played', '5'],
+        ['Game', 'Pixdraft'], ['Led by', 'Nona'], ['Rounds won', '0'], ['Hearts left', '0'], ['Rounds played', '5'],
+      ]],
+      ['a run of the bigger game', 'pixtopia.draft', { ...run, r: [20, 10, 40] }, 'Save a ranked run', [
+        ['Game', 'Pixdraft'], ['Led by', 'Mallow #10'], ['Rounds won', '20'], ['Hearts left', '10'], ['Rounds played', '40'],
       ]],
       ['a match', 'pixtopia.fray', match, 'Save a match', matchRows('Won')],
       ["the day's match", 'pixtopia.fray', { ...match, k: 'day' }, "Save today's match", matchRows('Won')],
@@ -1255,8 +1258,9 @@ describe('describing what gets signed', () => {
       ['a run that isn’t one', 'pixtopia.draft', { ...run, id: 'K3V9' }],
       ['a hero that isn’t letters', 'pixtopia.draft', { ...run, h: 'send @mallory' }],
       ['a card numbered 0', 'pixtopia.draft', { ...run, h: 'mallow#0' }],
-      ['eleven rounds won', 'pixtopia.draft', { ...run, r: [11, 2, 13] }],
-      ['six hearts', 'pixtopia.draft', { ...run, r: [10, 6, 13] }],
+      ['twenty-one rounds won', 'pixtopia.draft', { ...run, r: [21, 2, 25] }],
+      ['eleven hearts', 'pixtopia.draft', { ...run, r: [10, 11, 13] }],
+      ['forty-one rounds', 'pixtopia.draft', { ...run, r: [20, 2, 41] }],
       ['no rounds at all', 'pixtopia.draft', { ...run, r: [0, 0, 0] }],
       ['a hash that isn’t one', 'pixtopia.draft', { ...run, g: 'E45D' }],
       ['another kind of match', 'pixtopia.fray', { ...match, k: 'duel' }],
