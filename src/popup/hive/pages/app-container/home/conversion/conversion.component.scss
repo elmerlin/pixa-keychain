@@ -4,6 +4,10 @@
 
   .text {
     @include form-container-text;
+
+    > div {
+      margin-top: 12px;
+    }
   }
 
   .pending-conversion-panel {

@@ -1,6 +1,8 @@
 import type { OperationName, VirtualOperationName } from '@hiveio/dhive';
 import { Asset } from 'hive-keychain-commons';
 
+// `convert_request_returned` is Pixa's own, from hardfork 32.
+type PixaOperationName = 'convert_request_returned';
 export type CustomTransactionType = 'savings' | 'power_up_down';
 export interface Transactions {
   loading: boolean;
@@ -13,7 +15,7 @@ export interface Transaction {
   index: number;
   key: string;
   type: OperationName | VirtualOperationName | CustomTransactionType;
-  subType?: OperationName | VirtualOperationName;
+  subType?: OperationName | VirtualOperationName | PixaOperationName;
   timestamp: string;
   lastFetched?: boolean;
   last?: boolean;
@@ -97,6 +99,9 @@ export interface CollateralizedConvert extends Transaction {
 export interface FillConvert extends Transaction {
   amount_in: string;
   amount_out: string;
+}
+export interface ReturnedConvert extends Transaction {
+  amount: string;
 }
 export interface FillCollateralizedConvert extends Transaction {
   amount_in: string;

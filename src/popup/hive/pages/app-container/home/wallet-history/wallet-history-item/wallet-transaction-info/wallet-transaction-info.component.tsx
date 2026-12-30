@@ -12,6 +12,7 @@ import {
   EscrowTransfer,
   FillCollateralizedConvert,
   FillConvert,
+  ReturnedConvert,
   FillRecurrentTransfer,
   PowerDown,
   PowerUp,
@@ -39,6 +40,7 @@ import { EscrowDisputeTransactionComponent } from 'src/popup/hive/pages/app-cont
 import { EscrowReleaseTransactionComponent } from 'src/popup/hive/pages/app-container/home/wallet-history/wallet-history-item/wallet-transaction-info/wallet-transaction-types/escrow-release-transaction/escrow-release-transaction.component';
 import { EscrowTransferTransactionComponent } from 'src/popup/hive/pages/app-container/home/wallet-history/wallet-history-item/wallet-transaction-info/wallet-transaction-types/escrow-transfer-transaction/escrow-transfer-transaction.component';
 import { FillCollateralizedConvertTransactionComponent } from 'src/popup/hive/pages/app-container/home/wallet-history/wallet-history-item/wallet-transaction-info/wallet-transaction-types/fill-collateralized-convert-transaction/fill-collateralized-convert-transaction.component';
+import { ReturnedConvertTransactionComponent } from 'src/popup/hive/pages/app-container/home/wallet-history/wallet-history-item/wallet-transaction-info/wallet-transaction-types/returned-convert-transaction/returned-convert-transaction.component';
 import { FillConvertTransactionComponent } from 'src/popup/hive/pages/app-container/home/wallet-history/wallet-history-item/wallet-transaction-info/wallet-transaction-types/fill-convert-transaction/fill-convert-transaction.component';
 import { FillRecurrentTransferTransactionComponent } from 'src/popup/hive/pages/app-container/home/wallet-history/wallet-history-item/wallet-transaction-info/wallet-transaction-types/fill-recurrent-transfer-transaction/fill-recurrent-transfer-transaction.component';
 import { FillWithdrawSavingsTransactionComponent } from 'src/popup/hive/pages/app-container/home/wallet-history/wallet-history-item/wallet-transaction-info/wallet-transaction-types/fill-withdraw-savings-transaction copy/fill-withdraw-savings-transaction.component';
@@ -148,6 +150,12 @@ const WalletTransactionInfo = ({
             return (
               <CollateralizedConvertTransactionComponent
                 transaction={transaction as Convert}
+              />
+            );
+          case 'convert_request_returned':
+            return (
+              <ReturnedConvertTransactionComponent
+                transaction={transaction as ReturnedConvert}
               />
             );
           case 'fill_convert_request':

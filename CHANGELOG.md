@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+- **Convert follows Pixa's hardfork 32**, set for 31 December 2026 at 12:00 UTC and starting once enough witnesses are ready.
+  From then an account converts at most PXS worth 5% of the Pixa Power it can use in any 7 days, so the wallet says how much
+  can go now and stops you before a conversion Pixa would refuse. You're never paid more PIXA than the price gives as you ask,
+  and PXS that aren't needed come back.
+- Until it starts, the wallet warns you: a PXS conversion still waiting then isn't paid, and its PXS come back on the day it
+  was due. Wallet history lists PXS that come back.
+
 ## 0.2.9
 
 - **The wallet moves to another node by itself when the one it's using stops answering.** `api.pixagram.com` went down on 29

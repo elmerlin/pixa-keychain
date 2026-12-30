@@ -1889,6 +1889,26 @@
     "message": "Démarrage d'une conversion de $1",
     "description": "Wallet information convert hive to hbd"
   },
+  "popup_html_convert_limit": {
+    "message": "Vous pouvez convertir jusqu’à $1 $2 pour l’instant.",
+    "description": "How much can be converted now: $1 is the amount, $2 PIXA or PXS"
+  },
+  "popup_html_convert_hbd_intro_limited": {
+    "message": "Sur 7 jours, vous pouvez convertir des PXS pour une valeur de 5 % du Pixa Power que vous pouvez utiliser. Cela prend 3,5 jours. Vous recevez le prix médian de ces 3,5 jours, mais jamais plus de PIXA que n’en donne le prix d’aujourd’hui, et les PXS inutilisés reviennent.",
+    "description": "Converting PXS to PIXA, from Pixa's hardfork 32"
+  },
+  "popup_html_convert_rules_change": {
+    "message": "Les règles de conversion de Pixa changent à partir du $1, dès que assez de témoins sont prêts. Une conversion qui n’est pas terminée d’ici là n’est pas payée : ses PXS reviennent le jour où elle devait se terminer.",
+    "description": "Shown until Pixa's hardfork 32 starts: $1 is the date and time"
+  },
+  "popup_html_wallet_info_convert_request_returned": {
+    "message": "$1 de retour d’une conversion",
+    "description": "Wallet history: PXS that came back from a conversion"
+  },
+  "convert_weekly_limit_error": {
+    "message": "C’est plus que ce que vous pouvez convertir en 7 jours.",
+    "description": "Pixa refused a conversion over the account's limit for seven days"
+  },
   "popup_html_wallet_info_fill_convert_request": {
     "message": "Conversion complète : $1 => $2",
     "description": "Wallet information receive conversion"

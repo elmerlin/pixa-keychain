@@ -14,6 +14,7 @@ import {
   EscrowTransfer,
   FillCollateralizedConvert,
   FillConvert,
+  ReturnedConvert,
   FillRecurrentTransfer,
   PowerDown,
   PowerUp,
@@ -44,7 +45,12 @@ export const CONVERT_TYPE_TRANSACTIONS = [
   'fill_collateralized_convert_request',
   'fill_convert_request',
   'collateralized_convert',
+  'convert_request_returned',
 ];
+
+// PXS that come back from a conversion, from Pixa's hardfork 32: the node's own number for it, which the shared list
+// doesn't have.
+const CONVERT_REQUEST_RETURNED = 95;
 
 const getAccountTransactions = async (
   accountName: string,
@@ -69,6 +75,7 @@ const getAccountTransactions = async (
       op.claim_account,
       op.convert,
       op.fill_convert_request,
+      CONVERT_REQUEST_RETURNED,
       op.collateralized_convert,
       op.fill_collateralized_convert_request,
       op.account_create,
@@ -210,6 +217,12 @@ const getAccountTransactions = async (
             specificTransaction = e[1].op[1] as FillConvert;
             specificTransaction.type = 'convert';
             specificTransaction.subType = 'fill_convert_request';
+            break;
+          }
+          case 'convert_request_returned': {
+            specificTransaction = e[1].op[1] as ReturnedConvert;
+            specificTransaction.type = 'convert';
+            specificTransaction.subType = 'convert_request_returned';
             break;
           }
           case 'fill_collateralized_convert_request': {

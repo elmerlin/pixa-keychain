@@ -10,6 +10,7 @@ import {
   EscrowTransfer,
   FillCollateralizedConvert,
   FillConvert,
+  ReturnedConvert,
   PowerDown,
   PowerUp,
   ReceivedInterests,
@@ -317,6 +318,10 @@ const WalletHistory = ({
             transaction as FillCollateralizedConvert,
             filter.filterValue,
           )) ||
+        (transaction.subType === 'convert_request_returned' &&
+          (transaction as ReturnedConvert).amount
+            .toLowerCase()
+            .includes(filter.filterValue.toLowerCase())) ||
         (transaction.subType === 'fill_convert_request' &&
           WalletHistoryUtils.filterFillConversion(
             transaction as FillConvert,

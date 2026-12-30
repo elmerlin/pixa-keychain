@@ -20,6 +20,7 @@ import { setTitleContainerProperties } from '@popup/multichain/actions/title-con
 import { RootState } from '@popup/multichain/store';
 import { Asset } from 'hive-keychain-commons';
 import Joi from 'joi';
+import moment from 'moment';
 import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { connect, ConnectedProps } from 'react-redux';
@@ -35,6 +36,10 @@ import { Separator } from 'src/common-ui/separator/separator.component';
 import { Conversion as ConversionInterface } from 'src/interfaces/conversion.interface';
 import { fetchConversionRequests } from 'src/popup/hive/actions/conversion.actions';
 import { ConversionType } from 'src/popup/hive/pages/app-container/home/conversion/conversion-type.enum';
+import {
+  ConversionPower,
+  ConversionPowerUtils,
+} from 'src/popup/hive/utils/conversion-power.utils';
 import { ConversionUtils } from 'src/popup/hive/utils/conversion.utils';
 import CurrencyUtils from 'src/popup/hive/utils/currency.utils';
 import { Screen } from 'src/reference-data/screen.enum';
@@ -90,6 +95,19 @@ const Conversion = ({
   const [pendingConversions, setPendingConversions] = useState<
     ConversionInterface[]
   >([]);
+  // Undefined until it's read, or if it can't be: then nothing is said, and Pixa decides.
+  const [power, setPower] = useState<ConversionPower | null>();
+
+  useEffect(() => {
+    let isCurrent = true;
+    setPower(undefined);
+    ConversionPowerUtils.get(activeAccount.name!)
+      .then((result) => isCurrent && setPower(result))
+      .catch(() => {});
+    return () => {
+      isCurrent = false;
+    };
+  }, [activeAccount.name]);
 
   useEffect(() => {
     setTitleContainerProperties({
@@ -139,11 +157,31 @@ const Conversion = ({
   const text =
     conversionType === ConversionType.CONVERT_HIVE_TO_HBD
       ? 'popup_html_convert_hive_intro'
-      : 'popup_html_convert_hbd_intro';
+      : power
+        ? 'popup_html_convert_hbd_intro_limited'
+        : 'popup_html_convert_hbd_intro';
+  const limit =
+    power &&
+    (conversionType === ConversionType.CONVERT_HIVE_TO_HBD
+      ? power.pixa
+      : power.pxs);
+  const limitParams = [
+    FormatUtils.formatCurrencyValue(limit ?? 0),
+    conversionType === ConversionType.CONVERT_HIVE_TO_HBD
+      ? currencyLabels.hive
+      : currencyLabels.hbd,
+  ];
 
   const handleButtonClick = (form: ConversionForm) => {
     if (parseFloat(form.amount.toString()) > parseFloat(available.toString())) {
       setErrorMessage('popup_html_power_up_down_error');
+      return;
+    }
+    if (
+      typeof limit === 'number' &&
+      parseFloat(form.amount.toString()) > limit
+    ) {
+      setErrorMessage('popup_html_convert_limit', limitParams);
       return;
     }
 
@@ -215,7 +253,7 @@ const Conversion = ({
   };
 
   const setToMax = () => {
-    setValue('amount', Number(available));
+    setValue('amount', Math.min(Number(available), limit ?? Infinity));
   };
 
   const getFormParams = () => {
@@ -232,7 +270,8 @@ const Conversion = ({
   return (
     <div
       className="conversion-page"
-      data-testid={`${Screen.CONVERSION_PAGE}-page`}>
+      data-testid={`${Screen.CONVERSION_PAGE}-page`}
+    >
       <BalanceSectionComponent
         unit={watch('currency')}
         value={available}
@@ -243,7 +282,8 @@ const Conversion = ({
       {totalPending > 0 && (
         <div
           className="pending-conversion-panel"
-          onClick={goToPendingConversion}>
+          onClick={goToPendingConversion}
+        >
           <div className="pending-conversion-text">
             {totalPending} {watch('currency')}{' '}
             {chrome.i18n.getMessage('popup_html_pending')}{' '}
@@ -252,7 +292,22 @@ const Conversion = ({
       )}
 
       <FormContainer onSubmit={handleSubmit(handleButtonClick)}>
-        <div className="text">{chrome.i18n.getMessage(text)}</div>
+        <div className="text">
+          {chrome.i18n.getMessage(text)}
+          {typeof limit === 'number' && (
+            <div data-testid="conversion-limit">
+              {chrome.i18n.getMessage('popup_html_convert_limit', limitParams)}
+            </div>
+          )}
+          {power === null &&
+            conversionType === ConversionType.CONVERT_HBD_TO_HIVE && (
+              <div data-testid="conversion-rules-change">
+                {chrome.i18n.getMessage('popup_html_convert_rules_change', [
+                  moment(ConversionPowerUtils.HARDFORK_32).format('LLL'),
+                ])}
+              </div>
+            )}
+        </div>
         <Separator fullSize type="horizontal" />
         <div className="form-fields">
           <div className="amount-panel">

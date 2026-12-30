@@ -10,6 +10,7 @@ enum BlockchainErrorType {
   VALIDATION = 'validate',
   VALIDATE_TRANSACTION = 'validate_transaction',
   MISSING_AUTHORITY = 'verify_authority',
+  USE_CONVERSION_POWER = 'use_conversion_power',
 }
 
 const parse = (error: any) => {
@@ -29,6 +30,9 @@ const parse = (error: any) => {
           [stack.data.name],
           error,
         );
+      // From hardfork 32, a week's limit on converting.
+      case BlockchainErrorType.USE_CONVERSION_POWER:
+        return new KeychainError('convert_weekly_limit_error', [], error);
       case BlockchainErrorType.DO_APPLY: {
         if (stack.format.includes('has_proxy')) {
           return new KeychainError(

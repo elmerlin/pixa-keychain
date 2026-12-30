@@ -1877,6 +1877,26 @@
     "message": "開始了 $1的抵押轉換",
     "description": "Wallet information convert hive to hbd"
   },
+  "popup_html_convert_limit": {
+    "message": "你現在最多可以轉換 $1 $2。",
+    "description": "How much can be converted now: $1 is the amount, $2 PIXA or PXS"
+  },
+  "popup_html_convert_hbd_intro_limited": {
+    "message": "任意 7 天內，你可以轉換的 PXS 價值不超過你可用 Pixa Power 的 5%。轉換需要 3.5 天。你將按這 3.5 天的中位價格獲得 PIXA，但不會超過按今天價格計算的數量，用不到的 PXS 會返還。",
+    "description": "Converting PXS to PIXA, from Pixa's hardfork 32"
+  },
+  "popup_html_convert_rules_change": {
+    "message": "Pixa 的轉換規則將從 $1 起改變，前提是有足夠多的見證人準備好。屆時尚未完成的轉換不會支付：其 PXS 會在原定完成的那天返還。",
+    "description": "Shown until Pixa's hardfork 32 starts: $1 is the date and time"
+  },
+  "popup_html_wallet_info_convert_request_returned": {
+    "message": "$1 從轉換中返還",
+    "description": "Wallet history: PXS that came back from a conversion"
+  },
+  "convert_weekly_limit_error": {
+    "message": "這超出了你 7 天內可以轉換的數量。",
+    "description": "Pixa refused a conversion over the account's limit for seven days"
+  },
   "popup_html_wallet_info_fill_convert_request": {
     "message": "填入轉換：$1 => $2",
     "description": "Wallet information receive conversion"

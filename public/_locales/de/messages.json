@@ -1489,6 +1489,26 @@
     "message": "Das Versenden eines privaten Schlüssels als Memo ist ein enormes Sicherheitsrisiko.",
     "description": "When trying to use memo with a private key"
   },
+  "popup_html_convert_limit": {
+    "message": "Du kannst jetzt bis zu $1 $2 umwandeln.",
+    "description": "How much can be converted now: $1 is the amount, $2 PIXA or PXS"
+  },
+  "popup_html_convert_hbd_intro_limited": {
+    "message": "In 7 Tagen kannst du PXS im Wert von 5 % der Pixa Power umwandeln, die du nutzen kannst. Es dauert 3,5 Tage. Du bekommst den Medianpreis dieser 3,5 Tage, aber nie mehr PIXA, als der heutige Preis ergibt. Nicht benötigte PXS kommen zurück.",
+    "description": "Converting PXS to PIXA, from Pixa's hardfork 32"
+  },
+  "popup_html_convert_rules_change": {
+    "message": "Pixas Regeln fürs Umwandeln ändern sich ab $1, sobald genug Witnesses bereit sind. Eine Umwandlung, die dann nicht fertig ist, wird nicht ausgezahlt: Ihre PXS kommen an dem Tag zurück, an dem sie fertig gewesen wäre.",
+    "description": "Shown until Pixa's hardfork 32 starts: $1 is the date and time"
+  },
+  "popup_html_wallet_info_convert_request_returned": {
+    "message": "$1 aus einer Umwandlung zurück",
+    "description": "Wallet history: PXS that came back from a conversion"
+  },
+  "convert_weekly_limit_error": {
+    "message": "Das ist mehr, als du in 7 Tagen umwandeln kannst.",
+    "description": "Pixa refused a conversion over the account's limit for seven days"
+  },
   "popup_html_convert": {
     "message": "Konvertieren",
     "description": "Convert"
