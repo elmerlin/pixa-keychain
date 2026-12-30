@@ -6,31 +6,31 @@ import {
 } from '@popup/hive/actions/rpc-switcher';
 import RpcUtils from '@popup/hive/utils/rpc.utils';
 import { store } from '@popup/multichain/store';
-import { LocalStorageKeyEnum } from '@reference-data/local-storage-key.enum';
-import { AsyncUtils } from 'src/utils/async.utils';
-import LocalStorageUtils from 'src/utils/localStorage.utils';
+import { WorkingNode } from 'src/utils/working-node.utils';
 
-export const useWorkingRPC = async (activeRpc?: Rpc) => {
-  const switchAuto = await LocalStorageUtils.getValueFromLocalStorage(
-    LocalStorageKeyEnum.SWITCH_RPC_AUTO,
-  );
-  const currentRpc = activeRpc || (await store.getState().hive.activeRpc);
+// Nodes that weren't working since this window opened, so what's offered next is one that hasn't been tried yet.
+const notWorking = new Set<string>();
+
+// Offers a node without trying it first: even checking another node tells it someone's there.
+const offerAnother = (current: Rpc) => {
+  notWorking.add(current.uri);
   const others = RpcUtils.getFullList().filter(
-    (rpc) => rpc.uri !== currentRpc?.uri && !rpc.testnet,
+    (rpc) => rpc.uri !== current.uri && !rpc.testnet,
   );
-  // Asks first, and tries nothing until then: even checking another node tells it someone's there.
-  if (!switchAuto) {
-    if (others.length) {
-      store.dispatch(setSwitchToRpc(others[0]));
-      store.dispatch(setDisplayChangeRpcPopup(true));
-    }
-    return;
-  }
-  for (const rpc of others) {
-    await AsyncUtils.sleep(1000);
-    if (await RpcUtils.checkRpcStatus(rpc.uri)) {
-      store.dispatch(setActiveRpc(rpc));
-      return;
-    }
-  }
+  if (others.every((rpc) => notWorking.has(rpc.uri))) notWorking.clear();
+  store.dispatch(
+    setSwitchToRpc(others.find((rpc) => !notWorking.has(rpc.uri))),
+  );
+  store.dispatch(setDisplayChangeRpcPopup(true));
 };
+
+/** Has the wallet's own window follow the node in use, and say when it needs the person. */
+export const followWorkingNode = () =>
+  WorkingNode.listen({
+    moved: (rpc) => store.dispatch(setActiveRpc(rpc)),
+    ask: offerAnother,
+    stuck: () => {
+      store.dispatch(setSwitchToRpc(undefined));
+      store.dispatch(setDisplayChangeRpcPopup(true));
+    },
+  });

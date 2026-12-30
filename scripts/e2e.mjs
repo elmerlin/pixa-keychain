@@ -35,7 +35,7 @@ const OUT = path.resolve(ROOT, arg('out', '.e2e'));
 const THEMES =
   arg('theme', 'both') === 'both' ? ['dark', 'light'] : [arg('theme')];
 const ONLY = arg('only', '')?.split(',').filter(Boolean);
-const NODE = 'https://api.pixagram.com';
+const NODE = arg('node', 'https://api.pixagram.com');
 const PORT = 8799;
 const PROXY = `http://127.0.0.1:${PORT}`;
 // The one outside address the wallet reads for everyone. It's blocked here like the rest, so screens

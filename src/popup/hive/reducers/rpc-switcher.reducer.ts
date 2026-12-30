@@ -8,11 +8,11 @@ type Switcher = {
 };
 export const RpcSwitcherReducer = (
   state: Switcher = { display: false },
-  { type, payload }: ActionPayload<boolean | Rpc>,
+  { type, payload }: ActionPayload<boolean | Rpc | undefined>,
 ): Switcher => {
   switch (type) {
     case HiveActionType.SET_SWITCH_TO_RPC:
-      return { ...state, rpc: payload as Rpc };
+      return { ...state, rpc: payload as Rpc | undefined };
     case HiveActionType.SET_DISPLAY_SWITCH_RPC:
       return { ...state, display: payload as boolean };
     default:

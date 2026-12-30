@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.9
+
+- **The wallet moves to another node by itself when the one it's using stops answering.** `api.pixagram.com` went down on 29
+  December and the wallet couldn't open: it offered to switch, but only back to the same node. It now knows five, and leaves
+  one that doesn't answer or has stopped following the chain, both in its own window and while a site is waiting for a
+  signature. A transaction is still sent only once, to one node.
+- Settings, Network node says which node is in use. Turn off Switch automatically and the wallet asks first, offering the
+  others one at a time. If you added a node of your own, that's how it stays.
+- When no node answers at all, the wallet says so and lets you try again, where it stayed on its loading screen.
+- Pixdraft's longer runs, up to twenty wins, can be approved once.
+
 ## 0.2.8
 
 - **Pixfield's new club orders can be approved once.** Which way a building goes now says the building and the way, the week's

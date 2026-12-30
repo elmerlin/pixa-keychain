@@ -2281,8 +2281,20 @@
     "description": "Node Rpc auto selection"
   },
   "popup_html_rpc_automatic_mode_hint": {
-    "message": "Automatically choose an available Pixa node.",
+    "message": "Moves to another Pixa node when the one in use stops answering.",
     "description": "Node Rpc auto selection hint"
+  },
+  "popup_html_rpc_node_in_use": {
+    "message": "Using $1",
+    "description": "Network node settings, with automatic switching on"
+  },
+  "popup_html_no_node_answering": {
+    "message": "No Pixa node is answering. Check your connection, then try again.",
+    "description": "No node answers"
+  },
+  "popup_html_try_again": {
+    "message": "Try again",
+    "description": "Checks the nodes again"
   },
   "popup_html_setting_proxy": {
     "message": "Setting proxy",

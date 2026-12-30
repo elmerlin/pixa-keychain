@@ -234,4 +234,39 @@ describe('rpc.utils tests:\n', () => {
       expect(log).toHaveBeenCalledWith('error', error);
     });
   });
+
+  describe('getHeadTime', () => {
+    const answer = (time?: string) => (_: string, call: any) =>
+      Promise.resolve({
+        data: {
+          result: call.method.endsWith('get_config')
+            ? {
+                HIVE_CHAIN_ID:
+                  '706978616772616d000000000000000000000000000000000000000000000000',
+                HIVE_ADDRESS_PREFIX: 'PIX',
+              }
+            : { time },
+        },
+      });
+
+    it('reads when the newest block was made, in UTC', async () => {
+      jest
+        .spyOn(axios, 'post')
+        .mockImplementation(answer('2026-12-30T04:08:57') as any);
+      await expect(
+        RpcUtils.getHeadTime('https://custom.example'),
+      ).resolves.toBe(Date.UTC(2026, 11, 30, 4, 8, 57));
+    });
+
+    it('is nothing for a node with no block to show, on another chain, or out of reach', async () => {
+      const post = jest.spyOn(axios, 'post');
+      jest.spyOn(Logger, 'error').mockImplementation(() => {});
+      post.mockImplementation(answer(undefined) as any);
+      await expect(RpcUtils.getHeadTime('DEFAULT')).resolves.toBeUndefined();
+      post.mockResolvedValue({ data: { result: { time: '2026-12-30T04:08:57' } } });
+      await expect(RpcUtils.getHeadTime('DEFAULT')).resolves.toBeUndefined();
+      post.mockRejectedValue(new Error('Bad Gateway'));
+      await expect(RpcUtils.getHeadTime('DEFAULT')).resolves.toBeUndefined();
+    });
+  });
 });

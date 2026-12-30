@@ -7,7 +7,7 @@ import { LocalStorageKeyEnum } from '@reference-data/local-storage-key.enum';
 import RpcUtils from 'src/popup/hive/utils/rpc.utils';
 import LocalStorageUtils from 'src/utils/localStorage.utils';
 
-const CURRENT_LOCAL_STORAGE_VERSION = 5;
+const CURRENT_LOCAL_STORAGE_VERSION = 6;
 const checkAndUpdateLocalStorage = async () => {
   const localStorageVersion = await LocalStorageUtils.getValueFromLocalStorage(
     LocalStorageKeyEnum.LOCAL_STORAGE_VERSION,
@@ -48,7 +48,7 @@ const checkAndUpdateLocalStorage = async () => {
         activeRpc.uri === 'DEFAULT' ||
         activeRpc === 'DEFAULT'
       ) {
-        // Off until someone turns it on: a node you chose is the only one that hears from you.
+        // Turned on further down, once the node in use is known to be one of the wallet's own.
         LocalStorageUtils.saveValueInLocalStorage(
           LocalStorageKeyEnum.SWITCH_RPC_AUTO,
           false,
@@ -148,6 +148,25 @@ const checkAndUpdateLocalStorage = async () => {
             true,
           );
         saveNewLocalStorageVersion(5);
+      }
+      case 5: {
+        // Until now the wallet knew a single node, so automatic switching had nowhere to go and was saved as off for
+        // everyone. It's on from here, except with a node someone added themselves: only that one hears from them
+        // until they say otherwise.
+        const currentRpc = await LocalStorageUtils.getValueFromLocalStorage(
+          LocalStorageKeyEnum.CURRENT_RPC,
+        );
+        if (
+          !currentRpc ||
+          currentRpc.uri === 'DEFAULT' ||
+          RpcUtils.isDefault(currentRpc)
+        ) {
+          await LocalStorageUtils.saveValueInLocalStorage(
+            LocalStorageKeyEnum.SWITCH_RPC_AUTO,
+            true,
+          );
+        }
+        saveNewLocalStorageVersion(6);
       }
     }
   }

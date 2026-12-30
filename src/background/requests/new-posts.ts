@@ -1,4 +1,5 @@
 import { call } from 'hive-tx';
+import { WorkingNode } from 'src/utils/working-node.utils';
 
 const ANSWER_MS = 10_000;
 
@@ -38,8 +39,11 @@ export const postsAreNew = async (operations: unknown): Promise<boolean> => {
           timer = setTimeout(resolve, Math.max(0, deadline - Date.now()));
         }),
       ]).finally(() => clearTimeout(timer));
+      if (response === undefined) throw new Error('No answer in time');
       if (!isMissing(response, author, permlink)) return false;
     } catch (e) {
+      // The person is asked this time. If it's the node that's down, the next one can be answered.
+      WorkingNode.check().catch(() => undefined);
       return false;
     }
   }

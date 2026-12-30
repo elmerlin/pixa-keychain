@@ -1762,8 +1762,20 @@
     "description": "Node Rpc auto selection"
   },
   "popup_html_rpc_automatic_mode_hint": {
-    "message": "將始終為您選擇最佳 RPC 節點",
+    "message": "目前的節點停止回應時，自動切換到其他 Pixa 節點。",
     "description": "Node Rpc auto selection hint"
+  },
+  "popup_html_rpc_node_in_use": {
+    "message": "正在使用 $1",
+    "description": "Network node settings, with automatic switching on"
+  },
+  "popup_html_no_node_answering": {
+    "message": "沒有 Pixa 節點回應。請檢查網路連線，然後重試。",
+    "description": "No node answers"
+  },
+  "popup_html_try_again": {
+    "message": "重試",
+    "description": "Checks the nodes again"
   },
   "popup_html_setting_proxy": {
     "message": "設置代理",

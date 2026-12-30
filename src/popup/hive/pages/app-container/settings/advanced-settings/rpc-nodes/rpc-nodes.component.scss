@@ -20,6 +20,11 @@
         color: var(--main-font-color);
       }
 
+      .node-in-use {
+        @include caption();
+        padding: 0;
+      }
+
       .select-rpc-panel {
         display: flex;
         align-items: center;

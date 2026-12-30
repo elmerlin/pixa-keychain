@@ -335,10 +335,10 @@ describe('init tests:\n', () => {
     const cloneKeychainRequestPostData = objects.clone(
       keychainRequest.postData,
     ) as KeychainRequest;
-    const sRequestWithoutConfirmation = jest.spyOn(
-      LogicRequestWithoutConfirmation,
-      'requestWithoutConfirmation',
-    );
+    // Only that it's called. Run for real it would go on after this test, into whichever comes next.
+    const sRequestWithoutConfirmation = jest
+      .spyOn(LogicRequestWithoutConfirmation, 'requestWithoutConfirmation')
+      .mockImplementation(() => undefined);
     MkModule.getMk = jest.fn().mockResolvedValue(TEST_VAULT_MK);
     LocalStorageUtils.getMultipleValueFromLocalStorage = jest
       .fn()

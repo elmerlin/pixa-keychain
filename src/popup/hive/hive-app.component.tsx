@@ -32,7 +32,7 @@ import ActiveAccountUtils from 'src/popup/hive/utils/active-account.utils';
 import RpcUtils from 'src/popup/hive/utils/rpc.utils';
 import { Screen } from 'src/reference-data/screen.enum';
 import { AsyncUtils } from 'src/utils/async.utils';
-import { useWorkingRPC } from 'src/utils/rpc-switcher.utils';
+import { WorkingNode } from 'src/utils/working-node.utils';
 
 /** Same screens as the HiveApp `useEffect` that calls `selectComponent` after adding the first account(s). */
 const stackHasAccountSetupPage = (stack: { currentPage: Screen }[]): boolean =>
@@ -72,7 +72,6 @@ const HiveApp = ({
 }: PropsFromRedux) => {
   const store = useStore<RootState>();
   const [isAppReady, setAppReady] = useState(false);
-  const [initialRpc, setInitialRpc] = useState<Rpc>();
   const [displaySplashscreen, setDisplaySplashscreen] = useState(true);
 
   useEffect(() => {
@@ -118,13 +117,12 @@ const HiveApp = ({
     }
   }, [appStatus, displaySplashscreen]);
 
+  // Checks the node in use, which was set before this window opened and may have changed since `rpc` was read.
   const initActiveRpc = async (rpc: Rpc) => {
-    const rpcStatusOk = await RpcUtils.checkRpcStatus(rpc.uri);
-    setDisplayChangeRpcPopup(!rpcStatusOk);
-    if (rpcStatusOk) {
-      setActiveRpc(rpc);
-    } else {
-      useWorkingRPC(rpc);
+    const working = await WorkingNode.check();
+    if (working) {
+      setDisplayChangeRpcPopup(false);
+      setActiveRpc(working.uri === rpc.uri ? rpc : working);
     }
   };
 
@@ -143,7 +141,6 @@ const HiveApp = ({
     await selectComponent(mk, accountsFromStorage);
 
     const rpc = await RpcUtils.getCurrentRpc();
-    setInitialRpc(rpc);
     await initActiveRpc(rpc);
     loadGlobalProperties();
 
@@ -221,13 +218,24 @@ const HiveApp = ({
     //   //  Uncomment if need to
     //   return <ProxySuggestionComponent />;
     // }
-    else if (displayChangeRpcPopup && activeRpc && switchToRpc) {
+    else if (displayChangeRpcPopup && !switchToRpc) {
+      return (
+        <div className="change-rpc-popup" data-testid="no-node-popup">
+          <div className="message">
+            {chrome.i18n.getMessage('popup_html_no_node_answering')}
+          </div>
+          <ButtonComponent
+            label="popup_html_try_again"
+            onClick={tryAgain}></ButtonComponent>
+        </div>
+      );
+    } else if (displayChangeRpcPopup && switchToRpc) {
       return (
         <div className="change-rpc-popup">
           <div className="message">
             {chrome.i18n.getMessage('popup_html_rpc_not_responding_error', [
-              initialRpc?.uri!,
-              switchToRpc?.uri!,
+              WorkingNode.getNodeInUse().uri,
+              switchToRpc.uri,
             ])}
           </div>
           <ButtonComponent
@@ -236,6 +244,11 @@ const HiveApp = ({
         </div>
       );
     }
+  };
+
+  const tryAgain = () => {
+    setDisplayChangeRpcPopup(false);
+    initApplication();
   };
 
   const tryNewRpc = () => {

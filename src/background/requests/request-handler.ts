@@ -93,7 +93,6 @@ export class RequestsHandler {
 
   reset(resetWinId: boolean) {
     if (resetWinId) {
-      config.node = this.defaultRpcConfig.node;
       RequestsHandler.clearLocalStorage();
     } else {
       const { documentToken, request_id } = this.data;

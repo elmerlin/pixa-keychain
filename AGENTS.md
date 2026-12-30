@@ -13,7 +13,7 @@ name with Hive Keychain's.
 | Chain ID | `706978616772616d000000000000000000000000000000000000000000000000` |
 | Public key prefix | `PIX` |
 | Liquid / dollar / vesting | `PIXA` / `PXS` / `VESTS` (3, 3, 6 decimals) |
-| RPC | `https://api.pixagram.com` |
+| RPC | `https://api.pixagram.com` to begin with, then the others in `src/reference-data/default-rpc.list.ts` |
 | Protocol | hived 1.30.x, Hive's operation numbers |
 
 How it differs from Hive, which is where bugs come from:
@@ -75,6 +75,13 @@ transaction. It is the test oracle for anything that serializes.
   and checked when they arrive. These are the only requests that don't go to the person's node: send them nothing about the
   person, never let one near an amount that gets signed, and keep `SECURITY.md`, the README, the store guide, and Pixtopia's
   `app/keychain/privacy.tsx` and `public/keychain/index.html` true to them.
+- **A node that's down is left, and only for reading.** `WorkingNode` (`src/utils/working-node.utils.ts`) is the one place
+  that decides which node to go on with, for the wallet's window, the windows sites open and the background. A read that
+  fails checks the node in use (it answers, it's on Pixa, its newest block is recent) before any other hears from the wallet,
+  and moves only with automatic switching on. That's on unless someone turned it off or added a node of their own; then
+  nothing is contacted until they say so. Making a transaction reads the chain's newest block, so it leaves a dead node before
+  signing. **Sending is never repeated:** one with no answer may have gone through. A node that stopped following the chain
+  still answers, which is why its newest block counts: leave nodes that haven't passed hardfork 31 off the list.
 - `src/popup/hive/utils/hive-tx.utils.ts` and `vendor/hive-tx` are the signing path. Keep changes to
   them small and covered by `npm test`.
 

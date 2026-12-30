@@ -108,8 +108,9 @@ Keychain, you mostly need to rename its one global and use Pixa's tokens.
 - Owner keys are always refused. Keep yours offline.
 - A site gets only what you approve: a signature, an account name, a result. Never a key. "Don't ask again" covers one
   kind of request on one site, only ever with the posting key.
-- It talks only to the Pixa node you chose (`api.pixagram.com` unless you change it). If that node stops answering, it asks
-  before switching, unless you've turned on automatic switching.
+- It talks to one Pixa node at a time (`api.pixagram.com` unless you change it). If that node stops answering, it moves to
+  another on its own list: `api.pixtopia.net`, `whaleapi.net`, `boitata.quest` or `merlion.surf`. Turn off automatic switching
+  in Settings, as you do to add a node of your own, and it asks you first.
 - To show what things are worth, it also reads the US Big Mac price that Pixa's feed sets 1 PXS to, from
   [The Economist's data](https://github.com/TheEconomist/big-mac-data) on GitHub, at most once a week. If you pick a currency
   other than US dollars, it gets exchange rates from [frankfurter.dev](https://frankfurter.dev) too. They see your IP address

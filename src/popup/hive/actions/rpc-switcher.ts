@@ -1,7 +1,8 @@
 import { Rpc } from '@interfaces/rpc.interface';
 import { HiveActionType } from '@popup/hive/actions/action-type.enum';
 
-export const setSwitchToRpc = (rpc: Rpc) => {
+/** The node to offer, or none when no node is working. */
+export const setSwitchToRpc = (rpc?: Rpc) => {
   return {
     type: HiveActionType.SET_SWITCH_TO_RPC,
     payload: rpc,

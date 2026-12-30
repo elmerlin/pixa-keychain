@@ -47,8 +47,10 @@ Worth reporting first:
 - **Authority changes:** the whole result is built before the review, shown with weights and the threshold, and signed
   exactly as shown. Only the role asked about is in the operation, and a change that would leave nobody able to use it is
   refused.
-- **Network:** only the Pixa node the person chose. If it stops answering, the wallet asks before trying another, unless the
-  person has turned on automatic switching. There are no analytics and no servers of ours.
+- **Network:** one Pixa node at a time. If it stops answering, or stops following the chain, the wallet moves to another on
+  its own list (`src/reference-data/default-rpc.list.ts`), which includes Pixtopia's, `api.pixtopia.net`. With automatic
+  switching off, as it has to be to add a node of one's own, it asks before any other node hears from it. It moves only to read: a
+  transaction is sent once, to one node, and never again when no answer came. There are no analytics.
 - **Reference prices:** the one exception, for showing what things are worth. The wallet reads the US Big Mac price that
   Pixa's feed sets 1 PXS to from The Economist's data on GitHub, at most once a week. If the person picks a currency other
   than US dollars, it also asks `api.frankfurter.dev` for the day's rates, at most twice a day. Neither request says anything
@@ -63,7 +65,8 @@ Worth reporting first:
 - A weak wallet password, if someone gets hold of the encrypted data or an exported file.
 - A site that's approved with "Don't ask again" and later turns hostile, within what was approved.
 - A node that lies. It can show the wrong balances and history, and an authority change starts from what it says the
-  account looks like, which is why the review shows the whole result. Only choose a node you trust.
+  account looks like, which is why the review shows the whole result. Only choose a node you trust, and turn off automatic
+  switching to use no other.
 - A site that's convincing. The wallet shows what a request does, but the person still decides.
 - A fake copy of this wallet. Install from the links in this repo.
 

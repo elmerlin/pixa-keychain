@@ -199,6 +199,9 @@ const set = (params?: {
   RpcUtils.checkRpcStatus = jest
     .fn()
     .mockResolvedValue(params?.app?.rpc?.checkRpcStatus ?? true);
+  RpcUtils.getHeadTime = jest.fn(async () =>
+    (params?.app?.rpc?.checkRpcStatus ?? true) ? Date.now() : undefined,
+  );
   /////////
 
   ////////////

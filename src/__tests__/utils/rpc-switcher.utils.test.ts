@@ -1,151 +1,56 @@
 import RpcUtils from '@popup/hive/utils/rpc.utils';
 import { store } from '@popup/multichain/store';
-import { AsyncUtils } from 'src/utils/async.utils';
-import LocalStorageUtils from 'src/utils/localStorage.utils';
-import { useWorkingRPC } from 'src/utils/rpc-switcher.utils';
-
-jest.mock('@popup/hive/actions/active-rpc.actions', () => ({
-  setActiveRpc: jest.fn((rpc: unknown) => ({
-    type: 'SET_ACTIVE_RPC',
-    payload: rpc,
-  })),
-}));
-
-jest.mock('@popup/hive/actions/rpc-switcher', () => ({
-  setSwitchToRpc: jest.fn((rpc: unknown) => ({
-    type: 'SET_SWITCH_TO_RPC',
-    payload: rpc,
-  })),
-  setDisplayChangeRpcPopup: jest.fn((display: boolean) => ({
-    type: 'SET_DISPLAY_SWITCH_RPC',
-    payload: display,
-  })),
-}));
+import { HiveActionType } from '@popup/hive/actions/action-type.enum';
+import { followWorkingNode } from 'src/utils/rpc-switcher.utils';
+import { WorkingNode } from 'src/utils/working-node.utils';
 
 jest.mock('@popup/multichain/store', () => ({
-  store: {
-    getState: jest.fn(),
-    dispatch: jest.fn(),
-  },
+  store: { getState: jest.fn(), dispatch: jest.fn() },
 }));
 
-jest.mock('@popup/hive/utils/rpc.utils', () => ({
-  __esModule: true,
-  default: {
-    getFullList: jest.fn(),
-    checkRpcStatus: jest.fn(),
-  },
-}));
+const [FIRST, SECOND, THIRD, FOURTH, FIFTH] = RpcUtils.getFullList();
 
-jest.mock('src/utils/localStorage.utils', () => ({
-  __esModule: true,
-  default: {
-    getValueFromLocalStorage: jest.fn(),
-  },
-}));
+describe('followWorkingNode', () => {
+  let listener: Parameters<typeof WorkingNode.listen>[0];
+  const dispatched = () => (store.dispatch as jest.Mock).mock.calls.map(([action]) => action);
+  const offered = () =>
+    dispatched().find((action) => action.type === HiveActionType.SET_SWITCH_TO_RPC)?.payload;
 
-jest.mock('src/utils/async.utils', () => ({
-  AsyncUtils: {
-    sleep: jest.fn().mockResolvedValue(undefined),
-  },
-}));
-
-describe('useWorkingRPC', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
-
-    (LocalStorageUtils.getValueFromLocalStorage as jest.Mock).mockResolvedValue(
-      true,
-    );
-    (store.getState as jest.Mock).mockReturnValue({
-      hive: { activeRpc: { uri: 'https://current.rpc', testnet: false } },
+    chrome.runtime.sendMessage = jest.fn();
+    jest.spyOn(WorkingNode, 'listen').mockImplementation((to) => {
+      listener = to;
     });
-    (RpcUtils.getFullList as jest.Mock).mockReturnValue([
-      { uri: 'https://current.rpc', testnet: false },
-      { uri: 'https://alt.rpc', testnet: false },
-      { uri: 'https://testnet.rpc', testnet: true },
-    ]);
-    (RpcUtils.checkRpcStatus as jest.Mock).mockResolvedValue(true);
-  });
-
-  it('dispatches setActiveRpc when auto-switch is enabled and a working RPC is found', async () => {
-    await useWorkingRPC();
-
-    expect(AsyncUtils.sleep).toHaveBeenCalledWith(1000);
-    expect(RpcUtils.checkRpcStatus).toHaveBeenCalledWith('https://alt.rpc');
-    expect(store.dispatch).toHaveBeenCalled();
-    const dispatched = (store.dispatch as jest.Mock).mock.calls.map((c) => c[0]);
-    expect(dispatched.some((a) => a.type === 'SET_ACTIVE_RPC')).toBe(true);
-  });
-
-  it('dispatches switch popup flow when auto-switch is disabled', async () => {
-    (LocalStorageUtils.getValueFromLocalStorage as jest.Mock).mockResolvedValue(
-      false,
-    );
-
-    await useWorkingRPC();
-
-    const dispatched = (store.dispatch as jest.Mock).mock.calls.map((c) => c[0]);
-    expect(dispatched.some((a) => a.type === 'SET_SWITCH_TO_RPC')).toBe(true);
-    expect(dispatched.some((a) => a.type === 'SET_DISPLAY_SWITCH_RPC')).toBe(
-      true,
-    );
-  });
-
-  it('uses explicit activeRpc instead of store when provided', async () => {
-    (RpcUtils.getFullList as jest.Mock).mockReturnValue([
-      { uri: 'https://explicit.rpc', testnet: false },
-      { uri: 'https://next.rpc', testnet: false },
-    ]);
-
-    await useWorkingRPC({ uri: 'https://explicit.rpc', testnet: false } as any);
-
-    expect(RpcUtils.checkRpcStatus).toHaveBeenCalledWith('https://next.rpc');
-    expect(store.getState).not.toHaveBeenCalled();
-  });
-
-  it('tries further RPCs when earlier ones fail until one succeeds', async () => {
-    (RpcUtils.getFullList as jest.Mock).mockReturnValue([
-      { uri: 'https://current.rpc', testnet: false },
-      { uri: 'https://bad.rpc', testnet: false },
-      { uri: 'https://good.rpc', testnet: false },
-    ]);
-    (RpcUtils.checkRpcStatus as jest.Mock)
-      .mockResolvedValueOnce(false)
-      .mockResolvedValueOnce(true);
-
-    await useWorkingRPC();
-
-    expect(RpcUtils.checkRpcStatus).toHaveBeenCalledWith('https://bad.rpc');
-    expect(RpcUtils.checkRpcStatus).toHaveBeenCalledWith('https://good.rpc');
-    expect(store.dispatch).toHaveBeenCalled();
-  });
-
-  it('does not dispatch when no alternative RPC responds', async () => {
-    (RpcUtils.checkRpcStatus as jest.Mock).mockResolvedValue(false);
-
-    await useWorkingRPC();
-
-    expect(store.dispatch).not.toHaveBeenCalled();
-  });
-
-  it('asks first, and contacts nothing, when automatic switching is off', async () => {
-    (LocalStorageUtils.getValueFromLocalStorage as jest.Mock).mockResolvedValue(false);
-    (store.getState as jest.Mock).mockReturnValue({ hive: { activeRpc: { uri: 'https://mine.test' } } });
-    (RpcUtils.getFullList as jest.Mock).mockReturnValue([
-      { uri: 'https://api.test', testnet: false },
-    ]);
-    (RpcUtils.checkRpcStatus as jest.Mock).mockClear();
+    followWorkingNode();
     (store.dispatch as jest.Mock).mockClear();
-    await useWorkingRPC();
-    expect(RpcUtils.checkRpcStatus).not.toHaveBeenCalled();
-    expect(store.dispatch).toHaveBeenCalledWith({
-      type: 'SET_SWITCH_TO_RPC',
-      payload: { uri: 'https://api.test', testnet: false },
+  });
+
+  afterEach(() => jest.restoreAllMocks());
+
+  it('follows the wallet to the node it moved to', () => {
+    listener.moved!(SECOND);
+    expect(dispatched()).toEqual([{ type: HiveActionType.SET_ACTIVE_RPC, payload: SECOND }]);
+  });
+
+  it('never offers the node that isn’t working, and goes round the others one at a time', () => {
+    const seen = [FIRST, SECOND, THIRD, FOURTH].map((down) => {
+      (store.dispatch as jest.Mock).mockClear();
+      listener.ask!(down);
+      expect(dispatched()).toContainEqual({ type: HiveActionType.SET_DISPLAY_SWITCH_RPC, payload: true });
+      return offered();
     });
-    expect(store.dispatch).toHaveBeenCalledWith({
-      type: 'SET_DISPLAY_SWITCH_RPC',
-      payload: true,
-    });
+    expect(seen).toEqual([SECOND, THIRD, FOURTH, FIFTH]);
+    // All of them tried: round again, still never the one that has just failed.
+    (store.dispatch as jest.Mock).mockClear();
+    listener.ask!(FIFTH);
+    expect(offered()).toEqual(FIRST);
+  });
+
+  it('says no node is answering, with none to offer', () => {
+    listener.stuck!();
+    expect(dispatched()).toEqual([
+      { type: HiveActionType.SET_SWITCH_TO_RPC, payload: undefined },
+      { type: HiveActionType.SET_DISPLAY_SWITCH_RPC, payload: true },
+    ]);
   });
 });

@@ -18,6 +18,7 @@ import { KeychainError } from 'src/keychain-error';
 import { ErrorUtils } from 'src/popup/hive/utils/error.utils';
 import { AsyncUtils } from 'src/utils/async.utils';
 import Logger from 'src/utils/logger.utils';
+import { NodeAnswerError, WorkingNode } from 'src/utils/working-node.utils';
 
 const MINUTE = 60;
 
@@ -48,12 +49,18 @@ const sendOperation = async (
   }
 };
 
+// Reads the chain's newest block, so a node that's down is left here, before anything is signed or sent.
+const prepare = (hiveTransaction: HiveTransaction, operations: Operation[]) =>
+  WorkingNode.read(() =>
+    hiveTransaction.create(
+      operations,
+      Config.transactions.expirationTimeInMinutes * MINUTE,
+    ),
+  );
+
 const createTransaction = async (operations: Operation[]) => {
   let hiveTransaction = new HiveTransaction();
-  const tx = await hiveTransaction.create(
-    operations,
-    Config.transactions.expirationTimeInMinutes * MINUTE,
-  );
+  const tx = await prepare(hiveTransaction, operations);
   Logger.log(`length of transaction => ${JSON.stringify(tx).length}`);
   return tx;
 };
@@ -67,10 +74,7 @@ const createSignAndBroadcastTransaction = async (
     throw new Error('html_popup_error_while_signing_transaction');
   }
   let hiveTransaction = new HiveTransaction();
-  await hiveTransaction.create(
-    operations,
-    Config.transactions.expirationTimeInMinutes * MINUTE,
-  );
+  await prepare(hiveTransaction, operations);
 
   try {
     const privateKey = PrivateKey.fromString(key!.toString());
@@ -181,26 +185,19 @@ const getData = async (
   key?: string,
 ) => {
   try {
-    const response = await call(method, params, READ_TIMEOUT_SECONDS);
-    if (response?.result) {
-      return key ? response.result[key] : response.result;
-    } else {
-      switchToWorkingRpc(method, response.error);
-    }
-  } catch (err) {
-    switchToWorkingRpc(method, err);
-  }
-};
-
-const switchToWorkingRpc = async (method: string, error: any) => {
-  if (window && window.document) {
-    import('src/utils/rpc-switcher.utils').then(({ useWorkingRPC }) => {
-      useWorkingRPC();
+    const result = await WorkingNode.read(async () => {
+      const response = await call(method, params, READ_TIMEOUT_SECONDS);
+      if (!response?.result) throw new NodeAnswerError(response?.error);
+      return response.result;
     });
+    return key ? result[key] : result;
+  } catch (err: any) {
+    throw new Error(
+      `Error while retrieving data from ${method} : ${JSON.stringify(
+        err instanceof NodeAnswerError ? err.answer : err?.message,
+      )}`,
+    );
   }
-  throw new Error(
-    `Error while retrieving data from ${method} : ${JSON.stringify(error)}`,
-  );
 };
 
 const getTransaction = async (txId: string) => {

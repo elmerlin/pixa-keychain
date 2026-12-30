@@ -96,7 +96,7 @@ const findRpc = async (uri: string) => {
 
 // A node is usable only if it says it is on Pixagram. Signing always uses Pixagram's chain ID, so a
 // node on another chain could only ever produce failed transactions.
-const checkRpcStatus = async (uri: string) => {
+const checkRpcStatus = async (uri: string, timeout = 10000) => {
   try {
     const result = await axios.post(
       uri === 'DEFAULT' ? Config.rpc.DEFAULT.uri : uri,
@@ -106,7 +106,7 @@ const checkRpcStatus = async (uri: string) => {
         method: 'condenser_api.get_config',
         params: [],
       },
-      { timeout: 10000 },
+      { timeout },
     );
     return (
       result?.data?.result?.HIVE_CHAIN_ID === HiveTxConfig.chain_id &&
@@ -115,6 +115,33 @@ const checkRpcStatus = async (uri: string) => {
   } catch (err) {
     Logger.error('error', err);
     return false;
+  }
+};
+
+const HEAD_TIMEOUT_MS = 5000;
+
+// When the newest block a node has was made, in milliseconds. Undefined when it doesn't answer, or isn't on Pixa. A
+// node that stopped following the chain still answers, so its answering says too little on its own.
+const getHeadTime = async (uri: string): Promise<number | undefined> => {
+  try {
+    const [isOnPixa, properties] = await Promise.all([
+      RpcUtils.checkRpcStatus(uri, HEAD_TIMEOUT_MS),
+      axios.post(
+        uri === 'DEFAULT' ? Config.rpc.DEFAULT.uri : uri,
+        {
+          jsonrpc: '2.0',
+          id: 1,
+          method: 'condenser_api.get_dynamic_global_properties',
+          params: [],
+        },
+        { timeout: HEAD_TIMEOUT_MS },
+      ),
+    ]);
+    const headTime = Date.parse(`${properties?.data?.result?.time}Z`);
+    return isOnPixa && headTime > 0 ? headTime : undefined;
+  } catch (err) {
+    Logger.error('error', err);
+    return undefined;
   }
 };
 
@@ -151,6 +178,7 @@ const RpcUtils = {
   deleteCustomRpc,
   findRpc,
   checkRpcStatus,
+  getHeadTime,
 };
 
 export default RpcUtils;

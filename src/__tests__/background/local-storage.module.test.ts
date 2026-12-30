@@ -62,4 +62,46 @@ describe('local-storage.module tests:\n', () => {
       4,
     );
   });
+
+  it.each([
+    [undefined, true],
+    [{ uri: 'https://api.pixagram.com', testnet: false }, true],
+    [{ uri: 'https://api.pixtopia.net', testnet: false }, true],
+    [{ uri: 'https://my.own.node', testnet: false }, false],
+  ])(
+    'turns automatic switching on, except with a node of one’s own: %p',
+    async (customCurrentRpc, turnedOn) => {
+      jest
+        .spyOn(LocalStorageUtils, 'getValueFromLocalStorage')
+        .mockImplementation((...args: any[]) =>
+          mocksImplementation.getValuefromLS(args[0], {
+            customStorageVersion: 5,
+            customSwitchAuto: false,
+            customCurrentRpc,
+          } as CustomDataFromLocalStorage),
+        );
+      const save = jest
+        .spyOn(LocalStorageUtils, 'saveValueInLocalStorage')
+        .mockResolvedValue(undefined);
+      await LocalStorageModule.checkAndUpdateLocalStorage();
+      expect(save.mock.calls).toEqual([
+        ...(turnedOn ? [[LocalStorageKeyEnum.SWITCH_RPC_AUTO, true]] : []),
+        [LocalStorageKeyEnum.LOCAL_STORAGE_VERSION, 6],
+      ]);
+    },
+  );
+
+  it('leaves the setting alone once it’s the person’s', async () => {
+    jest
+      .spyOn(LocalStorageUtils, 'getValueFromLocalStorage')
+      .mockImplementation((...args: any[]) =>
+        mocksImplementation.getValuefromLS(args[0], {
+          customStorageVersion: 6,
+          customSwitchAuto: false,
+        } as CustomDataFromLocalStorage),
+      );
+    const save = jest.spyOn(LocalStorageUtils, 'saveValueInLocalStorage');
+    await LocalStorageModule.checkAndUpdateLocalStorage();
+    expect(save).not.toHaveBeenCalled();
+  });
 });

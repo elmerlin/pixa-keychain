@@ -32,6 +32,9 @@ interface RpcListItem {
   canDelete: boolean;
 }
 
+const hostOf = (rpc: Rpc) =>
+  rpc.uri.replace('http://', '').replace('https://', '').split('/')[0];
+
 const RpcNodes = ({
   activeRpc,
   setActiveRpc,
@@ -62,7 +65,11 @@ const RpcNodes = ({
   );
 
   useEffect(() => {
-    displayedRpcs = [...allRpc, ...customRpcs];
+    // Someone may have added a node that has since joined the wallet's own list.
+    displayedRpcs = [
+      ...allRpc,
+      ...customRpcs.filter((rpc) => !RpcUtils.isDefault(rpc)),
+    ];
     setHiveRpcOptions(
       displayedRpcs.map((rpc) => {
         return {
@@ -166,6 +173,13 @@ const RpcNodes = ({
             checked={switchAuto}
             onChange={changeSwitchAuto}
           />
+          {switchAuto && activeRpc && activeRpc.uri !== 'NULL' && (
+            <div className="node-in-use" data-testid="node-in-use">
+              {chrome.i18n.getMessage('popup_html_rpc_node_in_use', [
+                hostOf(activeRpc),
+              ])}
+            </div>
+          )}
           {activeRpc && !switchAuto && hiveRpcOptions && (
             <div className="select-rpc-panel">
               <ComplexeCustomSelect
@@ -174,10 +188,7 @@ const RpcNodes = ({
                 selectedItem={
                   {
                     value: activeRpc.uri,
-                    label: activeRpc.uri
-                      .replace('http://', '')
-                      .replace('https://', '')
-                      .split('/')[0],
+                    label: hostOf(activeRpc),
                     rpc: activeRpc,
                     canDelete: !RpcUtils.isDefault(activeRpc),
                   } as RpcListItem
